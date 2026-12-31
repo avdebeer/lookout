@@ -36,6 +36,8 @@ use nimbra_core::accounts::Kind as AccountKind;
 mod message_window;
 use message_window::MessageWindow;
 
+#[path = "cloud_bridge.rs"]
+mod cloud_bridge;
 #[path = "raw_source.rs"]
 mod raw_source;
 

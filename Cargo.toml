@@ -11,6 +11,7 @@ rust-version = "1.100"
 license = "GPL-3.0-or-later"
 
 [dependencies]
+tiny_http = "0.12"
 # The mail engine, shared with the iOS app (github.com/nimbra-mail/core), pinned to a
 # release tag. To build against a local checkout in ../core instead, run
 # `scripts/local-core.sh on` (a gitignored Cargo patch; see docs/development.md).

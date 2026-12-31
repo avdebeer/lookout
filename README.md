@@ -2,13 +2,13 @@
 
 # Lookout Mail
 
-A desktop email client for Windows, Linux and macOS based on [Nimbra](https://github.com/nimbra-mail/desktop). This 1.0.0 development preview adds a separate app identity, a shortcut to Nextcloud Files and an optional starting folder for saving mail attachments.
+A desktop email client for Windows, Linux and macOS based on [Nimbra](https://github.com/nimbra-mail/desktop). This development preview connects messages and drafts to Nextcloud Files, Contacts, Calendar, Tasks, Talk, Deck and optional AI providers.
 
 ## Try the Nextcloud integration
 
-If you use the Nextcloud desktop sync client, choose an existing synced folder under **Settings → General** for saving attachments. Keep the save prompt enabled if you want to decide which files to sync. You can also attach a synced file using the ordinary file picker.
+Open **Nextcloud & AI** on a message or use the layers button in a draft. Enter your HTTPS Nextcloud address and approve the connection in your browser. The optional [Nextcloud companion](nextcloud/lookout) runs inside Nextcloud with your existing session. The desktop connector works independently.
 
-Set `LOOKOUT_NEXTCLOUD_URL` to your HTTPS Nextcloud base URL before launching Lookout Mail. Open **Settings → About → Nextcloud Files** to use your browser's Nextcloud session. See [setup and limitations](docs/LOOKOUT.md) for examples. Direct WebDAV transfers, public link creation, calendar and contact sync are future work.
+See [installation, AI configuration and limitations](docs/LOOKOUT.md) before testing. Start with non-sensitive mail and a private test folder. Hosted AI providers are disabled by default on desktop.
 
 ## Build the preview
 

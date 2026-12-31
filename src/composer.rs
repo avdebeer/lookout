@@ -5815,7 +5815,8 @@ impl Nimbra {
             .chain(self.cache.values().flatten())
             .flat_map(|mail| mail.cast.senders.iter().chain(&mail.cast.recipients));
         // Apple Contacts, while it is on: they count for more and give the name shown.
-        let saved = crate::system_contacts::matches(token, crate::contacts::SHOWN * 4);
+        let mut saved = crate::system_contacts::matches(token, crate::contacts::SHOWN * 4);
+        saved.extend(super::cloud_bridge::matches(token));
         crate::contacts::rank_with(token, &from, saved, books, seen, &mine, present)
     }
 
@@ -5873,7 +5874,16 @@ impl Nimbra {
         cx.spawn(async move |this, cx| {
             let picked = crate::picker::answer(picked.await);
             this.update(cx, |this, cx| match picked {
-                Ok(Some(paths)) => this.attach_files(paths, cx),
+                Ok(Some(paths)) => {
+                    if paths.iter().any(|p| {
+                        p.metadata()
+                            .is_ok_and(|m| m.len() > super::cloud_bridge::threshold())
+                    }) {
+                        this.cloud_workspace(None, paths, cx)
+                    } else {
+                        this.attach_files(paths, cx)
+                    }
+                }
                 Ok(None) => {}
                 Err(said) => {
                     this.say_failure_in(shown_in, said);
@@ -9242,6 +9252,9 @@ impl Nimbra {
                                     )
                                     .on_click(cx.listener(|this, _, _, cx| this.pick_files(cx))),
                             )
+                            .child(icon_button(t,"layers").id("lookout-workspace").press(t).role(gpui::Role::Button)
+                             .labelled_tip(t.dark, "Nextcloud & AI","")
+                             .on_click(cx.listener(|this,_,_,cx|this.cloud_workspace(None,vec![],cx))))
                             .children(switches)
                             .child(
                                 div()

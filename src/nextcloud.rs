@@ -2,7 +2,7 @@
 use std::path::PathBuf;
 use url::Url;
 
-fn server(value: &str) -> Option<Url> {
+pub(crate) fn server(value: &str) -> Option<Url> {
     let mut url = Url::parse(value).ok()?;
     if url.scheme() != "https"
         || url.host_str().is_none()

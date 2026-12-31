@@ -1,0 +1,37 @@
+body:has(>main#lookout){margin:0;background:#edf1f6}
+#lookout{--ink:#0c2340;--muted:#50627a;--rule:#d7e0ec;--gold:#ffcc57;--blue:#154d79;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:#edf1f6;overflow:auto;width:100%;height:100%;color-scheme:light}
+#lookout *{box-sizing:border-box}
+#lookout [hidden]{display:none!important}
+#lookout .lo-page{max-width:1170px;margin:auto;padding:24px 20px 70px}
+#lookout header{display:flex;align-items:center;background:var(--ink);color:white;gap:14px;border-radius:20px 20px 0 0;padding:22px;flex-wrap:wrap}
+#lookout header svg{width:42px;flex:none}
+#lookout h1,#lookout h2,#lookout h3{letter-spacing:-.025em;font-weight:680;line-height:1.22;margin:0}
+#lookout h1{font-size:23px;color:white}
+#lookout h2{font-size:21px;margin-bottom:12px}
+#lookout h3{font-size:16px;margin:20px 0 8px}
+#lookout p{color:var(--muted);margin:6px 0 12px}
+#lookout small{font:13px/1.5 system-ui;color:inherit}
+#lookout .lo-status{padding:12px 18px;background:#fff5d9;overflow-wrap:anywhere;position:sticky;top:0;z-index:4}
+#lookout .lo-status.error{color:#892823;background:#ffe7e4}
+#lookout .lo-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;margin-top:18px}
+#lookout nav{display:flex;flex-direction:column;gap:5px;align-self:start}
+#lookout article,#lookout details{background:white;padding:22px;border-radius:16px;margin:0 0 16px;border:1px solid var(--rule);min-width:0}
+#lookout summary{font-weight:650;cursor:pointer;overflow-wrap:anywhere}
+#lookout .lo-line{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:8px 0}
+#lookout label{flex:1;min-width:min(190px,100%);display:block;font-size:13px;font-weight:600;color:var(--muted);margin:4px 0}
+#lookout :is(input,textarea,select,button){font:inherit;padding:9px 12px;border:1px solid #becde0;background:white;border-radius:9px;color:var(--ink);min-height:40px;margin:0;height:auto;max-width:100%}
+#lookout :is(input,textarea,select){width:100%;margin-top:4px;font-size:15px;font-weight:400}
+#lookout textarea{resize:vertical;display:block}
+#lookout button{cursor:pointer;font-weight:600;font-size:14px}
+#lookout header button{background:var(--gold);border:0}
+#lookout nav button{text-align:left;padding:12px 16px;background:transparent;border-color:transparent}
+#lookout button:hover{background:#e6eff8}
+#lookout button.primary,#lookout nav button[aria-pressed=true]{background:var(--blue);color:white}
+#lookout button:disabled{opacity:.55;cursor:wait}
+#lookout .lo-row{border-bottom:1px solid var(--rule);padding:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#lookout .lo-row span,#lookout .grow{flex:1;min-width:110px;overflow-wrap:anywhere}
+#lookout .lo-row img{width:38px;height:38px;object-fit:cover;border-radius:50%}
+#lookout a{color:#13598b;text-decoration:underline;overflow-wrap:anywhere}
+#lookout header a{color:white}
+#lookout :focus-visible{outline:3px solid #d89612;outline-offset:2px}
+@media(max-width:760px){#lookout .lo-grid{grid-template-columns:1fr}#lookout nav{flex-direction:row;overflow:auto}#lookout .lo-page{padding:10px}#lookout article,#lookout details{padding:15px}}
