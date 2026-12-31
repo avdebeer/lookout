@@ -24,13 +24,13 @@ settings-ai-on = Írássegéd
 settings-ai-on-detail = Összefoglalók, fordítások és szerkesztések egy Ön által választott modelltől. A Nimbrának nincs saját szervere: a kérések csak oda mennek, ahová Ön megadja.
 settings-ai-missing-model = Válasszon alább egy modellt. Addig az Írássegéd rejtve marad a leveleiben.
 settings-ai-missing-key = Adja meg alább az API-kulcsát. Addig az Írássegéd rejtve marad a leveleiben.
-settings-ai-missing-program = A program nincs ott telepítve, ahol a Nimbra keresi. Telepítse és jelentkezzen be, vagy válasszon másik szolgáltatót. Addig az Írássegéd rejtve marad a leveleiben.
+settings-ai-missing-program = A program nincs ott telepítve, ahol a Lookout Mail keresi. Telepítse és jelentkezzen be, vagy válasszon másik szolgáltatót. Addig az Írássegéd rejtve marad a leveleiben.
 settings-ai-missing-address = Ez a cím nem használható: https kell hozzá, vagy sima http a localhostra. Amíg ez nincs javítva, az Írássegéd rejtve marad a leveleiben.
 settings-ai-provider = Hová mennek a kérések
 settings-ai-provider-label = Szolgáltató
 settings-ai-stays-local = Ezen a { -device } marad: a levelei sehová nem kerülnek el.
 # { $provider }: a company ("Anthropic") or a service's address.
-settings-ai-sends-to = A levelet, amelyről kérdez, és azokat a leveleket, amelyeket a Nimbra a kérdései megválaszolásához talál, elküldi ide: { $provider }, annak feltételei szerint.
+settings-ai-sends-to = A levelet, amelyről kérdez, és azokat a leveleket, amelyeket a Lookout Mail a kérdései megválaszolásához talál, elküldi ide: { $provider }, annak feltételei szerint.
 settings-ai-voice = Írjon úgy, mint én
 settings-ai-voice-detail-local = Legfeljebb 10 elküldött levelét mutatja meg a modellnek, hogy a szövegei úgy szóljanak, mintha Ön írta volna őket. Ezen a { -device } maradnak.
 # { $provider }: a company ("Anthropic") or a service's address.
@@ -81,11 +81,11 @@ settings-ai-cli-program = Program
 settings-ai-cli-missing = Nem található. Telepítse és jelentkezzen be, majd nyissa meg ezt újra.
 settings-ai-cli-model-detail = Az alapértelmezett az a modell, amelyet a Claude Code választ. A többi mindig az adott fajta legújabb modellje.
 settings-ai-codex-model-detail = A modell, amelyet a Codex választ Önnek.
-settings-ai-claude-code-note = A saját Claude Code-ján keresztül fut, az Ön Claude-előfizetésével és az Anthropic feltételei szerint. A Nimbra soha nem olvassa be a bejelentkezését, és nem ad neki eszközöket.
-settings-ai-codex-note = A saját Codexén keresztül fut, az Ön ChatGPT-előfizetésével vagy kulcsával és az OpenAI feltételei szerint. A Nimbra soha nem olvassa be a bejelentkezését, és leállítja, ha eszközt próbál használni.
+settings-ai-claude-code-note = A saját Claude Code-ján keresztül fut, az Ön Claude-előfizetésével és az Anthropic feltételei szerint. A Lookout Mail soha nem olvassa be a bejelentkezését, és nem ad neki eszközöket.
+settings-ai-codex-note = A saját Codexén keresztül fut, az Ön ChatGPT-előfizetésével vagy kulcsával és az OpenAI feltételei szerint. A Lookout Mail soha nem olvassa be a bejelentkezését, és leállítja, ha eszközt próbál használni.
 settings-ai-gemini-note = Kulcsot a Google AI Studióban kaphat, egy olyan Cloud-projektből, amelyben be van kapcsolva a számlázás. A Google ingyenes szintjén az elküldött tartalmat a Google felhasználhatja termékei fejlesztésére, és az ellenőrei elolvashatják.
 settings-ai-antigravity-model-detail = A modellek, amelyeket az Antigravity kínál. Az alapértelmezett az, amelyet ő maga választ.
-settings-ai-antigravity-note = A saját Antigravityjén keresztül fut, az Ön Google-fiókjával vagy kulcsával és a Google feltételei szerint. A Nimbra soha nem olvassa be a bejelentkezését, és leállítja, ha eszközt próbál használni. Az 1.5.1-es vagy újabb verzió kell hozzá.
+settings-ai-antigravity-note = A saját Antigravityjén keresztül fut, az Ön Google-fiókjával vagy kulcsával és a Google feltételei szerint. A Lookout Mail soha nem olvassa be a bejelentkezését, és leállítja, ha eszközt próbál használni. Az 1.5.1-es vagy újabb verzió kell hozzá.
 settings-ai-try = Kipróbálás
 settings-ai-try-detail = Kijavít egy rövid mondatot, hogy kiderüljön, válaszol-e.
 settings-ai-try-button = Kipróbálás
@@ -95,7 +95,7 @@ settings-ai-try-worked = Működik: „{ $answer }”
 settings-ai-facts = Hogyan működik
 settings-ai-fact-server = A Nimbrának nincs MI-szolgáltatása, és nincs közbeiktatott szervere: közvetlenül az Ön által választott szolgáltatóval beszél, a saját kulcsával vagy bejelentkezésével.
 settings-ai-fact-review = A modell semmit nem küld el, nem helyez át és nem módosít. Minden választ először Ön lát, és Ön dönti el, mit tart meg.
-settings-ai-fact-tools = A modellek csak azt a szöveget kapják meg, amelyről kérdez, vagy azokat a leveleket, amelyeket a Nimbra a kérdése megválaszolásához talál: eszközöket és fájlokat nem.
+settings-ai-fact-tools = A modellek csak azt a szöveget kapják meg, amelyről kérdez, vagy azokat a leveleket, amelyeket a Lookout Mail a kérdése megválaszolásához talál: eszközöket és fájlokat nem.
 
 ## The reader's card
 
@@ -198,11 +198,11 @@ ai-error-no-such-model = Ez a modell nem érhető el. Válasszon másikat itt: B
 ai-error-too-long = Ez túl hosszú ehhez a modellhez.
 ai-error-provider = A szolgáltató most nem tudott válaszolni.
 ai-error-bad-answer = A választ nem sikerült beolvasni.
-ai-error-cli-missing = A program nincs telepítve ott, ahol a Nimbra keresi.
+ai-error-cli-missing = A program nincs telepítve ott, ahol a Lookout Mail keresi.
 ai-error-cli-signed-out = Nincs bejelentkezve. Nyissa meg egy terminálban, és előbb jelentkezzen be.
-ai-error-tool-refused = Eszközt próbált használni, ezért a Nimbra leállította.
+ai-error-tool-refused = Eszközt próbált használni, ezért a Lookout Mail leállította.
 ai-error-cli-outdated = Ez a verzió túl régi a Nimbrához. Frissítse, majd próbálja újra.
-ai-error-cli-extras = Hookok vagy MCP-szerverek vannak beállítva benne, amelyek elindulhatnak, mielőtt a Nimbra leállíthatná őket. Távolítsa el őket, vagy válasszon másik szolgáltatót.
+ai-error-cli-extras = Hookok vagy MCP-szerverek vannak beállítva benne, amelyek elindulhatnak, mielőtt a Lookout Mail leállíthatná őket. Távolítsa el őket, vagy válasszon másik szolgáltatót.
 ai-error-timed-out = Nem érkezett válasz időben.
 ai-error-cancelled = Leállítva.
 

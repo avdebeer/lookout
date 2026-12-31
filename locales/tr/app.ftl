@@ -6,22 +6,22 @@ app-notice-view = Görüntüle
 app-cancel = Vazgeç
 app-settings-window = Ayarlar
 
-## Where Nimbra keeps sign-ins and mail on this computer.
+## Where Lookout Mail keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra, oturum bilginizi { -secrets } üzerinden okuyamadı. Hiçbir şey silinmedi ve oturumunuz hâlâ açık. Yeniden deneyin ve { $os ->
+app-keychain-refused = Lookout Mail, oturum bilginizi { -secrets } üzerinden okuyamadı. Hiçbir şey silinmedi ve oturumunuz hâlâ açık. Yeniden deneyin ve { $os ->
         [linux] masaüstünüz
        *[other] { -os }
     } sorarsa erişime izin verin.
 app-keychain-waiting = { $os ->
         [linux] Masaüstünüz
        *[other] { -os }
-    } parolanızı veya izninizi istiyor olabilir; belki başka bir pencerenin arkasında. Nimbra yanıt alır almaz devam eder.
-app-store-unavailable = Nimbra bu { -device } üzerinde tuttuklarını açamadı. Hiçbir şey silinmedi. { $os ->
+    } parolanızı veya izninizi istiyor olabilir; belki başka bir pencerenin arkasında. Lookout Mail yanıt alır almaz devam eder.
+app-store-unavailable = Lookout Mail bu { -device } üzerinde tuttuklarını açamadı. Hiçbir şey silinmedi. { $os ->
         [macos] Anahtar Zinciri’ne
         [windows] Kimlik Bilgileri Yöneticisi’ne
        *[linux] Anahtarlığa
-    } erişime izin verin ve Nimbra’yı yeniden açın.
-app-keyring-unavailable = Nimbra oturum açma bilgilerinizi saklayamıyor veya okuyamıyor: anahtarlık başlamadı. GNOME Keyring, KWallet ya da KeePassXC gibi Secret Service sunan bir anahtarlık kurun veya başlatın, sonra yeniden deneyin.
+    } erişime izin verin ve Lookout Mail’yı yeniden açın.
+app-keyring-unavailable = Lookout Mail oturum açma bilgilerinizi saklayamıyor veya okuyamıyor: anahtarlık başlamadı. GNOME Keyring, KWallet ya da KeePassXC gibi Secret Service sunan bir anahtarlık kurun veya başlatın, sonra yeniden deneyin.
 
 ## Mailbox names, as titles.
 
@@ -70,7 +70,7 @@ app-list-changed = Liste bu arada değişti, bu yüzden hiçbir şey yapılmadı
 # { $whose } is the account’s address.
 app-other-sign-in-expired = { $whose } hesabının oturumu sona erdi. Yeniden bağlanmak için o hesaba geçin.
 app-another-sign-in-expired = Başka bir hesabın oturumu sona erdi. Yeniden bağlanmak için o hesaba geçin.
-app-portable-unguarded = Nimbra bu sürücüdeki klasörlerini yalnızca size özel yapamadı. Bu bilgisayarı kullanan diğer kişiler onları açıp değiştirebilir.
+app-portable-unguarded = Lookout Mail bu sürücüdeki klasörlerini yalnızca size özel yapamadı. Bu bilgisayarı kullanan diğer kişiler onları açıp değiştirebilir.
 app-microsoft-expired = Microsoft oturumunuz sona erdi. Devam etmek için yeniden oturum açın.
 app-password-refused = Sunucu artık bu hesabın parolasını kabul etmiyor. Devam etmek için yeniden oturum açın.
 app-token-refused = Sunucu artık bu hesabın API belirtecini kabul etmiyor. Devam etmek için yeniden oturum açın.
@@ -85,9 +85,9 @@ app-delete-forever-title = { $n ->
     }
 app-delete-forever-body = Sunucudan kalıcı olarak silinirler. Bu işlem geri alınamaz.
 app-delete-forever = Kalıcı olarak sil
-# An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
+# An assistant (Claude, Cursor…) connects to Lookout Mail for the first time. { $name } is the app.
 app-allow-assistant-title = { $name } uygulamasına izin verilsin mi?
-app-allow-assistant-body = { $name }, Nimbra’nın asistan araçlarını kullanmak istiyor. Yalnızca Ayarlar › MCP asistanları bölümünde açtığınız hesaplara erişebilir ve bir şey gönderilmeden önce Nimbra size sorar. Okuduğu postalar o asistanın sağlayıcısına gider.
+app-allow-assistant-body = { $name }, Lookout Mail’nın asistan araçlarını kullanmak istiyor. Yalnızca Ayarlar › MCP asistanları bölümünde açtığınız hesaplara erişebilir ve bir şey gönderilmeden önce Lookout Mail size sorar. Okuduğu postalar o asistanın sağlayıcısına gider.
 app-allow-assistant = İzin ver
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = { $name } adına gönderilsin mi?
@@ -106,8 +106,8 @@ app-assistant-send-unknown = { $people } adresine daha önce hiç yazmadınız.
 app-assistant-send-in = { $n } sn içinde gönderiliyor
 app-assistant-sending = { $name } adına gönderiliyor…
 app-assistant-unsent = Gönderilmedi. Taslak hâlâ Taslaklar’da.
-# Edit was pressed on an assistant's message while another one is being written in Nimbra.
-app-assistant-edit-busy = Önce Nimbra’da açık olanı bitirin ya da kapatın, sonra bu iletiyi düzenleyin.
+# Edit was pressed on an assistant's message while another one is being written in Lookout Mail.
+app-assistant-edit-busy = Önce Lookout Mail’da açık olanı bitirin ya da kapatın, sonra bu iletiyi düzenleyin.
 # Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
 app-assistant-edit-changed = Bu taslak bu arada değişti. Şu anki hâli burada; sohbette yaptığınız değişiklikler yok.
 # In the command palette, while an assistant's question waits in its own window: goes to it.
@@ -140,7 +140,7 @@ app-assistant-setting-then = Yeni değer
 app-assistant-setting-on = Açık
 app-assistant-setting-off = Kapalı
 app-assistant-suggest-title = { $name } bu taslakta değişiklik önerebilsin mi?
-app-assistant-suggest-body = { $name }, { $account } hesabındaki “{ $subject }” için değişiklik önermek istiyor. Değişiklikleri iletide kabul eder veya reddedersiniz. Nimbra’dan çıkana kadar bu taslağa yazdıklarınızı okuyabilir ve yeniden öneride bulunabilir.
+app-assistant-suggest-body = { $name }, { $account } hesabındaki “{ $subject }” için değişiklik önermek istiyor. Değişiklikleri iletide kabul eder veya reddedersiniz. Lookout Mail’dan çıkana kadar bu taslağa yazdıklarınızı okuyabilir ve yeniden öneride bulunabilir.
 app-assistant-settings-title = { $n ->
         [1] { $name } bir ayarı değiştirebilsin mi?
        *[other] { $name } { $n } ayarı değiştirebilsin mi?
@@ -158,7 +158,7 @@ app-assistant-settings-shortcut = Kısayol: { $action }
 app-assistant-settings-hide-sidebar = Kenar çubuğunu gizle
 app-assistant-settings-hidden-mailboxes = Gizli posta kutuları
 app-full-access-title = Bir izin daha
-app-full-access-body = Kalıcı olarak silmek için Google’ın tam posta erişimi gerekir; Nimbra bunu gerekene kadar istemez. İzin vermeniz için Google tarayıcınızda açılır; siz izin verene kadar hiçbir şey silinmez.
+app-full-access-body = Kalıcı olarak silmek için Google’ın tam posta erişimi gerekir; Lookout Mail bunu gerekene kadar istemez. İzin vermeniz için Google tarayıcınızda açılır; siz izin verene kadar hiçbir şey silinmez.
 app-full-access-continue = Tarayıcıda devam et
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -203,7 +203,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Yeniden oturum aç
 app-status-sign-in = Oturum aç
-app-status-microsoft-ended = Microsoft bu hesabın oturumunu sonlandırdı. Yeniden oturum açmanız için Nimbra, Microsoft’u tarayıcınızda açar.
+app-status-microsoft-ended = Microsoft bu hesabın oturumunu sonlandırdı. Yeniden oturum açmanız için Lookout Mail, Microsoft’u tarayıcınızda açar.
 app-status-waiting-microsoft = Microsoft bekleniyor
 app-status-waiting-google = Google bekleniyor
 app-status-finish-in-browser = Oturum açmayı tarayıcınızda tamamlayın, sonra buraya dönün.
@@ -214,7 +214,7 @@ app-status-own-servers = Posta sunucusu artık bu hesabın parolasını kabul et
 app-status-connect = Gelen kutunuzu bağlayın
 app-status-first-gmail = Gmail’i Google Hesabınızdan bir uygulama parolasıyla ya da başka herhangi bir adresi ekleyin. Postalarınız bu { -device } üzerinde, şifrelenmiş olarak kalır.
 app-status-add-gmail = Gmail ekle
-app-status-google = Nimbra, oturum açmanız için Google’ı tarayıcınızda açar. Postalarınızı okuyabilir, arşivleyebilir ve yazdıklarınızı gönderebilir. Postaları kalıcı olarak silmek için önce Google’dan izniniz istenir.
+app-status-google = Lookout Mail, oturum açmanız için Google’ı tarayıcınızda açar. Postalarınızı okuyabilir, arşivleyebilir ve yazdıklarınızı gönderebilir. Postaları kalıcı olarak silmek için önce Google’dan izniniz istenir.
 app-status-connect-gmail = Gmail’i bağla
 app-status-failed = Bir sorun oluştu
 app-status-try-again = Yeniden dene
@@ -225,7 +225,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Gelen kutunuz alınıyor
 app-status-few-seconds = Bu birkaç saniye sürer.
-app-welcome-private = Nimbra, sağlayıcınızla oturum açar. Postalarınız bu { -device } üzerinde, şifrelenmiş olarak kalır.
+app-welcome-private = Lookout Mail, sağlayıcınızla oturum açar. Postalarınız bu { -device } üzerinde, şifrelenmiş olarak kalır.
 app-status-other-address = Başka bir adres kullan
 app-google-before = Daha önce Google ile oturum açtınız mı?
 app-use-google-sign-in = Google ile oturum aç
@@ -247,7 +247,7 @@ app-mailbox-back-from-snooze = Ertelemeden döndü
 # An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }: son güncelleme { $time }
-# The same, when it has not answered since Nimbra started.
+# The same, when it has not answered since Lookout Mail started.
 app-mailbox-not-checked = { $account }: yeni e-postalar denetlenemedi
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = Taslak silinmedi: { $error }
@@ -267,8 +267,8 @@ app-diagnostics-body =
 
 app-contacts-about = Bu Mac’teki kişilerden adres önerir, aramada kişileri bulur ve fotoğraflarını gösterir. Hiçbir yere bir şey gönderilmez.
 app-contacts-restricted = Apple Kişiler bu Mac’te kullanılamıyor.
-app-contacts-denied = Nimbra’nın kişilerinizi okumasına izin verilmiyor. Sistem Ayarları’ndan izin verebilirsiniz.
-app-contacts-not-asked = Nimbra’nın kişilerinizi okumak için izninize ihtiyacı var.
+app-contacts-denied = Lookout Mail’nın kişilerinizi okumasına izin verilmiyor. Sistem Ayarları’ndan izin verebilirsiniz.
+app-contacts-not-asked = Lookout Mail’nın kişilerinizi okumak için izninize ihtiyacı var.
 app-contacts-waiting = macOS’in sizden erişim istemesi bekleniyor.
 app-contacts-not-read = Kişileriniz okunamadı.
 app-contacts-reading = Kişileriniz okunuyor.
@@ -316,8 +316,8 @@ app-downloads = İndirilenler
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Posta sunucusunun yanıtı biraz zaman alıyor: büyük bir posta kutusu ilk seferde birkaç dakika sürebilir. Nimbra kendiliğinden denemeye devam eder; sizin bir şey yapmanız gerekmez.
-app-loading-rate-limited = Posta hizmeti, Nimbra’dan bir süre yavaşlamasını istedi. Kendiliğinden denemeye devam eder; sizin bir şey yapmanız gerekmez.
+app-loading-slow = Posta sunucusunun yanıtı biraz zaman alıyor: büyük bir posta kutusu ilk seferde birkaç dakika sürebilir. Lookout Mail kendiliğinden denemeye devam eder; sizin bir şey yapmanız gerekmez.
+app-loading-rate-limited = Posta hizmeti, Lookout Mail’dan bir süre yavaşlamasını istedi. Kendiliğinden denemeye devam eder; sizin bir şey yapmanız gerekmez.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
@@ -329,7 +329,7 @@ app-cooldown-left = { $time } sonra yeniden denenecek
 app-cooldown-now = Yeniden deneniyor…
 # The card's title, and the notification when that starts.
 app-cooldown-title = Eşitleme duraklatıldı
-app-cooldown-body = { $account } posta hizmetinin sınırına ulaştı. Nimbra { $time } sonra kendiliğinden yeniden dener.
+app-cooldown-body = { $account } posta hizmetinin sınırına ulaştı. Lookout Mail { $time } sonra kendiliğinden yeniden dener.
 
 ## For screen readers: the main window's panes.
 

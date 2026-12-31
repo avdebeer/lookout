@@ -78,7 +78,13 @@ pub fn load() -> SaveTo {
         .flatten()
         .and_then(|path| std::fs::read(path).ok())
         .and_then(|bytes| serde_json::from_slice(&bytes).ok())
-        .unwrap_or_default()
+        .unwrap_or_else(|| match crate::nextcloud::initial_destination() {
+            Some(folder) => SaveTo {
+                folder: Some(folder),
+                ask: true,
+            },
+            None => SaveTo::default(),
+        })
 }
 
 /// Blocking: call it off the main thread.

@@ -228,7 +228,7 @@ async fn carry_out(
 #[tool_router(router = choices_router, vis = "pub(super)")]
 impl Tools {
     #[tool(
-        description = "Opens Nimbra's window on a change to mail the user pressed in a view, for them to say yes or no there. Only for Nimbra's own views: change_threads and snooze_threads are yours.",
+        description = "Opens Lookout Mail's window on a change to mail the user pressed in a view, for them to say yes or no there. Only for Lookout Mail's own views: change_threads and snooze_threads are yours.",
         annotations(read_only_hint = true, open_world_hint = false),
         meta = views::for_views()
     )]
@@ -242,7 +242,7 @@ impl Tools {
         let account = input.threads.first().map(|t| t.account.clone());
         let result = async {
             if !views::shown_by(&context) {
-                return Err("only for Nimbra's own views: use change_threads".to_string());
+                return Err("only for Lookout Mail's own views: use change_threads".to_string());
             }
             if ids.is_empty() || ids.len() > MOST_ASKED {
                 return Err(format!("give 1 to {MOST_ASKED} threads"));
@@ -281,7 +281,7 @@ impl Tools {
                     let messages = blocking(move || client.thread(&id)).await?;
                     link = list_of(&messages);
                     let site = link.as_deref().and_then(site_of);
-                    Choice::Unsubscribe(site.ok_or("Nimbra can't ask that list by itself")?)
+                    Choice::Unsubscribe(site.ok_or("Lookout Mail can't ask that list by itself")?)
                 }
                 "accept" | "block" => {
                     // Whoever waits, as the Screener has them: the thread's latest message may
@@ -316,7 +316,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "What the user answered in Nimbra to ask_to_change. Only for Nimbra's own views.",
+        description = "What the user answered in Lookout Mail to ask_to_change. Only for Lookout Mail's own views.",
         annotations(read_only_hint = true, open_world_hint = false),
         meta = views::for_views()
     )]
@@ -326,7 +326,7 @@ impl Tools {
         context: RequestContext<RoleServer>,
     ) -> Result<Json<ChoiceOut>, String> {
         if !views::shown_by(&context) {
-            return Err("only for Nimbra's own views: use change_threads".into());
+            return Err("only for Lookout Mail's own views: use change_threads".into());
         }
         let told = {
             let asked = ASKED.lock().unwrap_or_else(PoisonError::into_inner);
@@ -340,7 +340,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Which of these threads come from a mailing list Nimbra can ask to take the user off, without opening a page. Only for Nimbra's own views.",
+        description = "Which of these threads come from a mailing list Lookout Mail can ask to take the user off, without opening a page. Only for Lookout Mail's own views.",
         annotations(read_only_hint = true, open_world_hint = false),
         meta = views::for_views()
     )]
@@ -352,7 +352,9 @@ impl Tools {
         let detail = format!("{} threads", input.threads.len());
         let result = async {
             if !views::shown_by(&context) {
-                return Err("only for Nimbra's own views: they show it to the user".to_string());
+                return Err(
+                    "only for Lookout Mail's own views: they show it to the user".to_string(),
+                );
             }
             if input.threads.len() > MOST_LOOKED_AT {
                 return Err(format!("give at most {MOST_LOOKED_AT} threads"));

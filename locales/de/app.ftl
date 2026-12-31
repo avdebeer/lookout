@@ -6,22 +6,22 @@ app-notice-view = Ansehen
 app-cancel = Abbrechen
 app-settings-window = Einstellungen
 
-## Where Nimbra keeps sign-ins and mail on this computer.
+## Where Lookout Mail keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra konnte deine Anmeldung nicht aus { -secrets } lesen. Nichts wurde gelöscht und du bist weiter angemeldet. Versuche es noch einmal und erlaube den Zugriff, wenn { $os ->
+app-keychain-refused = Lookout Mail konnte deine Anmeldung nicht aus { -secrets } lesen. Nichts wurde gelöscht und du bist weiter angemeldet. Versuche es noch einmal und erlaube den Zugriff, wenn { $os ->
         [linux] deine Arbeitsumgebung
        *[other] { -os }
     } danach fragt.
 app-keychain-waiting = { $os ->
         [linux] Deine Arbeitsumgebung
        *[other] { -os }
-    } fragt vielleicht nach deinem Passwort oder einer Erlaubnis, eventuell hinter einem anderen Fenster. Nimbra macht weiter, sobald es eine Antwort hat.
-app-store-unavailable = Nimbra konnte nicht öffnen, was es auf diesem { -device } aufbewahrt. Nichts wurde gelöscht. Erlaube den Zugriff auf { $os ->
+    } fragt vielleicht nach deinem Passwort oder einer Erlaubnis, eventuell hinter einem anderen Fenster. Lookout Mail macht weiter, sobald es eine Antwort hat.
+app-store-unavailable = Lookout Mail konnte nicht öffnen, was es auf diesem { -device } aufbewahrt. Nichts wurde gelöscht. Erlaube den Zugriff auf { $os ->
         [macos] den Schlüsselbund
         [windows] die Anmeldeinformationsverwaltung
        *[linux] den Schlüsselbund
-    } und öffne Nimbra erneut.
-app-keyring-unavailable = Nimbra kann deine Anmeldung weder sichern noch lesen: Der Schlüsselbund ist nicht gestartet. Installiere oder starte einen, der den Secret Service anbietet, etwa GNOME Keyring, KWallet oder KeePassXC, und versuche es erneut.
+    } und öffne Lookout Mail erneut.
+app-keyring-unavailable = Lookout Mail kann deine Anmeldung weder sichern noch lesen: Der Schlüsselbund ist nicht gestartet. Installiere oder starte einen, der den Secret Service anbietet, etwa GNOME Keyring, KWallet oder KeePassXC, und versuche es erneut.
 
 ## Mailbox names, as titles.
 
@@ -70,7 +70,7 @@ app-list-changed = Die Liste hat sich inzwischen geändert, daher wurde nichts g
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Die Anmeldung für { $whose } ist abgelaufen. Wechsle zu diesem Konto, um es neu zu verbinden.
 app-another-sign-in-expired = Die Anmeldung für ein anderes Konto ist abgelaufen. Wechsle zu diesem Konto, um es neu zu verbinden.
-app-portable-unguarded = Nimbra konnte seine Ordner auf diesem Laufwerk nicht nur für dich zugänglich machen. Andere, die diesen PC nutzen, können sie öffnen und ändern.
+app-portable-unguarded = Lookout Mail konnte seine Ordner auf diesem Laufwerk nicht nur für dich zugänglich machen. Andere, die diesen PC nutzen, können sie öffnen und ändern.
 app-microsoft-expired = Deine Microsoft-Anmeldung ist abgelaufen. Melde dich erneut an, um fortzufahren.
 app-password-refused = Der Server akzeptiert das Passwort dieses Kontos nicht mehr. Melde dich erneut an, um fortzufahren.
 app-token-refused = Der Server akzeptiert das API-Token dieses Kontos nicht mehr. Melde dich erneut an, um fortzufahren.
@@ -85,9 +85,9 @@ app-delete-forever-title = { $n ->
     }
 app-delete-forever-body = Sie werden endgültig vom Server gelöscht. Das kann nicht rückgängig gemacht werden.
 app-delete-forever = Endgültig löschen
-# An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
+# An assistant (Claude, Cursor…) connects to Lookout Mail for the first time. { $name } is the app.
 app-allow-assistant-title = { $name } erlauben?
-app-allow-assistant-body = { $name } möchte die Assistenten-Werkzeuge von Nimbra nutzen. Es erreicht nur die Konten, die du in Einstellungen › MCP-Assistenten einschaltest, und Nimbra fragt dich, bevor etwas gesendet wird. E-Mails, die es liest, gehen an den Anbieter dieses Assistenten.
+app-allow-assistant-body = { $name } möchte die Assistenten-Werkzeuge von Lookout Mail nutzen. Es erreicht nur die Konten, die du in Einstellungen › MCP-Assistenten einschaltest, und Lookout Mail fragt dich, bevor etwas gesendet wird. E-Mails, die es liest, gehen an den Anbieter dieses Assistenten.
 app-allow-assistant = Erlauben
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Für { $name } senden?
@@ -106,7 +106,7 @@ app-assistant-send-unknown = Du hast noch nie an { $people } geschrieben.
 app-assistant-send-in = Wird in { $n } s gesendet
 app-assistant-sending = Wird für { $name } gesendet…
 app-assistant-unsent = Nicht gesendet. Der Entwurf bleibt in den Entwürfen.
-app-assistant-edit-busy = Beende oder schließe zuerst, was in Nimbra offen ist, und bearbeite dann diese Nachricht.
+app-assistant-edit-busy = Beende oder schließe zuerst, was in Lookout Mail offen ist, und bearbeite dann diese Nachricht.
 app-assistant-edit-changed = Dieser Entwurf wurde inzwischen geändert. Hier ist der aktuelle Stand, ohne deine Änderungen aus der Unterhaltung.
 app-assistant-answer = Frage des Assistenten beantworten
 app-assistant-send-people = { $n } Empfänger
@@ -136,7 +136,7 @@ app-assistant-setting-then = Wird zu
 app-assistant-setting-on = Ein
 app-assistant-setting-off = Aus
 app-assistant-suggest-title = Darf { $name } Änderungen an diesem Entwurf vorschlagen?
-app-assistant-suggest-body = { $name } möchte Änderungen an „{ $subject }“ in { $account } vorschlagen. Du nimmst sie in der Nachricht an oder lehnst sie ab. Bis du Nimbra beendest, kann { $name } lesen, was du in diesem Entwurf schreibst, und weitere Vorschläge machen.
+app-assistant-suggest-body = { $name } möchte Änderungen an „{ $subject }“ in { $account } vorschlagen. Du nimmst sie in der Nachricht an oder lehnst sie ab. Bis du Lookout Mail beendest, kann { $name } lesen, was du in diesem Entwurf schreibst, und weitere Vorschläge machen.
 app-assistant-settings-title = { $n ->
         [1] Darf { $name } eine Einstellung ändern?
        *[other] Darf { $name } { $n } Einstellungen ändern?
@@ -154,7 +154,7 @@ app-assistant-settings-shortcut = Kurzbefehl: { $action }
 app-assistant-settings-hide-sidebar = Seitenleiste ausblenden
 app-assistant-settings-hidden-mailboxes = Ausgeblendete Postfächer
 app-full-access-title = Noch eine Berechtigung
-app-full-access-body = Endgültiges Löschen braucht den vollen E-Mail-Zugriff bei Google, den Nimbra erst anfragt, wenn er nötig ist. Google öffnet sich in deinem Browser, um ihn zu erlauben; bis dahin wird nichts gelöscht.
+app-full-access-body = Endgültiges Löschen braucht den vollen E-Mail-Zugriff bei Google, den Lookout Mail erst anfragt, wenn er nötig ist. Google öffnet sich in deinem Browser, um ihn zu erlauben; bis dahin wird nichts gelöscht.
 app-full-access-continue = Im Browser fortfahren
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -199,7 +199,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Erneut anmelden
 app-status-sign-in = Anmelden
-app-status-microsoft-ended = Microsoft hat die Anmeldung dieses Kontos beendet. Nimbra öffnet Microsoft in deinem Browser, damit du dich erneut anmelden kannst.
+app-status-microsoft-ended = Microsoft hat die Anmeldung dieses Kontos beendet. Lookout Mail öffnet Microsoft in deinem Browser, damit du dich erneut anmelden kannst.
 app-status-waiting-microsoft = Warten auf Microsoft
 app-status-waiting-google = Warten auf Google
 app-status-finish-in-browser = Schließe die Anmeldung in deinem Browser ab und komm dann hierher zurück.
@@ -210,7 +210,7 @@ app-status-own-servers = Der Mailserver akzeptiert das Passwort dieses Kontos ni
 app-status-connect = Verbinde deinen Posteingang
 app-status-first-gmail = Füge Gmail mit einem App-Passwort aus deinem Google-Konto hinzu oder eine andere Adresse. Deine E-Mails bleiben verschlüsselt auf diesem { -device }.
 app-status-add-gmail = Gmail hinzufügen
-app-status-google = Nimbra öffnet Google in deinem Browser zur Anmeldung. Es kann deine E-Mails lesen und archivieren und senden, was du schreibst. Bevor E-Mails endgültig gelöscht werden, fragt Google dich um Erlaubnis.
+app-status-google = Lookout Mail öffnet Google in deinem Browser zur Anmeldung. Es kann deine E-Mails lesen und archivieren und senden, was du schreibst. Bevor E-Mails endgültig gelöscht werden, fragt Google dich um Erlaubnis.
 app-status-connect-gmail = Gmail verbinden
 app-status-failed = Etwas ist schiefgelaufen
 app-status-try-again = Erneut versuchen
@@ -221,7 +221,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Dein Posteingang wird geladen
 app-status-few-seconds = Das dauert ein paar Sekunden.
-app-welcome-private = Nimbra meldet sich bei deinem Anbieter an. Deine E-Mails bleiben verschlüsselt auf diesem { -device }.
+app-welcome-private = Lookout Mail meldet sich bei deinem Anbieter an. Deine E-Mails bleiben verschlüsselt auf diesem { -device }.
 app-status-other-address = Andere Adresse verwenden
 app-google-before = Schon einmal mit Google angemeldet?
 app-use-google-sign-in = Mit Google anmelden
@@ -243,7 +243,7 @@ app-mailbox-back-from-snooze = Wieder da
 # An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }: zuletzt aktualisiert { $time }
-# The same, when it has not answered since Nimbra started.
+# The same, when it has not answered since Lookout Mail started.
 app-mailbox-not-checked = { $account }: Prüfen auf neue E-Mails nicht möglich
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = Der Entwurf wurde nicht gelöscht: { $error }
@@ -263,8 +263,8 @@ app-diagnostics-body =
 
 app-contacts-about = Schlägt Adressen vor, findet Personen in der Suche und zeigt ihre Fotos, aus den Kontakten auf diesem Mac. Nichts wird irgendwohin gesendet.
 app-contacts-restricted = Apple Kontakte ist auf diesem Mac nicht verfügbar.
-app-contacts-denied = Nimbra darf deine Kontakte nicht lesen. Du kannst es in den Systemeinstellungen erlauben.
-app-contacts-not-asked = Nimbra braucht deine Erlaubnis, um deine Kontakte zu lesen.
+app-contacts-denied = Lookout Mail darf deine Kontakte nicht lesen. Du kannst es in den Systemeinstellungen erlauben.
+app-contacts-not-asked = Lookout Mail braucht deine Erlaubnis, um deine Kontakte zu lesen.
 app-contacts-waiting = Warten, bis macOS dich um Zugriff bittet.
 app-contacts-not-read = Deine Kontakte konnten nicht gelesen werden.
 app-contacts-reading = Deine Kontakte werden gelesen.
@@ -312,8 +312,8 @@ app-downloads = Downloads
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Der Mailserver braucht eine Weile für die Antwort: Ein großes Postfach kann beim ersten Mal einige Minuten dauern. Nimbra versucht es von selbst weiter; du musst nichts tun.
-app-loading-rate-limited = Der Maildienst hat Nimbra gebeten, kurz langsamer zu machen. Es versucht es von selbst weiter; du musst nichts tun.
+app-loading-slow = Der Mailserver braucht eine Weile für die Antwort: Ein großes Postfach kann beim ersten Mal einige Minuten dauern. Lookout Mail versucht es von selbst weiter; du musst nichts tun.
+app-loading-rate-limited = Der Maildienst hat Lookout Mail gebeten, kurz langsamer zu machen. Es versucht es von selbst weiter; du musst nichts tun.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
@@ -325,7 +325,7 @@ app-cooldown-left = Neuer Versuch in { $time }
 app-cooldown-now = Neuer Versuch…
 # The card's title, and the notification when that starts.
 app-cooldown-title = Synchronisierung pausiert
-app-cooldown-body = { $account } hat das Limit seines Maildienstes erreicht. Nimbra versucht es in { $time } von selbst erneut.
+app-cooldown-body = { $account } hat das Limit seines Maildienstes erreicht. Lookout Mail versucht es in { $time } von selbst erneut.
 
 ## For screen readers: the main window's panes.
 

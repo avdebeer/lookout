@@ -1,5 +1,5 @@
-# Nimbra's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
-# draft to change and send. Short: they are often narrow. The buttons Nimbra has elsewhere
+# Lookout Mail's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
+# draft to change and send. Short: they are often narrow. The buttons Lookout Mail has elsewhere
 # (Archive, Reply, Send…) keep their words from there.
 
 ## The list of emails
@@ -33,7 +33,7 @@ mcp-view-more-emails =
 # { $name } is a person or a company.
 mcp-view-blocked = Zablokováno: { $name }
 mcp-view-left-list = Odběr odhlášen: { $name }
-# Nimbra is asking in a small window of its own.
+# Lookout Mail is asking in a small window of its own.
 mcp-view-answer-there = Odpověz v okně Nimbry.
 # The user said no there.
 mcp-view-nothing-changed = Nic se nezměnilo.
@@ -81,12 +81,12 @@ mcp-view-draft-text = Text konceptu
 mcp-view-from = Od { $address }
 # For screen readers: takes a recipient off. { $name } is their name or address.
 mcp-view-remove = Odstranit { $name }
-# A button, for screen readers and as a tooltip: opens the draft in Nimbra's composer.
+# A button, for screen readers and as a tooltip: opens the draft in Lookout Mail's composer.
 mcp-view-open-in-nimbra = Otevřít v Nimbře
 mcp-view-opened-in-nimbra = Otevřeno v okně psaní Nimbry.
 # A button: goes on in the conversation after all.
 mcp-view-edit-here = Upravit tady
-# Under the text: what Nimbra adds below it.
+# Under the text: what Lookout Mail adds below it.
 mcp-view-signed-quoted = Podpis a citovaná zpráva se přidají níže.
 mcp-view-signed = Podpis se přidá níže.
 mcp-view-quoted = Citovaná zpráva se přidá níže.
@@ -100,13 +100,13 @@ mcp-view-edits = Tvé změny se odešlou se zprávou. Když ji otevřeš, zůsta
 mcp-view-edited = Změněno tady
 mcp-view-confirm-there = Čeká se na tvé potvrzení v Nimbře…
 # The user said yes, and can still undo it for a few seconds.
-mcp-view-queued = Potvrzeno: Nimbra zprávu odesílá.
+mcp-view-queued = Potvrzeno: Lookout Mail zprávu odesílá.
 mcp-view-sent = Odesláno.
 mcp-view-not-sent = Neodesláno.
 mcp-view-deleted = Koncept smazán.
 mcp-view-gone = Tento koncept byl odeslán, smazán nebo převzat v Nimbře.
 mcp-view-scheduled = Naplánováno v Nimbře: chceš-li něco změnit, zruš tam plán.
-# The draft was changed in Nimbra or by the assistant while it was changed here. The two
+# The draft was changed in Lookout Mail or by the assistant while it was changed here. The two
 # buttons after it choose a version.
 mcp-view-changed = Tento koncept se mezitím změnil jinde.
 mcp-view-see-theirs = Zobrazit novou verzi
@@ -116,9 +116,9 @@ mcp-view-keep-mine = Ponechat mou
 
 mcp-view-failed = Nepovedlo se to. Zkus to za chvíli znovu, nebo to udělej v Nimbře.
 mcp-view-error-level = Tento účet to nedovoluje. Změnit to můžeš v Nastavení › Asistenti MCP.
-mcp-view-error-busy = Nimbra je zaneprázdněná. Zkus to znovu za chvíli.
+mcp-view-error-busy = Lookout Mail je zaneprázdněná. Zkus to znovu za chvíli.
 mcp-view-error-too-many = Příliš mnoho požadavků najednou. Zkus to znovu za minutu.
-mcp-view-error-asking = Nimbra se tě ptá na něco jiného. Nejdřív odpověz na to.
+mcp-view-error-asking = Lookout Mail se tě ptá na něco jiného. Nejdřív odpověz na to.
 mcp-view-error-open = V Nimbře je otevřené něco jiného. Nejdřív to dokonči nebo zavři.
 # Someone new was accepted or blocked already.
 mcp-view-error-answered = Na odpověď už tam nikdo nečeká.

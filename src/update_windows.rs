@@ -1,26 +1,26 @@
 //! Updates on Windows (see `update.rs` for the checks every system shares).
 //!
 //! The release build reads the Windows release's feed: the newest version, its installer
-//! (`Nimbra-Setup-<version>.exe` on Nimbra's GitHub releases), the installer's SHA-256, and
+//! (`LookoutMail-Setup-<version>.exe` on Nimbra's GitHub releases), the installer's SHA-256, and
 //! Nimbra's Ed25519 signature of that version and checksum. The installer is not signed by
 //! Microsoft yet, so the signature is what says it is Nimbra's: the key that makes it is
 //! kept only as a GitHub secret, and the one that checks it is built in (`KEY`). An
 //! installer that fails either check is never kept, and never run.
 //!
 //! A checked installer waits in `%LOCALAPPDATA%\Nimbra\Cache\update`, with the version it
-//! is. Once Nimbra quits it runs there quietly (`/VERYSILENT`), replacing nimbra.exe, and
+//! is. Once Nimbra quits it runs there quietly (`/VERYSILENT`), replacing lookout-mail.exe, and
 //! opens the new Nimbra when the person asked for a restart (`/RELAUNCH=1`, see
 //! `windows/installer.iss`). Nimbra downloads it itself, so it carries no mark of the web
 //! and Windows does not stop it as a file from a browser.
 //!
 //! A portable copy (`folders::is_portable`) has no installer: it reads the same feed's
-//! `portable` entry, the release's `Nimbra-Portable-<version>.zip`, which must match its
+//! `portable` entry, the release's `LookoutMail-Portable-<version>.zip`, which must match its
 //! SHA-256 and carry Nimbra's signature of a text of its own (`portable_signed_text`). The
-//! checked zip's nimbra.exe and nimbra-mcp.exe wait in `<copy>\Cache\update`. Once Nimbra
+//! checked zip's lookout-mail.exe and lookout-mail-mcp.exe wait in `<copy>\Cache\update`. Once Nimbra
 //! quits they take the old ones' place (`swap`): a running program can be renamed, not
 //! replaced, so each old one is set aside as `<name>.old`, removed at the next start
 //! (`remove_replaced`), and a step that fails puts every old one back. A copy asked to
-//! restart starts the new nimbra.exe, which waits for this one to end (`wait_for_previous`).
+//! restart starts the new lookout-mail.exe, which waits for this one to end (`wait_for_previous`).
 
 use std::io::Read as _;
 use std::os::windows::process::CommandExt as _;
@@ -35,16 +35,16 @@ use super::{Manifest, Reporter, download, newer, signed_with, work_dir};
 use super::UPDATE_KEY as KEY;
 
 /// The checked installer, and the file with its version, in the update folder.
-const INSTALLER: &str = "Nimbra-Setup.exe";
+const INSTALLER: &str = "LookoutMail-Setup.exe";
 const VERSION: &str = "version";
 
-/// The installer's own uninstaller, next to nimbra.exe only in a copy it installed.
+/// The installer's own uninstaller, next to lookout-mail.exe only in a copy it installed.
 const UNINSTALLER: &str = "unins000.exe";
 
 /// A portable copy's programs, as the release's zip has them and as they wait in the update
 /// folder: the app, and the assistants' helper beside it.
-const APP: &str = "nimbra.exe";
-const HELPER: &str = "nimbra-mcp.exe";
+const APP: &str = "lookout-mail.exe";
+const HELPER: &str = "lookout-mail-mcp.exe";
 
 /// What a new Nimbra, started by the one it replaced, finds the old one's process id in, to
 /// wait for it to end before it starts (`wait_for_previous`).
@@ -64,7 +64,7 @@ enum Install {
 }
 
 /// How the Nimbra at `exe` was put there, if it updates at all. An installed copy is the
-/// installer's even with `NIMBRA_HOME` set: the installer still owns its folder.
+/// installer's even with `LOOKOUT_MAIL_HOME` set: the installer still owns its folder.
 fn install_of(exe: &Path) -> Option<Install> {
     if exe.parent()?.join(UNINSTALLER).is_file() {
         return Some(Install::Installer);
@@ -101,7 +101,7 @@ fn signed_by_nimbra(key: &[u8; 32], version: &str, sha256: &str, signature: &str
     signed_with(key, &signed_text(version, sha256), signature)
 }
 
-/// The nimbra.exe this process runs from, when it updates itself: a copy the installer put
+/// The lookout-mail.exe this process runs from, when it updates itself: a copy the installer put
 /// there, or a portable copy (not one run from a build folder or a download).
 pub fn bundle() -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?.canonicalize().ok()?;
@@ -170,7 +170,7 @@ fn fetch_portable(
     let version = &manifest.version;
     if !manifest
         .url
-        .ends_with(&format!("/v{version}/Nimbra-Portable-{version}.zip"))
+        .ends_with(&format!("/v{version}/LookoutMail-Portable-{version}.zip"))
     {
         bail!("{}", t!("system-update-error-not-ours"));
     }
@@ -300,7 +300,7 @@ fn replace_portable(work: &Path, exe: &Path) -> std::io::Result<()> {
     Ok(())
 }
 
-/// Starts `program` (the new nimbra.exe, or the old one when the update could not go in),
+/// Starts `program` (the new lookout-mail.exe, or the old one when the update could not go in),
 /// to begin once this process has ended (`wait_for_previous`): while this one runs, a
 /// second Nimbra only hands over to it (`one_instance`).
 fn start_after_this(program: &Path) {
@@ -409,7 +409,7 @@ impl Files for Disk {
     }
 }
 
-/// `path` with `suffix` after its name: `nimbra.exe` and `.new`, `nimbra.exe.new`.
+/// `path` with `suffix` after its name: `lookout-mail.exe` and `.new`, `lookout-mail.exe.new`.
 fn suffixed(path: &Path, suffix: &str) -> PathBuf {
     let mut name = path.as_os_str().to_owned();
     name.push(suffix);
@@ -671,7 +671,7 @@ mod tests {
         assert_eq!(unzip(&zip, "portable"), Some(Vec::new()));
         assert_eq!(unzip(&zip, "other.exe"), None);
         // Only at the zip's top.
-        let nested = zip_of(&[("Nimbra/nimbra.exe", app.as_slice(), true)]);
+        let nested = zip_of(&[("Lookout Mail/lookout-mail.exe", app.as_slice(), true)]);
         assert_eq!(unzip(&nested, APP), None);
     }
 
@@ -753,55 +753,64 @@ mod tests {
     /// The two programs waiting in the update folder, and the ones they replace.
     fn pairs() -> [(PathBuf, PathBuf); 2] {
         [
-            ("work/nimbra.exe".into(), "copy/nimbra.exe".into()),
-            ("work/nimbra-mcp.exe".into(), "copy/nimbra-mcp.exe".into()),
+            (
+                "work/lookout-mail.exe".into(),
+                "copy/lookout-mail.exe".into(),
+            ),
+            (
+                "work/lookout-mail-mcp.exe".into(),
+                "copy/lookout-mail-mcp.exe".into(),
+            ),
         ]
     }
 
-    /// A portable copy with an update waiting, its nimbra.exe running.
+    /// A portable copy with an update waiting, its lookout-mail.exe running.
     fn running_copy() -> Fake {
         let mut fake = Fake::default();
         for (path, bytes) in [
-            ("work/nimbra.exe", "new app"),
-            ("work/nimbra-mcp.exe", "new helper"),
-            ("copy/nimbra.exe", "old app"),
-            ("copy/nimbra-mcp.exe", "old helper"),
+            ("work/lookout-mail.exe", "new app"),
+            ("work/lookout-mail-mcp.exe", "new helper"),
+            ("copy/lookout-mail.exe", "old app"),
+            ("copy/lookout-mail-mcp.exe", "old helper"),
         ] {
             fake.files.insert(path.into(), bytes);
         }
-        fake.running.insert("copy/nimbra.exe".into());
+        fake.running.insert("copy/lookout-mail.exe".into());
         fake
     }
 
     /// The copy's folder as it was before the update: nothing moved, nothing left over.
     fn as_before(fake: &Fake) {
-        assert_eq!(fake.at("copy/nimbra.exe"), Some("old app"));
-        assert_eq!(fake.at("copy/nimbra-mcp.exe"), Some("old helper"));
+        assert_eq!(fake.at("copy/lookout-mail.exe"), Some("old app"));
+        assert_eq!(fake.at("copy/lookout-mail-mcp.exe"), Some("old helper"));
         for left in [".new", ".old"] {
             for program in [APP, HELPER] {
                 assert_eq!(fake.at(&format!("copy/{program}{left}")), None);
             }
         }
-        assert!(fake.running.contains(Path::new("copy/nimbra.exe")));
+        assert!(fake.running.contains(Path::new("copy/lookout-mail.exe")));
     }
 
     #[test]
     fn an_update_takes_both_programs_places_and_sets_the_old_ones_aside() {
         let mut fake = running_copy();
         swap(&mut fake, &pairs()).unwrap();
-        assert_eq!(fake.at("copy/nimbra.exe"), Some("new app"));
-        assert_eq!(fake.at("copy/nimbra-mcp.exe"), Some("new helper"));
-        assert_eq!(fake.at("copy/nimbra.exe.old"), Some("old app"));
-        assert_eq!(fake.at("copy/nimbra-mcp.exe.old"), Some("old helper"));
-        assert!(fake.running.contains(Path::new("copy/nimbra.exe.old")));
-        assert_eq!(fake.at("copy/nimbra.exe.new"), None);
-        assert_eq!(fake.at("copy/nimbra-mcp.exe.new"), None);
+        assert_eq!(fake.at("copy/lookout-mail.exe"), Some("new app"));
+        assert_eq!(fake.at("copy/lookout-mail-mcp.exe"), Some("new helper"));
+        assert_eq!(fake.at("copy/lookout-mail.exe.old"), Some("old app"));
+        assert_eq!(fake.at("copy/lookout-mail-mcp.exe.old"), Some("old helper"));
+        assert!(
+            fake.running
+                .contains(Path::new("copy/lookout-mail.exe.old"))
+        );
+        assert_eq!(fake.at("copy/lookout-mail.exe.new"), None);
+        assert_eq!(fake.at("copy/lookout-mail-mcp.exe.new"), None);
     }
 
     #[test]
     fn a_copy_that_fails_leaves_the_folder_as_it_was() {
         let mut fake = running_copy();
-        fake.fail = Some("copy/nimbra-mcp.exe.new".into());
+        fake.fail = Some("copy/lookout-mail-mcp.exe.new".into());
         assert!(swap(&mut fake, &pairs()).is_err());
         as_before(&fake);
     }
@@ -810,12 +819,12 @@ mod tests {
     fn a_program_that_cant_go_in_puts_every_old_one_back() {
         // The helper's: the app is already in by then.
         let mut fake = running_copy();
-        fake.fail = Some("copy/nimbra-mcp.exe".into());
+        fake.fail = Some("copy/lookout-mail-mcp.exe".into());
         assert!(swap(&mut fake, &pairs()).is_err());
         as_before(&fake);
         // The app's own.
         let mut fake = running_copy();
-        fake.fail = Some("copy/nimbra.exe".into());
+        fake.fail = Some("copy/lookout-mail.exe".into());
         assert!(swap(&mut fake, &pairs()).is_err());
         as_before(&fake);
     }
@@ -823,41 +832,47 @@ mod tests {
     #[test]
     fn a_helper_the_copy_lacked_is_added() {
         let mut fake = running_copy();
-        fake.files.remove(Path::new("copy/nimbra-mcp.exe"));
+        fake.files.remove(Path::new("copy/lookout-mail-mcp.exe"));
         swap(&mut fake, &pairs()).unwrap();
-        assert_eq!(fake.at("copy/nimbra-mcp.exe"), Some("new helper"));
-        assert_eq!(fake.at("copy/nimbra-mcp.exe.old"), None);
+        assert_eq!(fake.at("copy/lookout-mail-mcp.exe"), Some("new helper"));
+        assert_eq!(fake.at("copy/lookout-mail-mcp.exe.old"), None);
     }
 
     #[test]
     fn an_old_helper_still_running_is_left_and_the_next_set_aside_beside_it() {
         let mut fake = running_copy();
         fake.files
-            .insert("copy/nimbra-mcp.exe.old".into(), "older helper");
-        fake.running.insert("copy/nimbra-mcp.exe.old".into());
+            .insert("copy/lookout-mail-mcp.exe.old".into(), "older helper");
+        fake.running.insert("copy/lookout-mail-mcp.exe.old".into());
         swap(&mut fake, &pairs()).unwrap();
-        assert_eq!(fake.at("copy/nimbra-mcp.exe"), Some("new helper"));
-        assert_eq!(fake.at("copy/nimbra-mcp.exe.old"), Some("older helper"));
-        assert_eq!(fake.at("copy/nimbra-mcp.exe.1.old"), Some("old helper"));
+        assert_eq!(fake.at("copy/lookout-mail-mcp.exe"), Some("new helper"));
+        assert_eq!(
+            fake.at("copy/lookout-mail-mcp.exe.old"),
+            Some("older helper")
+        );
+        assert_eq!(
+            fake.at("copy/lookout-mail-mcp.exe.1.old"),
+            Some("old helper")
+        );
     }
 
     #[test]
     fn only_programs_an_update_set_aside_are_removed_at_start() {
         let programs = [APP, HELPER];
         for file in [
-            "nimbra.exe.old",
-            "nimbra.exe.3.old",
-            "nimbra-mcp.exe.old",
-            "nimbra-mcp.exe.12.old",
+            "lookout-mail.exe.old",
+            "lookout-mail.exe.3.old",
+            "lookout-mail-mcp.exe.old",
+            "lookout-mail-mcp.exe.12.old",
         ] {
             assert!(set_aside(file, &programs), "{file}");
         }
         for file in [
-            "nimbra.exe",
-            "nimbra.exe.new",
-            "nimbra.exe.x.old",
-            "nimbra.exe..old",
-            "nimbra.exe.oldish",
+            "lookout-mail.exe",
+            "lookout-mail.exe.new",
+            "lookout-mail.exe.x.old",
+            "lookout-mail.exe..old",
+            "lookout-mail.exe.oldish",
             "other.exe.old",
             "portable",
         ] {

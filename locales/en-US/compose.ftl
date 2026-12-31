@@ -89,7 +89,7 @@ compose-status-signed-out = Sign in again to send.
 compose-status-drop = Drop files here to attach them.
 compose-discard-draft = Discard draft
 compose-send-later = Send later
-compose-send-later-tip = Sent from this { -device } while Nimbra is running
+compose-send-later-tip = Sent from this { -device } while Lookout Mail is running
 compose-send = Send
 
 # Asked when a composer with something written is closed.

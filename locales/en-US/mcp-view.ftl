@@ -1,5 +1,5 @@
-# Nimbra's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
-# draft to change and send. Short: they are often narrow. The buttons Nimbra has elsewhere
+# Lookout Mail's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
+# draft to change and send. Short: they are often narrow. The buttons Lookout Mail has elsewhere
 # (Archive, Reply, Send…) keep their words from there.
 
 ## The list of emails
@@ -29,8 +29,8 @@ mcp-view-more-emails =
 # { $name } is a person or a company.
 mcp-view-blocked = Blocked: { $name }
 mcp-view-left-list = Unsubscribed from { $name }
-# Nimbra is asking in a small window of its own.
-mcp-view-answer-there = Answer in Nimbra’s window.
+# Lookout Mail is asking in a small window of its own.
+mcp-view-answer-there = Answer in Lookout Mail’s window.
 # The user said no there.
 mcp-view-nothing-changed = Nothing was changed.
 mcp-view-mailbox-empty = Nothing left in this mailbox.
@@ -57,11 +57,11 @@ mcp-view-not-all = Some emails could not be archived.
 mcp-view-file-opened = { $file } is open on your computer.
 # Sent as the user's own words to the assistant, which then writes a draft. A request, as
 # one speaks to an assistant.
-mcp-view-ask-reply = Reply to the email I picked in the Nimbra list
+mcp-view-ask-reply = Reply to the email I picked in the Lookout Mail list
 # The assistant's app can't take that message.
 mcp-view-ask-yourself = Ask in the conversation to reply to this email.
 mcp-view-opening = Opening…
-mcp-view-cut = The end of this email is in Nimbra.
+mcp-view-cut = The end of this email is in Lookout Mail.
 
 ## The draft
 
@@ -73,32 +73,32 @@ mcp-view-draft-text = Text of the draft
 mcp-view-from = From { $address }
 # For screen readers: takes a recipient off. { $name } is their name or address.
 mcp-view-remove = Remove { $name }
-# A button, for screen readers and as a tooltip: opens the draft in Nimbra's composer.
-mcp-view-open-in-nimbra = Open in Nimbra
-mcp-view-opened-in-nimbra = Open in Nimbra’s composer.
+# A button, for screen readers and as a tooltip: opens the draft in Lookout Mail's composer.
+mcp-view-open-in-nimbra = Open in Lookout Mail
+mcp-view-opened-in-nimbra = Open in Lookout Mail’s composer.
 # A button: goes on in the conversation after all.
 mcp-view-edit-here = Edit here
-# Under the text: what Nimbra adds below it.
+# Under the text: what Lookout Mail adds below it.
 mcp-view-signed-quoted = The signature and the quoted message go below.
 mcp-view-signed = The signature goes below.
 mcp-view-quoted = The quoted message goes below.
 # What became of the draft.
-mcp-view-made = Draft created, available in Nimbra.
+mcp-view-made = Draft created, available in Lookout Mail.
 # This account doesn't let assistants ask to send.
-mcp-view-send-from-nimbra = Draft created, to send from Nimbra.
+mcp-view-send-from-nimbra = Draft created, to send from Lookout Mail.
 # Seen on a phone, where nothing can be pressed.
-mcp-view-send-from-computer = Draft created, to send from Nimbra on your computer.
-mcp-view-edits = Your changes go with the message. Opening it keeps them in Nimbra.
+mcp-view-send-from-computer = Draft created, to send from Lookout Mail on your computer.
+mcp-view-edits = Your changes go with the message. Opening it keeps them in Lookout Mail.
 mcp-view-edited = Changed here
-mcp-view-confirm-there = Waiting for your confirmation in Nimbra…
+mcp-view-confirm-there = Waiting for your confirmation in Lookout Mail…
 # The user said yes, and can still undo it for a few seconds.
-mcp-view-queued = Confirmed: Nimbra is sending it.
+mcp-view-queued = Confirmed: Lookout Mail is sending it.
 mcp-view-sent = Sent.
 mcp-view-not-sent = Not sent.
 mcp-view-deleted = Draft deleted.
-mcp-view-gone = This draft has been sent, deleted or taken up in Nimbra.
-mcp-view-scheduled = Scheduled in Nimbra: cancel it there to change it.
-# The draft was changed in Nimbra or by the assistant while it was changed here. The two
+mcp-view-gone = This draft has been sent, deleted or taken up in Lookout Mail.
+mcp-view-scheduled = Scheduled in Lookout Mail: cancel it there to change it.
+# The draft was changed in Lookout Mail or by the assistant while it was changed here. The two
 # buttons after it choose a version.
 mcp-view-changed = This draft has changed elsewhere in the meantime.
 mcp-view-see-theirs = See the new one
@@ -106,11 +106,11 @@ mcp-view-keep-mine = Keep mine
 
 ## When something doesn't work
 
-mcp-view-failed = It didn’t work. Try again in a moment, or do it in Nimbra.
+mcp-view-failed = It didn’t work. Try again in a moment, or do it in Lookout Mail.
 mcp-view-error-level = This account doesn’t allow this. You can change it in Settings › Assistants MCP.
-mcp-view-error-busy = Nimbra is busy. Try again in a moment.
+mcp-view-error-busy = Lookout Mail is busy. Try again in a moment.
 mcp-view-error-too-many = Too many requests at once. Try again in a minute.
-mcp-view-error-asking = Nimbra is asking you something else. Answer that first.
-mcp-view-error-open = Nimbra has something else open. Finish or close it first.
+mcp-view-error-asking = Lookout Mail is asking you something else. Answer that first.
+mcp-view-error-open = Lookout Mail has something else open. Finish or close it first.
 # Someone new was accepted or blocked already.
 mcp-view-error-answered = Nobody is waiting for an answer there any more.

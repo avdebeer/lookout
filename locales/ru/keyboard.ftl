@@ -55,7 +55,7 @@ keyboard-zoom = Размер текста писем (добавьте { $os ->
 keyboard-full-view = Читать во всё окно / назад к списку
 keyboard-settings = Настройки / эти сочетания клавиш
 keyboard-close = Закрыть окно / выйти
-keyboard-minimise = Свернуть / скрыть Nimbra
+keyboard-minimise = Свернуть / скрыть Lookout Mail
 # Between keys: "G then I".
 keyboard-then = затем
 # An action with no key set.

@@ -1,5 +1,5 @@
-# Nimbra's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
-# draft to change and send. Short: they are often narrow. The buttons Nimbra has elsewhere
+# Lookout Mail's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
+# draft to change and send. Short: they are often narrow. The buttons Lookout Mail has elsewhere
 # (Archive, Reply, Send…) keep their words from there.
 
 ## The list of emails
@@ -33,8 +33,8 @@ mcp-view-more-emails =
 # { $name } is a person or a company.
 mcp-view-blocked = Заблоковано: { $name }
 mcp-view-left-list = Вас відписано від розсилки: { $name }
-# Nimbra is asking in a small window of its own.
-mcp-view-answer-there = Дайте відповідь у вікні Nimbra.
+# Lookout Mail is asking in a small window of its own.
+mcp-view-answer-there = Дайте відповідь у вікні Lookout Mail.
 # The user said no there.
 mcp-view-nothing-changed = Нічого не змінено.
 mcp-view-mailbox-empty = У цій скриньці більше нічого не залишилося.
@@ -65,11 +65,11 @@ mcp-view-not-all = Деякі листи не вдалося архівуват�
 mcp-view-file-opened = Файл { $file } відкрито на вашому комп’ютері.
 # Sent as the user's own words to the assistant, which then writes a draft. A request, as
 # one speaks to an assistant.
-mcp-view-ask-reply = Дай відповідь на лист, вибраний мною у списку Nimbra
+mcp-view-ask-reply = Дай відповідь на лист, вибраний мною у списку Lookout Mail
 # The assistant's app can't take that message.
 mcp-view-ask-yourself = Попросіть у розмові відповісти на цей лист.
 mcp-view-opening = Відкриття…
-mcp-view-cut = Кінець цього листа є в Nimbra.
+mcp-view-cut = Кінець цього листа є в Lookout Mail.
 
 ## The draft
 
@@ -81,32 +81,32 @@ mcp-view-draft-text = Текст чернетки
 mcp-view-from = Від { $address }
 # For screen readers: takes a recipient off. { $name } is their name or address.
 mcp-view-remove = Вилучити { $name }
-# A button, for screen readers and as a tooltip: opens the draft in Nimbra's composer.
-mcp-view-open-in-nimbra = Відкрити в Nimbra
-mcp-view-opened-in-nimbra = Відкрито в редакторі Nimbra.
+# A button, for screen readers and as a tooltip: opens the draft in Lookout Mail's composer.
+mcp-view-open-in-nimbra = Відкрити в Lookout Mail
+mcp-view-opened-in-nimbra = Відкрито в редакторі Lookout Mail.
 # A button: goes on in the conversation after all.
 mcp-view-edit-here = Редагувати тут
-# Under the text: what Nimbra adds below it.
+# Under the text: what Lookout Mail adds below it.
 mcp-view-signed-quoted = Нижче додадуться підпис і цитований лист.
 mcp-view-signed = Нижче додасться підпис.
 mcp-view-quoted = Нижче додасться цитований лист.
 # What became of the draft.
-mcp-view-made = Чернетку створено, вона доступна в Nimbra.
+mcp-view-made = Чернетку створено, вона доступна в Lookout Mail.
 # This account doesn't let assistants ask to send.
-mcp-view-send-from-nimbra = Чернетку створено, надіслати її можна з Nimbra.
+mcp-view-send-from-nimbra = Чернетку створено, надіслати її можна з Lookout Mail.
 # Seen on a phone, where nothing can be pressed.
-mcp-view-send-from-computer = Чернетку створено, надіслати її можна з Nimbra на комп’ютері.
-mcp-view-edits = Ваші зміни буде надіслано разом із листом. Якщо відкрити його, вони збережуться в Nimbra.
+mcp-view-send-from-computer = Чернетку створено, надіслати її можна з Lookout Mail на комп’ютері.
+mcp-view-edits = Ваші зміни буде надіслано разом із листом. Якщо відкрити його, вони збережуться в Lookout Mail.
 mcp-view-edited = Змінено тут
-mcp-view-confirm-there = Очікування вашого підтвердження в Nimbra…
+mcp-view-confirm-there = Очікування вашого підтвердження в Lookout Mail…
 # The user said yes, and can still undo it for a few seconds.
-mcp-view-queued = Підтверджено: Nimbra надсилає лист.
+mcp-view-queued = Підтверджено: Lookout Mail надсилає лист.
 mcp-view-sent = Надіслано.
 mcp-view-not-sent = Не надіслано.
 mcp-view-deleted = Чернетку видалено.
-mcp-view-gone = Цю чернетку вже надіслано, видалено або відкрито для роботи в Nimbra.
-mcp-view-scheduled = Заплановано в Nimbra: щоб внести зміни, скасуйте там розклад.
-# The draft was changed in Nimbra or by the assistant while it was changed here. The two
+mcp-view-gone = Цю чернетку вже надіслано, видалено або відкрито для роботи в Lookout Mail.
+mcp-view-scheduled = Заплановано в Lookout Mail: щоб внести зміни, скасуйте там розклад.
+# The draft was changed in Lookout Mail or by the assistant while it was changed here. The two
 # buttons after it choose a version.
 mcp-view-changed = Тим часом цю чернетку змінено в іншому місці.
 mcp-view-see-theirs = Показати нову
@@ -114,11 +114,11 @@ mcp-view-keep-mine = Залишити мою
 
 ## When something doesn't work
 
-mcp-view-failed = Не вдалося. Спробуйте ще раз трохи згодом або зробіть це в Nimbra.
+mcp-view-failed = Не вдалося. Спробуйте ще раз трохи згодом або зробіть це в Lookout Mail.
 mcp-view-error-level = Цей обліковий запис такого не дозволяє. Змінити це можна в розділі «Параметри › Асистенти MCP».
-mcp-view-error-busy = Nimbra зараз зайнята. Спробуйте ще раз трохи згодом.
+mcp-view-error-busy = Lookout Mail зараз зайнята. Спробуйте ще раз трохи згодом.
 mcp-view-error-too-many = Забагато запитів одночасно. Спробуйте ще раз за хвилину.
-mcp-view-error-asking = Nimbra запитує вас про інше. Спершу дайте відповідь на це.
-mcp-view-error-open = У Nimbra відкрито щось інше. Спершу завершіть або закрийте це.
+mcp-view-error-asking = Lookout Mail запитує вас про інше. Спершу дайте відповідь на це.
+mcp-view-error-open = У Lookout Mail відкрито щось інше. Спершу завершіть або закрийте це.
 # Someone new was accepted or blocked already.
 mcp-view-error-answered = Там більше ніхто не чекає на відповідь.

@@ -169,12 +169,12 @@ impl Item {
 
     #[zbus(property)]
     fn id(&self) -> &str {
-        "nimbra"
+        "lookout-mail"
     }
 
     #[zbus(property)]
     fn title(&self) -> &str {
-        "Nimbra"
+        "Lookout Mail"
     }
 
     #[zbus(property)]
@@ -199,7 +199,12 @@ impl Item {
 
     #[zbus(property)]
     fn tool_tip(&self) -> ToolTip {
-        (String::new(), Vec::new(), "Nimbra".into(), String::new())
+        (
+            String::new(),
+            Vec::new(),
+            "Lookout Mail".into(),
+            String::new(),
+        )
     }
 
     #[zbus(property)]

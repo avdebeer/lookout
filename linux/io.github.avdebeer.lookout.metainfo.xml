@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lookout Mail's AppStream entry: what software centers (GNOME Software, Discover) show.
+     Installed to share/metainfo by the .deb and the tarball. -->
+<component type="desktop-application">
+  <id>io.github.avdebeer.lookout</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Lookout Mail</name>
+  <summary>A calm, fast email client</summary>
+  <developer id="io.github.avdebeer">
+    <name>Lookout Mail</name>
+  </developer>
+  <description>
+    <p>
+      A native email client written in Rust and drawn on the GPU with GPUI. Every action
+      is one key, your mail stays on your computer, and there is nothing in it you did not
+      ask for.
+    </p>
+    <ul>
+      <li>Gmail, Microsoft and any IMAP account, in one place</li>
+      <li>Split inbox, snooze and reminders</li>
+      <li>One key for everything, and any of them can be changed</li>
+      <li>Mail kept on your computer in an encrypted store, readable offline</li>
+      <li>Light and dark, with emails darkened to match</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.avdebeer.lookout.desktop</launchable>
+  <!-- Window screenshots on Fedora (GNOME), on the sample data (NIMBRA_DEMO=1), served by
+       the website from public/flathub. -->
+
+  <icon type="stock">io.github.avdebeer.lookout</icon>
+  <url type="homepage">https://github.com/avdebeer/lookout</url>
+  <url type="bugtracker">https://github.com/avdebeer/lookout/issues</url>
+  <url type="vcs-browser">https://github.com/avdebeer/lookout</url>
+  <categories>
+    <category>Network</category>
+    <category>Email</category>
+  </categories>
+  <keywords>
+    <keyword>mail</keyword>
+    <keyword>email</keyword>
+    <keyword>gmail</keyword>
+    <keyword>outlook</keyword>
+    <keyword>imap</keyword>
+  </keywords>
+  <provides>
+    <binary>lookout-mail</binary>
+    <mediatype>x-scheme-handler/mailto</mediatype>
+    <mediatype>x-scheme-handler/lookout-mail</mediatype>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-31" type="development"/>
+  </releases>
+</component>

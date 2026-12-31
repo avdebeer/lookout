@@ -406,7 +406,7 @@ mod tests {
     fn the_login_argument_is_one_the_app_reads() {
         assert_eq!(AT_LOGIN, "--background");
         assert!(AT_LOGIN.starts_with("--"));
-        // nimbra-mcp starts Nimbra with it too, so an assistant doesn't open its window.
+        // lookout-mail-mcp starts Nimbra with it too, so an assistant doesn't open its window.
         assert_eq!(crate::mcp::relay::IN_BACKGROUND, AT_LOGIN);
     }
 }

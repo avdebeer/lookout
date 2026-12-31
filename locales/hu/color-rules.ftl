@@ -49,7 +49,7 @@ color-rules-form = Űrlap
 # ("Edit").
 color-rules-title-new = Új színszabály
 color-rules-title-edit = Színszabály szerkesztése
-# The same words and signs as in Nimbra's search, like from:dana.
+# The same words and signs as in Lookout Mail's search, like from:dana.
 color-rules-search = Keresési szintaxis
 # Over the conditions: mail has to meet every one of them.
 color-rules-all = Mindegyiknek teljesülnie kell

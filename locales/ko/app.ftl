@@ -6,7 +6,7 @@ app-notice-view = 보기
 app-cancel = 취소
 app-settings-window = 설정
 
-## Where Nimbra keeps sign-ins and mail on this computer.
+## Where Lookout Mail keeps sign-ins and mail on this computer.
 
 app-keychain-refused = { -secrets }에서 로그인 정보를 읽을 수 없습니다. 아무것도 삭제되지 않았으며 로그인 상태도 유지됩니다. 다시 시도하고, { $os ->
         [linux] 데스크톱에서
@@ -15,12 +15,12 @@ app-keychain-refused = { -secrets }에서 로그인 정보를 읽을 수 없습�
 app-keychain-waiting = { $os ->
         [linux] 데스크톱에서
        *[other] { -os }에서
-    } 암호나 권한을 요청하고 있을 수 있습니다. 다른 윈도우 뒤에 있을 수도 있습니다. 응답을 받는 즉시 Nimbra가 계속 진행합니다.
+    } 암호나 권한을 요청하고 있을 수 있습니다. 다른 윈도우 뒤에 있을 수도 있습니다. 응답을 받는 즉시 Lookout Mail가 계속 진행합니다.
 app-store-unavailable = 이 { -device }에 보관된 데이터를 열 수 없습니다. 아무것도 삭제되지 않았습니다. { $os ->
         [macos] 키체인
         [windows] 자격 증명 관리자
        *[linux] 키링
-    } 접근을 허용하고 Nimbra를 다시 여십시오.
+    } 접근을 허용하고 Lookout Mail를 다시 여십시오.
 app-keyring-unavailable = 로그인 정보를 저장하거나 읽을 수 없습니다. 키링이 시작되지 않았습니다. GNOME Keyring, KWallet, KeePassXC처럼 Secret Service를 제공하는 키링을 설치하거나 시작한 후 다시 시도하십시오.
 
 ## Mailbox names, as titles.
@@ -70,7 +70,7 @@ app-list-changed = 그사이 목록이 변경되어 아무 작업도 하지 않�
 # { $whose } is the account’s address.
 app-other-sign-in-expired = { $whose } 계정의 로그인이 만료되었습니다. 다시 연결하려면 해당 계정으로 전환하십시오.
 app-another-sign-in-expired = 다른 계정의 로그인이 만료되었습니다. 다시 연결하려면 해당 계정으로 전환하십시오.
-app-portable-unguarded = Nimbra가 이 드라이브의 폴더를 나만 사용할 수 있도록 설정하지 못했습니다. 이 PC를 사용하는 다른 사람도 폴더를 열고 변경할 수 있습니다.
+app-portable-unguarded = Lookout Mail가 이 드라이브의 폴더를 나만 사용할 수 있도록 설정하지 못했습니다. 이 PC를 사용하는 다른 사람도 폴더를 열고 변경할 수 있습니다.
 app-microsoft-expired = Microsoft 로그인이 만료되었습니다. 계속하려면 다시 로그인하십시오.
 app-password-refused = 서버가 이 계정의 암호를 더 이상 받아들이지 않습니다. 계속하려면 다시 로그인하십시오.
 app-token-refused = 서버가 이 계정의 API 토큰을 더 이상 받아들이지 않습니다. 계속하려면 다시 로그인하십시오.
@@ -85,9 +85,9 @@ app-delete-forever-title = { $n ->
     }
 app-delete-forever-body = 서버에서 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다.
 app-delete-forever = 영구적으로 삭제
-# An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
+# An assistant (Claude, Cursor…) connects to Lookout Mail for the first time. { $name } is the app.
 app-allow-assistant-title = { $name }의 접근을 허용하겠습니까?
-app-allow-assistant-body = { $name }에서 Nimbra의 어시스턴트 도구를 사용하려고 합니다. 설정 › MCP 어시스턴트에서 켠 계정에만 접근할 수 있으며, 무엇이든 보내기 전에 Nimbra가 먼저 묻습니다. 읽은 메일은 해당 어시스턴트의 제공업체로 전송됩니다.
+app-allow-assistant-body = { $name }에서 Lookout Mail의 어시스턴트 도구를 사용하려고 합니다. 설정 › MCP 어시스턴트에서 켠 계정에만 접근할 수 있으며, 무엇이든 보내기 전에 Lookout Mail가 먼저 묻습니다. 읽은 메일은 해당 어시스턴트의 제공업체로 전송됩니다.
 app-allow-assistant = 허용
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = { $name } 대신 보내겠습니까?
@@ -106,8 +106,8 @@ app-assistant-send-unknown = { $people }(으)로 메일을 보낸 적이 없습�
 app-assistant-send-in = { $n }초 후 보냄
 app-assistant-sending = { $name } 대신 보내는 중…
 app-assistant-unsent = 보내지 않았습니다. 임시 저장 메일은 임시 보관함에 그대로 있습니다.
-# Edit was pressed on an assistant's message while another one is being written in Nimbra.
-app-assistant-edit-busy = 먼저 Nimbra에 열려 있는 항목을 마치거나 닫은 다음 이 메시지를 편집하십시오.
+# Edit was pressed on an assistant's message while another one is being written in Lookout Mail.
+app-assistant-edit-busy = 먼저 Lookout Mail에 열려 있는 항목을 마치거나 닫은 다음 이 메시지를 편집하십시오.
 # Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
 app-assistant-edit-changed = 그사이 이 임시 저장 메일이 변경되었습니다. 지금 표시된 것은 현재 내용이며, 대화에서 변경한 내용은 포함되어 있지 않습니다.
 # In the command palette, while an assistant's question waits in its own window: goes to it.
@@ -143,7 +143,7 @@ app-assistant-setting-then = 변경 후
 app-assistant-setting-on = 켬
 app-assistant-setting-off = 끔
 app-assistant-suggest-title = { $name }에서 이 임시 저장 메일의 변경을 제안하도록 허용하겠습니까?
-app-assistant-suggest-body = { $name }에서 { $account } 계정의 “{ $subject }”에 변경을 제안하려고 합니다. 메시지에서 수락하거나 거부할 수 있습니다. Nimbra를 종료할 때까지 이 임시 저장 메일에 입력하는 내용을 읽고 다시 제안할 수 있습니다.
+app-assistant-suggest-body = { $name }에서 { $account } 계정의 “{ $subject }”에 변경을 제안하려고 합니다. 메시지에서 수락하거나 거부할 수 있습니다. Lookout Mail를 종료할 때까지 이 임시 저장 메일에 입력하는 내용을 읽고 다시 제안할 수 있습니다.
 app-assistant-settings-title = { $n ->
         [1] { $name }에서 설정을 변경하도록 허용하겠습니까?
        *[other] { $name }에서 설정 { $n }개를 변경하도록 허용하겠습니까?
@@ -161,7 +161,7 @@ app-assistant-settings-shortcut = 단축키: { $action }
 app-assistant-settings-hide-sidebar = 사이드바 가리기
 app-assistant-settings-hidden-mailboxes = 숨긴 메일함
 app-full-access-title = 권한이 하나 더 필요합니다
-app-full-access-body = 영구적으로 삭제하려면 Google의 전체 메일 접근 권한이 필요하며, Nimbra는 필요할 때까지 이 권한을 요청하지 않습니다. 허용할 수 있도록 브라우저에서 Google이 열리며, 허용하기 전에는 아무것도 삭제되지 않습니다.
+app-full-access-body = 영구적으로 삭제하려면 Google의 전체 메일 접근 권한이 필요하며, Lookout Mail는 필요할 때까지 이 권한을 요청하지 않습니다. 허용할 수 있도록 브라우저에서 Google이 열리며, 허용하기 전에는 아무것도 삭제되지 않습니다.
 app-full-access-continue = 브라우저에서 계속
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -206,7 +206,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = 다시 로그인
 app-status-sign-in = 로그인
-app-status-microsoft-ended = Microsoft에서 이 계정의 로그인을 종료했습니다. 다시 로그인할 수 있도록 Nimbra가 브라우저에서 Microsoft를 엽니다.
+app-status-microsoft-ended = Microsoft에서 이 계정의 로그인을 종료했습니다. 다시 로그인할 수 있도록 Lookout Mail가 브라우저에서 Microsoft를 엽니다.
 app-status-waiting-microsoft = Microsoft 응답 대기 중
 app-status-waiting-google = Google 응답 대기 중
 app-status-finish-in-browser = 브라우저에서 로그인을 완료한 다음 여기로 돌아오십시오.
@@ -217,7 +217,7 @@ app-status-own-servers = 메일 서버가 이 계정의 암호를 더 이상 받
 app-status-connect = 받은 편지함 연결
 app-status-first-gmail = Google 계정의 앱 암호로 Gmail을 추가하거나 다른 주소를 추가하십시오. 메일은 암호화되어 이 { -device }에 저장됩니다.
 app-status-add-gmail = Gmail 추가
-app-status-google = 로그인할 수 있도록 Nimbra가 브라우저에서 Google을 엽니다. Nimbra는 메일을 읽고 보관하며, 작성한 메일을 보낼 수 있습니다. 메일을 영구적으로 삭제할 때는 먼저 Google에 권한을 요청합니다.
+app-status-google = 로그인할 수 있도록 Lookout Mail가 브라우저에서 Google을 엽니다. Lookout Mail는 메일을 읽고 보관하며, 작성한 메일을 보낼 수 있습니다. 메일을 영구적으로 삭제할 때는 먼저 Google에 권한을 요청합니다.
 app-status-connect-gmail = Gmail 연결
 app-status-failed = 문제가 발생했습니다
 app-status-try-again = 다시 시도
@@ -228,7 +228,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = 받은 편지함을 가져오는 중
 app-status-few-seconds = 몇 초 정도 걸립니다.
-app-welcome-private = Nimbra는 메일 제공업체를 통해 로그인합니다. 메일은 암호화되어 이 { -device }에 저장됩니다.
+app-welcome-private = Lookout Mail는 메일 제공업체를 통해 로그인합니다. 메일은 암호화되어 이 { -device }에 저장됩니다.
 app-status-other-address = 다른 주소 사용
 app-google-before = 이전에 Google로 로그인했습니까?
 app-use-google-sign-in = Google 로그인 사용
@@ -249,7 +249,7 @@ app-mailbox-back-from-snooze = 다시 돌아온 대화
 # An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }: 마지막 업데이트 { $time }
-# The same, when it has not answered since Nimbra started.
+# The same, when it has not answered since Lookout Mail started.
 app-mailbox-not-checked = { $account }: 새 메일을 확인하지 못했습니다
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = 임시 저장 메일을 삭제하지 못했습니다: { $error }
@@ -269,8 +269,8 @@ app-diagnostics-body =
 
 app-contacts-about = 이 Mac의 연락처를 사용하여 주소를 제안하고, 검색에서 사람을 찾으며, 사진을 표시합니다. 어디에도 전송되지 않습니다.
 app-contacts-restricted = 이 Mac에서는 Apple 연락처를 사용할 수 없습니다.
-app-contacts-denied = Nimbra에 연락처 읽기 권한이 없습니다. 시스템 설정에서 허용할 수 있습니다.
-app-contacts-not-asked = 연락처를 읽으려면 Nimbra에 권한이 필요합니다.
+app-contacts-denied = Lookout Mail에 연락처 읽기 권한이 없습니다. 시스템 설정에서 허용할 수 있습니다.
+app-contacts-not-asked = 연락처를 읽으려면 Lookout Mail에 권한이 필요합니다.
 app-contacts-waiting = macOS에서 접근 권한을 요청하기를 기다리는 중입니다.
 app-contacts-not-read = 연락처를 읽을 수 없습니다.
 app-contacts-reading = 연락처를 읽는 중입니다.
@@ -314,8 +314,8 @@ app-downloads = 다운로드
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = 메일 서버의 응답이 늦어지고 있습니다. 편지함이 크면 처음에는 몇 분 걸릴 수 있습니다. Nimbra가 자동으로 계속 시도하므로 따로 하실 일은 없습니다.
-app-loading-rate-limited = 메일 서비스에서 Nimbra에 잠시 속도를 늦추도록 요청했습니다. 자동으로 계속 시도하므로 따로 하실 일은 없습니다.
+app-loading-slow = 메일 서버의 응답이 늦어지고 있습니다. 편지함이 크면 처음에는 몇 분 걸릴 수 있습니다. Lookout Mail가 자동으로 계속 시도하므로 따로 하실 일은 없습니다.
+app-loading-rate-limited = 메일 서비스에서 Lookout Mail에 잠시 속도를 늦추도록 요청했습니다. 자동으로 계속 시도하므로 따로 하실 일은 없습니다.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
@@ -327,7 +327,7 @@ app-cooldown-left = { $time } 후 다시 시도
 app-cooldown-now = 다시 시도하는 중…
 # The card's title, and the notification when that starts.
 app-cooldown-title = 동기화 일시 중지됨
-app-cooldown-body = { $account } 계정이 메일 서비스 한도에 도달했습니다. Nimbra가 { $time } 후 자동으로 다시 시도합니다.
+app-cooldown-body = { $account } 계정이 메일 서비스 한도에 도달했습니다. Lookout Mail가 { $time } 후 자동으로 다시 시도합니다.
 
 ## For screen readers: the main window's panes.
 

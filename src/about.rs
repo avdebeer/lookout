@@ -4,13 +4,16 @@
 #![cfg_attr(not(target_os = "macos"), allow(dead_code))]
 
 /// Where the links in the panel go.
-const SOURCE: &str = "https://github.com/nimbra-mail/desktop";
-const LICENSE: &str = "https://github.com/nimbra-mail/desktop/blob/main/LICENSE";
-const CHANGELOG: &str = "https://github.com/nimbra-mail/desktop/blob/main/CHANGELOG.md";
+const SOURCE: &str = "https://github.com/avdebeer/lookout";
+const LICENSE: &str = "https://github.com/avdebeer/lookout/blob/main/LICENSE";
+const CHANGELOG: &str = "https://github.com/avdebeer/lookout/blob/main/CHANGELOG.md";
 
 /// The paragraph under the version, and the links after it (label, address).
 fn credits() -> (String, Vec<(gpui::SharedString, &'static str)>) {
-    let text = t!("system-about-credits").to_string();
+    let text = format!(
+        "{} · Based on Nimbra (nimbra-mail/desktop)",
+        t!("system-about-credits")
+    );
     (
         text,
         vec![
@@ -109,7 +112,7 @@ pub fn show() {
             string("Credits"),
         ];
         let values = [
-            string("Nimbra"),
+            string("Lookout Mail"),
             string(version),
             string(""),
             string(""),

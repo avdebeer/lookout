@@ -1,30 +1,6 @@
-//! Nimbra's own updates. A release build checks `nimbra.me/releases/latest.json` a minute
-//! after it opens and then every few hours. When there is a newer version it downloads the
-//! disk image, checks it, and keeps the new Nimbra.app ready in its caches; the sidebar then
-//! offers a restart, and the new app takes the old one's place when Nimbra quits.
-//!
-//! Nothing in the manifest is trusted on its own. The disk image must match its SHA-256,
-//! and the app in it must carry Nimbra's Developer ID signature (this team's, not any
-//! developer's), pass Gatekeeper's notarization check, and be the version the manifest
-//! names. Only then is it kept.
-//!
-//! On Windows (`update_windows.rs`) the feed and the download are the Windows release's:
-//! its installer, which must match its SHA-256 and carry Nimbra's own Ed25519 signature
-//! for that version, then runs quietly once Nimbra quits. A portable copy takes the same
-//! feed's zip instead, checked the same way, and puts its programs in place itself; in a
-//! folder it can't write to, it only says the new version is there, to download.
-//!
-//! On Linux (`update_linux.rs`) the system installs the .deb's and the .rpm's updates from
-//! Nimbra's repositories: the check only finds the newer version, and once it is asked to,
-//! PackageKit installs it. The tarball's Nimbra updates itself, as on Windows: its feed and
-//! download are the Linux release's tarball for this machine, which must match its SHA-256
-//! and carry Nimbra's Ed25519 signature for that version and machine.
-//!
-//! The Intel Macs' build reads its own feed, `latest-intel.json` on the newest release,
-//! whose disk image is the Intel one; under Rosetta it reads the main feed instead.
-//!
-//! A build without `NIMBRA_UPDATE_FEED` (any build that isn't a release) never updates.
-//! Settings › General › Update automatically turns the checks off.
+//! Lookout Mail preview opens GitHub Releases for manual updates.
+//! The inherited installer code stays dormant until fork-specific signing
+//! identities, manifests and end-to-end verification are in place.
 
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -36,14 +12,11 @@ use std::time::Duration;
 use anyhow::{Context, Result, anyhow, bail};
 use sha2::{Digest, Sha256};
 
-/// Where release builds read the newest version from (set by `scripts/bundle-macos.sh`, and
-/// on Windows by the release build in `.github/workflows/windows.yml`).
-const FEED: Option<&str> = option_env!("NIMBRA_UPDATE_FEED");
-/// Only downloads from Nimbra's own GitHub releases are fetched.
-const DOWNLOADS: &str = "https://github.com/nimbra-mail/desktop/releases/download/";
-/// Where the releases were before the repo moved to the nimbra-mail organization. GitHub
-/// redirects it to `DOWNLOADS`, and 0.1.4 and older only accept it, so feeds keep using it
-/// until those versions are gone.
+/// No automatic installation in the preview.
+const FEED: Option<&str> = None;
+const DOWNLOADS: &str = "https://github.com/avdebeer/lookout/releases/download/";
+/// Regression fixture for rejecting legacy upstream releases.
+#[cfg(test)]
 const LEGACY_DOWNLOADS: &str = "https://github.com/luangjokaj/nimbra/releases/download/";
 /// The signature an update must carry: Apple's Developer ID chain, this team's leaf.
 #[cfg(not(any(target_os = "windows", target_os = "linux")))]
@@ -59,7 +32,7 @@ const MAX_DOWNLOAD: u64 = 1024 * 1024;
 /// is for Apple silicon only, and the Intel build is its own (`Nimbra-Intel-<version>.dmg`).
 #[cfg(target_os = "macos")]
 const INTEL_FEED: &str =
-    "https://github.com/nimbra-mail/desktop/releases/latest/download/latest-intel.json";
+    "https://github.com/avdebeer/lookout/releases/latest/download/latest-intel.json";
 
 /// The feed for this Mac: the Intel build reads its own, except under Rosetta. On an Apple
 /// silicon Mac (moved there with Migration Assistant, say) it moves to the main build.
@@ -91,7 +64,7 @@ fn translated() -> bool {
 }
 
 /// Where each version's release notes are: a page of its own, named by the version.
-const RELEASE_NOTES: &str = "https://nimbra.me/release-notes/";
+const RELEASE_NOTES: &str = "https://github.com/avdebeer/lookout/releases/tag/v";
 
 /// The page of `version`'s release notes on the website (its number, without a "v").
 pub fn release_notes(version: &str) -> String {
@@ -231,7 +204,7 @@ pub fn downloads_own() -> bool {
 }
 
 /// Where a copy that can't update itself is sent for the newest version (Windows).
-pub const DOWNLOAD_PAGE: &str = "https://nimbra.me/downloads";
+pub const DOWNLOAD_PAGE: &str = "https://github.com/avdebeer/lookout/releases";
 
 /// What a check found.
 #[derive(Debug, Clone, PartialEq)]
@@ -264,7 +237,7 @@ fn work_dir() -> Option<PathBuf> {
 /// The new app, once it is downloaded and checked.
 #[cfg(not(any(target_os = "windows", target_os = "linux")))]
 fn staged_app() -> Option<PathBuf> {
-    Some(work_dir()?.join("Nimbra.app"))
+    Some(work_dir()?.join("Lookout Mail.app"))
 }
 
 /// The version waiting in the caches, if one is (and it is newer than this one).
@@ -278,7 +251,7 @@ pub fn staged() -> Option<String> {
 /// is still `Nimbra.app.partial`, and never counts.
 #[cfg(not(any(target_os = "windows", target_os = "linux")))]
 fn staged_in(work: &Path) -> Option<String> {
-    let app = work.join("Nimbra.app");
+    let app = work.join("Lookout Mail.app");
     // Most launches have none waiting: no `defaults` to run and wait for then.
     if !app.exists() {
         return None;
@@ -328,7 +301,7 @@ fn checked(manifest: Manifest) -> Result<Manifest> {
     if !numbers {
         bail!("{}", t!("system-update-error-bad-version"));
     }
-    let ours = [DOWNLOADS, LEGACY_DOWNLOADS]
+    let ours = [DOWNLOADS]
         .iter()
         .any(|base| manifest.url.starts_with(base));
     if !ours || manifest.url.contains("..") {
@@ -357,7 +330,7 @@ pub fn check(reporter: &Reporter) -> Result<Found> {
 }
 
 fn check_reporting(reporter: &Reporter) -> Result<Found> {
-    let asked = std::env::var("NIMBRA_UPDATE_FEED").ok();
+    let asked: Option<String> = None;
     let built_in = FEED;
     if asked.is_none() && built_in.is_none() {
         bail!("{}", t!("system-update-error-not-here"));
@@ -544,7 +517,7 @@ fn fetch_and_unpack(
     reporter: &Reporter,
 ) -> Result<()> {
     let bytes = download(agent, manifest, reporter)?;
-    let dmg = work.join("Nimbra.dmg");
+    let dmg = work.join("Lookout Mail.dmg");
     std::fs::write(&dmg, &bytes).with_context(|| t!("system-update-error-saving"))?;
 
     // Its app, copied out of the mounted image.
@@ -563,10 +536,10 @@ fn fetch_and_unpack(
     // Copied and checked under another name: only once every check has passed is it the
     // app ready to install (`promote`), so a quit or crash on the way leaves nothing that
     // counts as ready (`staged`).
-    let staged = work.join("Nimbra.app.partial");
+    let staged = work.join("Lookout Mail.app.partial");
     let _ = std::fs::remove_dir_all(&staged);
     let copied = run(Command::new("/usr/bin/ditto")
-        .arg(mount.join("Nimbra.app"))
+        .arg(mount.join("Lookout Mail.app"))
         .arg(&staged));
     let _ = run(Command::new("/usr/bin/hdiutil")
         .args(["detach", "-quiet", "-force"])
@@ -598,7 +571,7 @@ fn fetch_and_unpack(
         .args(["-d", "-r", "com.apple.quarantine"])
         .arg(&staged))
     .with_context(|| t!("system-update-error-quarantine"))?;
-    promote(&staged, &work.join("Nimbra.app"))
+    promote(&staged, &work.join("Lookout Mail.app"))
 }
 
 /// The version in an app's Info.plist.
@@ -740,7 +713,7 @@ mod tests {
             version: version.into(),
             url: url.into(),
             sha256: sha.into(),
-            notes: "https://github.com/nimbra-mail/desktop/releases/tag/v0.1.1".into(),
+            notes: "https://github.com/avdebeer/lookout/releases/tag/v0.1.1".into(),
             signature: String::new(),
             portable: None,
         }
@@ -749,15 +722,15 @@ mod tests {
     /// A feed as the Windows release writes it, with or without the portable zip.
     fn windows_feed(with_zip: bool) -> String {
         let zip = r#", "portable": {
-            "url": "https://github.com/nimbra-mail/desktop/releases/download/v0.2.0/Nimbra-Portable-0.2.0.zip",
+            "url": "https://github.com/avdebeer/lookout/releases/download/v0.2.0/LookoutMail-Portable-0.2.0.zip",
             "sha256": "ABCDEF0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
             "signature": "c2lnbmVk"
         }"#;
         format!(
             r#"{{"version": "0.2.0",
-            "url": "https://github.com/nimbra-mail/desktop/releases/download/v0.2.0/Nimbra-Setup-0.2.0.exe",
+            "url": "https://github.com/avdebeer/lookout/releases/download/v0.2.0/LookoutMail-Setup-0.2.0.exe",
             "sha256": "{SHA}",
-            "notes": "https://github.com/nimbra-mail/desktop/releases/tag/v0.2.0",
+            "notes": "https://github.com/avdebeer/lookout/releases/tag/v0.2.0",
             "signature": "aW5zdGFsbGVy"{}}}"#,
             if with_zip { zip } else { "" }
         )
@@ -776,19 +749,19 @@ mod tests {
     fn the_portable_zip_is_its_own_download_of_the_same_version() {
         let manifest: Manifest = serde_json::from_str(&windows_feed(true)).unwrap();
         // The installer's fields are untouched, for the installed copies.
-        assert!(manifest.url.ends_with("/Nimbra-Setup-0.2.0.exe"));
+        assert!(manifest.url.ends_with("/LookoutMail-Setup-0.2.0.exe"));
         assert_eq!(manifest.sha256, SHA);
         assert_eq!(manifest.signature, "aW5zdGFsbGVy");
         let zip = manifest.for_portable().expect("the zip");
         assert_eq!(zip.version, "0.2.0");
-        assert!(zip.url.ends_with("/v0.2.0/Nimbra-Portable-0.2.0.zip"));
+        assert!(zip.url.ends_with("/v0.2.0/LookoutMail-Portable-0.2.0.zip"));
         assert_eq!(&zip.sha256[..6], "ABCDEF");
         assert_eq!(zip.signature, "c2lnbmVk");
         assert_eq!(zip.portable, None);
         // Checked as every download is: from Nimbra's releases, with a checksum.
         assert!(checked(zip.clone()).is_ok());
         let elsewhere = Manifest {
-            url: "https://example.com/Nimbra-Portable-0.2.0.zip".into(),
+            url: "https://example.com/LookoutMail-Portable-0.2.0.zip".into(),
             ..zip
         };
         assert!(checked(elsewhere).is_err());
@@ -809,7 +782,7 @@ mod tests {
         }
         let before: Before = serde_json::from_str(&windows_feed(true)).unwrap();
         assert_eq!(before.version, "0.2.0");
-        assert!(before.url.ends_with("/Nimbra-Setup-0.2.0.exe"));
+        assert!(before.url.ends_with("/LookoutMail-Setup-0.2.0.exe"));
     }
 
     const SHA: &str = "d0d8030a50fa031a48be09b83a7d431be96e9d6581c54e85a04cc4da604fc81a";
@@ -841,12 +814,16 @@ mod tests {
     fn an_update_cut_short_before_its_checks_is_never_ready() {
         let work = work("cut-short");
         // Copied, or half copied, when the app quit: its checks never ran.
-        app(&work.join("Nimbra.app.partial"), "999.0.0");
+        app(&work.join("Lookout Mail.app.partial"), "999.0.0");
         assert_eq!(staged_in(&work), None);
         // Checked: now it is the one ready.
-        promote(&work.join("Nimbra.app.partial"), &work.join("Nimbra.app")).unwrap();
+        promote(
+            &work.join("Lookout Mail.app.partial"),
+            &work.join("Lookout Mail.app"),
+        )
+        .unwrap();
         assert_eq!(staged_in(&work).as_deref(), Some("999.0.0"));
-        assert!(!work.join("Nimbra.app.partial").exists());
+        assert!(!work.join("Lookout Mail.app.partial").exists());
         let _ = std::fs::remove_dir_all(&work);
     }
 
@@ -854,9 +831,13 @@ mod tests {
     #[test]
     fn a_checked_update_takes_the_place_of_one_ready_before() {
         let work = work("replaced");
-        app(&work.join("Nimbra.app"), "998.0.0");
-        app(&work.join("Nimbra.app.partial"), "999.0.0");
-        promote(&work.join("Nimbra.app.partial"), &work.join("Nimbra.app")).unwrap();
+        app(&work.join("Lookout Mail.app"), "998.0.0");
+        app(&work.join("Lookout Mail.app.partial"), "999.0.0");
+        promote(
+            &work.join("Lookout Mail.app.partial"),
+            &work.join("Lookout Mail.app"),
+        )
+        .unwrap();
         assert_eq!(staged_in(&work).as_deref(), Some("999.0.0"));
         let _ = std::fs::remove_dir_all(&work);
     }
@@ -890,11 +871,11 @@ mod tests {
         assert!(!first_run_after_update("", "0.1.4", false));
         assert_eq!(
             release_notes("0.1.3"),
-            "https://nimbra.me/release-notes/0.1.3"
+            "https://github.com/avdebeer/lookout/releases/tag/v0.1.3"
         );
         assert_eq!(
             release_notes("v0.1.3"),
-            "https://nimbra.me/release-notes/0.1.3"
+            "https://github.com/avdebeer/lookout/releases/tag/v0.1.3"
         );
     }
 
@@ -910,17 +891,17 @@ mod tests {
 
     #[test]
     fn only_nimbras_own_releases_are_fetched() {
-        let good = format!("{DOWNLOADS}v0.1.1/Nimbra-0.1.1.dmg");
+        let good = format!("{DOWNLOADS}v0.1.1/Lookout Mail-0.1.1.dmg");
         assert!(checked(manifest("0.1.1", &good, SHA)).is_ok());
-        let legacy = format!("{LEGACY_DOWNLOADS}v0.1.1/Nimbra-0.1.1.dmg");
-        assert!(checked(manifest("0.1.1", &legacy, SHA)).is_ok());
+        let legacy = format!("{LEGACY_DOWNLOADS}v0.1.1/Lookout Mail-0.1.1.dmg");
+        assert!(checked(manifest("0.1.1", &legacy, SHA)).is_err());
         for url in [
-            "https://example.com/Nimbra.dmg",
-            "http://github.com/nimbra-mail/desktop/releases/download/v0.1.1/Nimbra.dmg",
-            "http://github.com/luangjokaj/nimbra/releases/download/v0.1.1/Nimbra.dmg",
-            "https://github.com/nimbra-mail/desktop-x/releases/download/v0.1.1/Nimbra.dmg",
-            "https://github.com/someone/nimbra/releases/download/v0.1.1/Nimbra.dmg",
-            "https://github.com/nimbra-mail/desktop/releases/download/../../x/Nimbra.dmg",
+            "https://example.com/Lookout Mail.dmg",
+            "http://github.com/avdebeer/lookout/releases/download/v0.1.1/Lookout Mail.dmg",
+            "http://github.com/luangjokaj/nimbra/releases/download/v0.1.1/Lookout Mail.dmg",
+            "https://github.com/avdebeer/lookout-x/releases/download/v0.1.1/Lookout Mail.dmg",
+            "https://github.com/someone/nimbra/releases/download/v0.1.1/Lookout Mail.dmg",
+            "https://github.com/avdebeer/lookout/releases/download/../../x/Lookout Mail.dmg",
         ] {
             assert!(checked(manifest("0.1.1", url, SHA)).is_err(), "{url}");
         }
@@ -949,7 +930,7 @@ mod tests {
             let _ = stream.write_all(head.as_bytes());
             let _ = stream.write_all(&body);
         });
-        format!("http://{address}/Nimbra.dmg")
+        format!("http://{address}/Lookout Mail.dmg")
     }
 
     fn sha_of(bytes: &[u8]) -> String {

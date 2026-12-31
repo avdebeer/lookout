@@ -1,5 +1,5 @@
 //! The file that starts this Nimbra again: at login, from an assistant's helper, after an
-//! update. Std only: the `nimbra-mcp` helper includes this file too.
+//! update. Std only: the `lookout-mail-mcp` helper includes this file too.
 
 use std::path::{Path, PathBuf};
 

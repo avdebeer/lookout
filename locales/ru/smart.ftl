@@ -55,7 +55,7 @@ smart-imported = { $n ->
 }
 smart-import-none = В Apple Mail нет смарт-ящиков, которых ещё нет здесь.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Пропущены из-за условия, которого нет в Nimbra: { $names }.
+smart-import-left-out = Пропущены из-за условия, которого нет в Lookout Mail: { $names }.
 smart-import-unreadable = В этом файле нет смарт-ящиков Apple Mail. Выберите SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Выберите SyncedSmartMailboxes.plist в ~/Library/Mail/V10/MailData. Папка Library скрыта: нажмите ⇧⌘G и введите путь.

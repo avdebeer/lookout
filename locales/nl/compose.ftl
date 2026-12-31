@@ -62,7 +62,7 @@ compose-status-signed-out = Log opnieuw in om te versturen.
 compose-status-drop = Sleep bestanden hierheen om ze bij te voegen.
 compose-discard-draft = Gooi concept weg
 compose-send-later = Verstuur later
-compose-send-later-tip = Verstuurd vanaf deze { -device } zolang Nimbra draait
+compose-send-later-tip = Verstuurd vanaf deze { -device } zolang Lookout Mail draait
 compose-send = Verstuur
 
 # Asked when a composer with something written is closed.

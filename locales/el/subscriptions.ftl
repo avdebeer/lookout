@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = Εμφανιζόμενο γραμματοκιβώτ
 subscriptions-picked = Επιλεγμένα: { $n }
 subscriptions-pick-none = Αποεπιλογή όλων
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails = { $n } email
 subscriptions-opened = Ανοίχτηκαν { $opened } από { $n }
 subscriptions-marked-read = Επισημάνθηκαν ως αναγνωσμένα { $read } από { $n }
@@ -88,8 +88,8 @@ subscriptions-watch = Ένας αποστολέας που σας γράφει �
 subscriptions-why-page = Το δέχεται μόνο στον ιστότοπό του
 subscriptions-why-email = Το δέχεται μόνο με email
 subscriptions-why-refused = Απέρριψε το αυτόματο αίτημα
-subscriptions-why-unreached = Το Nimbra δεν μπόρεσε να συνδεθεί
-subscriptions-why-unsure = Το Nimbra έκλεισε πριν από την απάντηση
+subscriptions-why-unreached = Το Lookout Mail δεν μπόρεσε να συνδεθεί
+subscriptions-why-unsure = Το Lookout Mail έκλεισε πριν από την απάντηση
 subscriptions-why-still-writes = Σας γράφει ακόμη μετά την κατάργηση
 subscriptions-opened-page = Ανοίξατε τη σελίδα του. Ολοκληρώθηκε;
 subscriptions-opened-email = Ετοιμάσατε το email. Στάλθηκε;

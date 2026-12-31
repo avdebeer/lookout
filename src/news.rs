@@ -24,7 +24,7 @@ pub const WAIT: Duration = Duration::from_secs(60);
 /// background, another sheet open, a message being written, no account yet).
 pub const RETRY: Duration = Duration::from_secs(10);
 
-const ENDPOINT: &str = "https://nimbra.me/api/subscribe";
+const ENDPOINT: &str = "";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -85,7 +85,7 @@ pub fn save(prefs: NewsPrefs) {
 /// Counts this launch, and returns the state with it counted. A test copy or screenshot
 /// counts nothing: it never asks by itself.
 pub fn count_launch() -> NewsPrefs {
-    if !crate::window_frame::kept() {
+    if ENDPOINT.is_empty() || !crate::window_frame::kept() {
         return NewsPrefs::default();
     }
     let prefs = load().launched();

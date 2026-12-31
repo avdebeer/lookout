@@ -144,7 +144,7 @@ fn the_layout_presets_say_which_is_used_and_what_was_changed_from_it() {
     assert_eq!(
         tiles,
         [
-            ("Nimbra", true),
+            ("Lookout Mail", true),
             ("Gmail", false),
             ("Apple Mail", false),
             ("Outlook", false)
@@ -165,7 +165,7 @@ fn the_layout_presets_say_which_is_used_and_what_was_changed_from_it() {
     // One changed by hand: said politely, from wherever the focus is.
     press(&mut scx, &checkboxes);
     redraw(&mut scx);
-    let said = t!("settings-presets-changed", n = 1, preset = "Nimbra").to_string();
+    let said = t!("settings-presets-changed", n = 1, preset = "Lookout Mail").to_string();
     assert_eq!(
         changed(&A11yTree::of(&mut scx)),
         Some([Some(said), Some("Polite".to_string())])
@@ -369,7 +369,7 @@ fn diagnostics_reads_its_facts_accounts_and_log() {
     let facts = tree.children(&summary);
     assert_eq!(facts.len(), 4, "{}", tree.dump());
     assert!(facts.iter().all(|f| f.role() == "ListItem"));
-    let nimbra_fact = tree.expect("ListItem", "Nimbra");
+    let nimbra_fact = tree.expect("ListItem", "Lookout Mail");
     assert_eq!(nimbra_fact.description(), Some(sample.version.as_str()));
     assert_eq!(nimbra_fact.position_in_set(), Some(1));
     assert_eq!(nimbra_fact.size_of_set(), Some(4));

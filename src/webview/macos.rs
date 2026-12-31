@@ -1164,7 +1164,8 @@ mod restyle {
             ) else {
                 return false;
             };
-            let name: *mut AnyObject = msg_send![strings, stringWithUTF8String: c"Nimbra".as_ptr()];
+            let name: *mut AnyObject =
+                msg_send![strings, stringWithUTF8String: c"Lookout Mail".as_ptr()];
             let world: *mut AnyObject = msg_send![worlds, worldWithName: name];
             let source: *mut AnyObject = msg_send![strings, stringWithUTF8String: source.as_ptr()];
             if world.is_null() || source.is_null() {

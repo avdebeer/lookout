@@ -3,7 +3,7 @@
 //!
 //! The app is the server, so the engine keeps one owner: its sign-ins, stores and
 //! connections are the app's, never a second process's. An assistant starts the
-//! `nimbra-mcp` helper (`src/bin`), which passes MCP's bytes to this app over a socket
+//! `lookout-mail-mcp` helper (`src/bin`), which passes MCP's bytes to this app over a socket
 //! only the user can open (a named pipe on Windows). Here a tokio runtime on its own thread
 //! accepts each connection, checks who is on the other end, asks the user the first time an
 //! assistant connects, and serves the tools (`tools`) with the official SDK (`rmcp`).
@@ -253,10 +253,10 @@ fn filter_answer<E>(answer: Result<Result<bool, oneshot::Canceled>, E>) -> Resul
     match answer {
         Ok(Ok(true)) => Ok(()),
         Ok(Ok(false)) => {
-            Err("Nimbra can't ask the user about it right now: try again in a moment".into())
+            Err("Lookout Mail can't ask the user about it right now: try again in a moment".into())
         }
-        Ok(Err(_)) => Err("the user didn't agree (declined in Nimbra)".into()),
-        Err(_) => Err("the user didn't answer in Nimbra, so nothing was changed".into()),
+        Ok(Err(_)) => Err("the user didn't agree (declined in Lookout Mail)".into()),
+        Err(_) => Err("the user didn't answer in Lookout Mail, so nothing was changed".into()),
     }
 }
 
@@ -300,7 +300,7 @@ pub async fn accounts() -> Result<Vec<Linked>, String> {
     integration::post(Event::McpAccounts(answer));
     match tokio::time::timeout(ACCOUNTS_WAIT, answered).await {
         Ok(Ok(accounts)) => Ok(accounts),
-        _ => Err("Nimbra is busy: try again in a moment".into()),
+        _ => Err("Lookout Mail is busy: try again in a moment".into()),
     }
 }
 
@@ -311,7 +311,7 @@ pub async fn on_screen() -> Result<OnScreen, String> {
     integration::post(Event::McpOnScreen(answer));
     match tokio::time::timeout(ACCOUNTS_WAIT, answered).await {
         Ok(Ok(shown)) => Ok(shown),
-        _ => Err("Nimbra is busy: try again in a moment".into()),
+        _ => Err("Lookout Mail is busy: try again in a moment".into()),
     }
 }
 
@@ -464,12 +464,12 @@ where
     let started = STARTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let (stop, stopped) = tokio::sync::watch::channel(false);
     let spawned = std::thread::Builder::new()
-        .name("nimbra-mcp".into())
+        .name("lookout-mail-mcp".into())
         .spawn(move || {
             match tokio::runtime::Builder::new_multi_thread()
                 .worker_threads(2)
                 .max_blocking_threads(8)
-                .thread_name("nimbra-mcp-worker")
+                .thread_name("lookout-mail-mcp-worker")
                 .enable_all()
                 .build()
             {

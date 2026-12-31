@@ -3,7 +3,7 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Отправка…
-sending-recovery-incomplete = Nimbra не удалось проверить все ожидающие письма. Прежде чем отправлять снова, проверьте Отправленные и Черновики.
+sending-recovery-incomplete = Lookout Mail не удалось проверить все ожидающие письма. Прежде чем отправлять снова, проверьте Отправленные и Черновики.
 sending-sent = Письмо отправлено.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Отправлено ожидавшее письмо «{ $subject }».
@@ -75,10 +75,10 @@ sending-called-back =
        *[other] Письма не будут отправлены. Они попадут в черновики, когда связь вернётся.
     }
 
-# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+# A message found unfinished when Lookout Mail opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Письмо
 sending-quoted-subject = Письмо «{ $subject }»
 sending-quit-writing = { $what } осталось недописанным.
-sending-quit-unscheduled = { $what } не было запланировано до завершения работы Nimbra.
+sending-quit-unscheduled = { $what } не было запланировано до завершения работы Lookout Mail.
 # A draft written before quitting could not reach its server yet. { $why } is the sentence before.
 sending-why-saved-locally = { $why } Оно сохранено локально и попадёт в черновики, как только сервер ответит.

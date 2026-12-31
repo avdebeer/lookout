@@ -8,7 +8,7 @@ settings-backup-export = Vie…
 
 # The settings as a file someone edits by hand.
 settings-file-title = Asetustiedosto
-settings-file-detail = Asetuksesi ja pikanäppäimesi JSON-muodossa muokattavaksi tai säilytettäväksi muiden määritystiedostojesi kanssa. Tiedostoon tekemäsi muutokset tulevat voimaan, kun palaat Nimbraan. Tilit jäävät pois.
+settings-file-detail = Asetuksesi ja pikanäppäimesi JSON-muodossa muokattavaksi tai säilytettäväksi muiden määritystiedostojesi kanssa. Tiedostoon tekemäsi muutokset tulevat voimaan, kun palaat Lookout Mailan. Tilit jäävät pois.
 settings-file-open = Avaa tiedosto
 settings-file-not-an-object = siinä ei ole asetuksia
 settings-file-not-read = Asetustiedostoa ei voitu lukea, eikä mitään muutettu: { $error }

@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = Angezeigtes Postfach
 subscriptions-picked = { $n } ausgewählt
 subscriptions-pick-none = Alle abwählen
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails =
     { $n ->
         [one] { $n } E-Mail
@@ -80,8 +80,8 @@ subscriptions-watch = Ein Absender, der dir nach drei Tagen noch schreibt, kommt
 subscriptions-why-page = Nur auf der Website möglich
 subscriptions-why-email = Nur per E-Mail möglich
 subscriptions-why-refused = Hat die automatische Anfrage abgelehnt
-subscriptions-why-unreached = Nimbra konnte ihn nicht erreichen
-subscriptions-why-unsure = Nimbra wurde vor der Antwort geschlossen
+subscriptions-why-unreached = Lookout Mail konnte ihn nicht erreichen
+subscriptions-why-unsure = Lookout Mail wurde vor der Antwort geschlossen
 subscriptions-why-still-writes = Schreibt dir nach dem Abbestellen immer noch
 subscriptions-opened-page = Du hast die Seite geöffnet. Ist es erledigt?
 subscriptions-opened-email = Du hast die E-Mail vorbereitet. Ist sie gesendet?

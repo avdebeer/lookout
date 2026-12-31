@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Gönderiliyor…
-sending-recovery-incomplete = Nimbra bekleyen iletilerin hepsini denetleyemedi. Yeniden göndermeden önce Gönderilenler ve Taslaklar'a bakın.
+sending-recovery-incomplete = Lookout Mail bekleyen iletilerin hepsini denetleyemedi. Yeniden göndermeden önce Gönderilenler ve Taslaklar'a bakın.
 sending-sent = İleti gönderildi.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Bekleyen “{ $subject }” gönderildi.
-sending-copy-later = Nimbra bir kopyasını saklar ve sunucu izin verdiğinde Gönderilenler’e koyar.
-sending-copy-unconfirmed = Nimbra, Gönderilenler’de bir kopyası olup olmadığını denetleyemedi.
-sending-copy-no-sent = Bu hesabın Gönderilenler klasörü yok, bu yüzden Nimbra bir kopyasını saklar. Ayarlar › Hesaplar bölümünden bir klasör seçtiğinizde Nimbra kopyayı oraya koyar.
+sending-copy-later = Lookout Mail bir kopyasını saklar ve sunucu izin verdiğinde Gönderilenler’e koyar.
+sending-copy-unconfirmed = Lookout Mail, Gönderilenler’de bir kopyası olup olmadığını denetleyemedi.
+sending-copy-no-sent = Bu hesabın Gönderilenler klasörü yok, bu yüzden Lookout Mail bir kopyasını saklar. Ayarlar › Hesaplar bölümünden bir klasör seçtiğinizde Lookout Mail kopyayı oraya koyar.
 sending-choose-sent = Gönderilenler klasörünü seç
 
 # Send, while the From address is changing and the files are still being moved.
@@ -70,10 +70,10 @@ sending-called-back =
        *[other] İletiler gönderilmeyecek. Bağlantı geri geldiğinde Taslaklara kaydedilecek.
     }
 
-# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+# A message found unfinished when Lookout Mail opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Bir ileti
 sending-quoted-subject = “{ $subject }”
 sending-quit-writing = { $what } yarım kaldı.
-sending-quit-unscheduled = { $what }, Nimbra kapanmadan önce planlanmadı.
+sending-quit-unscheduled = { $what }, Lookout Mail kapanmadan önce planlanmadı.
 # A draft written before quitting could not reach its server yet. { $why } is the sentence before.
 sending-why-saved-locally = { $why } Yerel olarak kaydedildi; sunucu yanıt verince Taslaklar'a gider.

@@ -8,7 +8,7 @@ settings-backup-export = 輸出…
 
 # The settings as a file someone edits by hand.
 settings-file-title = 設定檔案
-settings-file-detail = JSON 格式的偏好設定和快速鍵，可供編輯，或與你的其他設定檔放在一起。在檔案中所做的更改會在你返回 Nimbra 時生效。不包含帳號。
+settings-file-detail = JSON 格式的偏好設定和快速鍵，可供編輯，或與你的其他設定檔放在一起。在檔案中所做的更改會在你返回 Lookout Mail 時生效。不包含帳號。
 settings-file-open = 打開檔案
 settings-file-not-an-object = 其中沒有設定
 settings-file-not-read = 無法讀取設定檔案，未做任何更改：{ $error }

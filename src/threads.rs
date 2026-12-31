@@ -745,7 +745,7 @@ impl Nimbra {
         if self.store.is_none() {
             // It would leave the Inbox with nothing to bring it back.
             let _ = asked.answer.send(Err(
-                "Nimbra can't keep a snooze right now: try again in a moment".into(),
+                "Lookout Mail can't keep a snooze right now: try again in a moment".into(),
             ));
             return;
         }

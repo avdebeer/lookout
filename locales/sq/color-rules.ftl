@@ -49,7 +49,7 @@ color-rules-form = Formular
 # ("Edit").
 color-rules-title-new = Rregull i ri ngjyre
 color-rules-title-edit = Redakto rregullin e ngjyrës
-# The same words and signs as in Nimbra's search, like from:dana.
+# The same words and signs as in Lookout Mail's search, like from:dana.
 color-rules-search = Sintaksë kërkimi
 # Over the conditions: mail has to meet every one of them.
 color-rules-all = Të plotësohen të gjitha këto

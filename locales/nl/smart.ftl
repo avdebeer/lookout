@@ -53,7 +53,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mail heeft geen slimme postbus die hier niet al is.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Weggelaten vanwege een voorwaarde die Nimbra niet heeft: { $names }.
+smart-import-left-out = Weggelaten vanwege een voorwaarde die Lookout Mail niet heeft: { $names }.
 smart-import-unreadable = Dat bestand bevat niet de slimme postbussen van Apple Mail. Kies SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Kies SyncedSmartMailboxes.plist in ~/Library/Mail/V10/MailData. De map Library is verborgen: druk op ⇧⌘G en typ het pad.

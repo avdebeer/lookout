@@ -1,5 +1,5 @@
-# Nimbra's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
-# draft to change and send. Short: they are often narrow. The buttons Nimbra has elsewhere
+# Lookout Mail's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
+# draft to change and send. Short: they are often narrow. The buttons Lookout Mail has elsewhere
 # (Archive, Reply, Send…) keep their words from there.
 
 ## The list of emails
@@ -26,8 +26,8 @@ mcp-view-more-emails =
 # { $name } is a person or a company.
 mcp-view-blocked = Blocat: { $name }
 mcp-view-left-list = Dezabonat de la { $name }
-# Nimbra is asking in a small window of its own.
-mcp-view-answer-there = Răspundeți în fereastra Nimbra.
+# Lookout Mail is asking in a small window of its own.
+mcp-view-answer-there = Răspundeți în fereastra Lookout Mail.
 # The user said no there.
 mcp-view-nothing-changed = Nu s-a modificat nimic.
 mcp-view-mailbox-empty = Nu a mai rămas nimic în această căsuță poștală.
@@ -56,11 +56,11 @@ mcp-view-not-all = Unele e-mailuri nu au putut fi arhivate.
 mcp-view-file-opened = { $file } este deschis pe computerul dvs.
 # Sent as the user's own words to the assistant, which then writes a draft. A request, as
 # one speaks to an assistant.
-mcp-view-ask-reply = Răspundeți la e-mailul pe care l-am ales în lista Nimbra
+mcp-view-ask-reply = Răspundeți la e-mailul pe care l-am ales în lista Lookout Mail
 # The assistant's app can't take that message.
 mcp-view-ask-yourself = Cereți în conversație un răspuns la acest e-mail.
 mcp-view-opening = Se deschide…
-mcp-view-cut = Finalul acestui e-mail este în Nimbra.
+mcp-view-cut = Finalul acestui e-mail este în Lookout Mail.
 
 ## The draft
 
@@ -72,32 +72,32 @@ mcp-view-draft-text = Textul ciornei
 mcp-view-from = De la { $address }
 # For screen readers: takes a recipient off. { $name } is their name or address.
 mcp-view-remove = Elimină { $name }
-# A button, for screen readers and as a tooltip: opens the draft in Nimbra's composer.
-mcp-view-open-in-nimbra = Deschide în Nimbra
-mcp-view-opened-in-nimbra = Deschisă în fereastra de compunere din Nimbra.
+# A button, for screen readers and as a tooltip: opens the draft in Lookout Mail's composer.
+mcp-view-open-in-nimbra = Deschide în Lookout Mail
+mcp-view-opened-in-nimbra = Deschisă în fereastra de compunere din Lookout Mail.
 # A button: goes on in the conversation after all.
 mcp-view-edit-here = Editează aici
-# Under the text: what Nimbra adds below it.
+# Under the text: what Lookout Mail adds below it.
 mcp-view-signed-quoted = Semnătura și mesajul citat apar mai jos.
 mcp-view-signed = Semnătura apare mai jos.
 mcp-view-quoted = Mesajul citat apare mai jos.
 # What became of the draft.
-mcp-view-made = Ciornă creată, disponibilă în Nimbra.
+mcp-view-made = Ciornă creată, disponibilă în Lookout Mail.
 # This account doesn't let assistants ask to send.
-mcp-view-send-from-nimbra = Ciornă creată, de trimis din Nimbra.
+mcp-view-send-from-nimbra = Ciornă creată, de trimis din Lookout Mail.
 # Seen on a phone, where nothing can be pressed.
-mcp-view-send-from-computer = Ciornă creată, de trimis din Nimbra pe computerul dvs.
-mcp-view-edits = Modificările dvs. pleacă odată cu mesajul. Dacă îl deschideți, se păstrează în Nimbra.
+mcp-view-send-from-computer = Ciornă creată, de trimis din Lookout Mail pe computerul dvs.
+mcp-view-edits = Modificările dvs. pleacă odată cu mesajul. Dacă îl deschideți, se păstrează în Lookout Mail.
 mcp-view-edited = Modificată aici
-mcp-view-confirm-there = Se așteaptă confirmarea dvs. în Nimbra…
+mcp-view-confirm-there = Se așteaptă confirmarea dvs. în Lookout Mail…
 # The user said yes, and can still undo it for a few seconds.
-mcp-view-queued = Confirmat: Nimbra îl trimite.
+mcp-view-queued = Confirmat: Lookout Mail îl trimite.
 mcp-view-sent = Trimis.
 mcp-view-not-sent = Netrimis.
 mcp-view-deleted = Ciornă ștearsă.
-mcp-view-gone = Această ciornă a fost trimisă, ștearsă sau preluată în Nimbra.
-mcp-view-scheduled = Programată în Nimbra: anulați programarea acolo pentru a o modifica.
-# The draft was changed in Nimbra or by the assistant while it was changed here. The two
+mcp-view-gone = Această ciornă a fost trimisă, ștearsă sau preluată în Lookout Mail.
+mcp-view-scheduled = Programată în Lookout Mail: anulați programarea acolo pentru a o modifica.
+# The draft was changed in Lookout Mail or by the assistant while it was changed here. The two
 # buttons after it choose a version.
 mcp-view-changed = Între timp, această ciornă s-a modificat în altă parte.
 mcp-view-see-theirs = Vezi versiunea nouă
@@ -105,11 +105,11 @@ mcp-view-keep-mine = Păstrează versiunea mea
 
 ## When something doesn't work
 
-mcp-view-failed = Nu a funcționat. Încercați din nou peste câteva momente sau faceți asta în Nimbra.
+mcp-view-failed = Nu a funcționat. Încercați din nou peste câteva momente sau faceți asta în Lookout Mail.
 mcp-view-error-level = Acest cont nu permite acest lucru. Puteți schimba asta în Setări › Asistenți MCP.
-mcp-view-error-busy = Nimbra este ocupat. Încercați din nou peste câteva momente.
+mcp-view-error-busy = Lookout Mail este ocupat. Încercați din nou peste câteva momente.
 mcp-view-error-too-many = Prea multe cereri deodată. Încercați din nou peste un minut.
-mcp-view-error-asking = Nimbra vă întreabă altceva acum. Răspundeți mai întâi la acea întrebare.
-mcp-view-error-open = Altceva este deschis în Nimbra. Terminați sau închideți mai întâi.
+mcp-view-error-asking = Lookout Mail vă întreabă altceva acum. Răspundeți mai întâi la acea întrebare.
+mcp-view-error-open = Altceva este deschis în Lookout Mail. Terminați sau închideți mai întâi.
 # Someone new was accepted or blocked already.
 mcp-view-error-answered = Nimeni nu mai așteaptă un răspuns acolo.

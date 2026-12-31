@@ -16,9 +16,9 @@ use nimbra_core::accounts::Kind;
 use nimbra_core::mailstore::{Progress, Stalled};
 
 /// Where a report is sent.
-pub(super) const SUPPORT: &str = "info@nimbra.me";
+pub(super) const SUPPORT: &str = "";
 /// The report's file name, attached to the message.
-const FILE_NAME: &str = "nimbra-diagnostics.txt";
+const FILE_NAME: &str = "lookout-mail-diagnostics.txt";
 /// How many of the log's last lines go in.
 const LOG_LINES: usize = 400;
 
@@ -196,7 +196,7 @@ impl Facts {
     /// The report's first part, in English for support (the log follows it, `report`).
     pub(super) fn text(&self) -> String {
         let mut out = format!(
-            "Nimbra {} · {} {}\n",
+            "Lookout Mail {} · {} {}\n",
             self.version, self.system, self.system_version
         );
         let shown = match &self.state {
@@ -419,7 +419,7 @@ impl Nimbra {
         // The subject stays in English, for support to find the messages by.
         let link = format!(
             "mailto:{SUPPORT}?subject={}&body={}",
-            percent("Nimbra diagnostics"),
+            percent("Lookout Mail diagnostics"),
             percent(&t!("app-diagnostics-body"))
         );
         self.open_mailto(&link, None, None, cx);
@@ -866,7 +866,7 @@ mod tests {
         };
         assert_eq!(
             facts.text(),
-            "Nimbra 1.6.2 · macOS 26.2\n\
+            "Lookout Mail 1.6.2 · macOS 26.2\n\
              Made at 09:41:07 (the log's times are this computer's too)\n\
              Mailbox shown: Inbox, every account's, failed (no answer); waited on the server 3 \
              times, first 40 s ago, last 2 s ago\n\
@@ -901,7 +901,7 @@ mod tests {
             assert_eq!(
                 facts.text(),
                 format!(
-                    "Nimbra 1.6.2 · macOS 26.2\n\
+                    "Lookout Mail 1.6.2 · macOS 26.2\n\
                      Made at 09:41:07 (the log's times are this computer's too)\n\
                      Mailbox shown: Inbox, {words}\n\nAccounts\n  none\n"
                 )
@@ -911,7 +911,7 @@ mod tests {
 
     #[test]
     fn the_report_is_the_summary_then_the_log_redacted_as_one() {
-        let summary = "Nimbra 1.6.2 · Linux\n";
+        let summary = "Lookout Mail 1.6.2 · Linux\n";
         let log = Log::Lines(vec![
             "09:41:07 nimbra: signed in as ann@x.org".into(),
             "09:41:08 token: abc".into(),
@@ -919,7 +919,7 @@ mod tests {
         let report = report_of(summary, log, "/home/ann");
         assert_eq!(
             report.text,
-            "Nimbra 1.6.2 · Linux\n\nLog\n  09:41:07 nimbra: signed in as [address]\n  \
+            "Lookout Mail 1.6.2 · Linux\n\nLog\n  09:41:07 nimbra: signed in as [address]\n  \
              09:41:08 token: [hidden]\n"
         );
         assert_eq!(
@@ -931,11 +931,11 @@ mod tests {
         );
         assert_eq!(
             report_of(summary, Log::NoFile, "").text,
-            "Nimbra 1.6.2 · Linux\n\nLog\n  no log on this system\n"
+            "Lookout Mail 1.6.2 · Linux\n\nLog\n  no log on this system\n"
         );
         assert_eq!(
             report_of(summary, Log::Empty, "").text,
-            "Nimbra 1.6.2 · Linux\n\nLog\n  empty\n"
+            "Lookout Mail 1.6.2 · Linux\n\nLog\n  empty\n"
         );
     }
 
@@ -1001,7 +1001,7 @@ mod tests {
     /// `Facts`.
     fn summary_before(n: &Nimbra, now: chrono::DateTime<chrono::Local>) -> String {
         let mut out = format!(
-            "Nimbra {} · {} {}\n",
+            "Lookout Mail {} · {} {}\n",
             env!("CARGO_PKG_VERSION"),
             crate::usage::system_name(),
             crate::usage::system_version()

@@ -25,12 +25,12 @@ actions-menu-first-sync-count =
        *[other] { $n } beszélgetés
     }
 
-# The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+# The update pill. { $version } is Lookout Mail's version number.
+actions-menu-version = Lookout Mail { $version }
 actions-menu-restart = Újraindítás
 actions-menu-update = Frissítés
-actions-menu-updating = Frissítés erre: Nimbra { $version }…
-actions-menu-checking = Ellenőrzés: Nimbra { $version }…
+actions-menu-updating = Frissítés erre: Lookout Mail { $version }…
+actions-menu-checking = Ellenőrzés: Lookout Mail { $version }…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Bezárás
@@ -63,7 +63,7 @@ actions-menu-copy-link = Hivatkozás másolása
 actions-menu-save-image = Kép mentése másként…
 actions-menu-copy-image = Kép másolása
 actions-menu-open-image = Kép megnyitása
-actions-menu-copy-nimbra-link = Nimbra-hivatkozás másolása
+actions-menu-copy-nimbra-link = Lookout Mail-hivatkozás másolása
 actions-link-copied = Hivatkozás másolva
 actions-address-copied = Cím másolva
 

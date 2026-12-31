@@ -142,7 +142,7 @@ settings-blocked-unblock = Odblokovat
 # Beside "Blocked senders" when no one is blocked (else the number).
 settings-blocked-count-none = Žádní
 
-# A notice when the system refused to make Nimbra the default mail app.
+# A notice when the system refused to make Lookout Mail the default mail app.
 settings-mail-app-not-made =
     { $os ->
         [macos] macOS nenastavil Nimbru jako výchozí poštovní aplikaci. Zkus to za chvíli znovu.
@@ -154,7 +154,7 @@ settings-mail-app-not-made =
 settings-sign-out = Odhlásit se
 # { $email } is the account's address.
 settings-sign-out-title = Odhlásit se z účtu { $email }?
-settings-sign-out-detail = Nimbra se z něj odhlásí a smaže jeho poštu a tvé poznámky k ní z { $os ->
+settings-sign-out-detail = Lookout Mail se z něj odhlásí a smaže jeho poštu a tvé poznámky k ní z { $os ->
         [macos] tohoto Macu
         [windows] tohoto PC
        *[linux] tohoto počítače
@@ -181,7 +181,7 @@ settings-sign-out-scheduled =
         [many] { $n } naplánované zprávy se neodešle. Zůstane v konceptech.
        *[other] { $n } naplánovaných zpráv se neodešle. Zůstanou v konceptech.
     }
-# The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
+# The switch beside each account in Settings › Accounts: off, Lookout Mail stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Vypnout účet
 settings-account-turn-on = Zapnout účet
@@ -204,7 +204,7 @@ settings-save-ask = Pokaždé se zeptat
 settings-save-choose = Vybrat
 # { $folder } is the folder's name.
 settings-save-ask-detail = Zeptá se u každého souboru, počínaje složkou { $folder }.
-# Nimbra's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
+# Lookout Mail's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
 settings-tray =
     { $os ->
         [macos] Zobrazovat Nimbru v řádku nabídek
@@ -213,14 +213,14 @@ settings-tray =
 settings-tray-detail =
     { $os ->
         [macos] Z ikony v řádku nabídek otevřeš Nimbru, zkontroluješ poštu nebo ji ukončíš.
-       *[other] Po zavření okna Nimbra dál běží v oznamovací oblasti, kontroluje poštu a upozorní tě. Ukončit ji můžeš z nabídky její ikony.
+       *[other] Po zavření okna Lookout Mail dál běží v oznamovací oblasti, kontroluje poštu a upozorní tě. Ukončit ji můžeš z nabídky její ikony.
     }
 # Linux, on a desktop with no tray (GNOME without an extension): in place of the two above.
 settings-tray-none = Nechávat Nimbru běžet na pozadí
-settings-tray-none-detail = Po zavření okna Nimbra běží dál, kontroluje poštu a upozorní tě. Okno vrátíš, když Nimbru znovu otevřeš, a ukončíš ji v něm klávesami { -mod }Q.
+settings-tray-none-detail = Po zavření okna Lookout Mail běží dál, kontroluje poštu a upozorní tě. Okno vrátíš, když Nimbru znovu otevřeš, a ukončíš ji v něm klávesami { -mod }Q.
 settings-auto-update = Aktualizovat automaticky
 # What the update check does: where it looks differs (the Mac's feed is on nimbra.me,
-# Windows' on Nimbra's GitHub releases, Linux's package source).
+# Windows' on Lookout Mail's GitHub releases, Linux's package source).
 settings-auto-update-detail =
     { $os ->
         [macos] Každých pár hodin hledá novou verzi na nimbra.me, stáhne ji na pozadí a požádá tě o restart. Kontrola neposílá nic kromě samotného dotazu.
@@ -265,7 +265,7 @@ settings-theme-light = Světlý
 settings-theme-dark = Tmavý
 settings-colors = Barvy
 # The sets of colours' names.
-settings-colors-nimbra = Nimbra
+settings-colors-nimbra = Lookout Mail
 settings-colors-mono = Mono
 settings-colors-one = One
 settings-colors-nord = Nord
@@ -378,7 +378,7 @@ settings-conversations = Seskupovat zprávy do konverzací
 settings-conversations-detail = Odpovědi jsou spolu v jednom řádku. Když je vypnuto, seznam ukazuje každý e-mail zvlášť.
 settings-group-by-sender = Seskupovat poštu podle odesílatele
 settings-group-by-sender-detail = Konverzace s jedním člověkem nebo službou sdílejí jeden řádek.
-# Settings › Appearance: layouts to start from. { $preset } is one's name: Nimbra, Gmail,
+# Settings › Appearance: layouts to start from. { $preset } is one's name: Lookout Mail, Gmail,
 # Apple Mail or Outlook.
 settings-presets = Předvolby
 settings-presets-detail = Rozvržení, ze kterého vyjít. Nastaví panel čtení, seznam, panel nástrojů a názvy schránek a také konverzace, pořadí zpráv a místo, kde se otevře nová zpráva. Potom můžete každé z nich změnit.
@@ -417,8 +417,8 @@ settings-text-size-back-to-default = Zpět na výchozí
 
 # The app icons' names (Settings › Appearance › App Icon).
 settings-app-icon-nimbra = Automatická
-settings-app-icon-nimbra-light = Nimbra světlá
-settings-app-icon-nimbra-dark = Nimbra tmavá
+settings-app-icon-nimbra-light = Lookout Mail světlá
+settings-app-icon-nimbra-dark = Lookout Mail tmavá
 settings-app-icon-daybreak = Úsvit
 settings-app-icon-borealis = Polární záře
 settings-app-icon-ember = Žhavé uhlíky
@@ -433,7 +433,7 @@ settings-app-icon-luxe = Luxe
 settings-app-icon-blue-moon = Modrý měsíc
 settings-app-icon-lunar-tide = Měsíční příliv
 settings-app-icon-starlight = Svit hvězd
-settings-app-icon-detail = Zobrazuje se { -dock }, i když je Nimbra zavřená.
+settings-app-icon-detail = Zobrazuje se { -dock }, i když je Lookout Mail zavřená.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
 
@@ -525,13 +525,13 @@ settings-addresses-default-detail = Nové zprávy začínají s ní, v tomto ú�
 settings-addresses-remove = Odstranit adresu
 settings-addresses-unaligned = Gmail ji odesílá ze svých serverů, takže ji někteří příjemci mohou považovat za spam. V Gmailu ji odesílej přes vlastní server SMTP, nebo přidej Gmail do záznamů SPF a DKIM její domény.
 settings-addresses-add-gmail = Přidat adresu
-settings-addresses-add-gmail-detail = Gmail nejdřív ověří, že je tvoje. Nimbra si ji převezme, až bude připravená.
+settings-addresses-add-gmail-detail = Gmail nejdřív ověří, že je tvoje. Lookout Mail si ji převezme, až bude připravená.
 settings-addresses-open-gmail = Otevřít nastavení Gmailu
 settings-addresses-add = Přidat
 # Under the card of addresses.
 settings-addresses-caption-gmail = Tyto adresy pocházejí z nastavení Odesílat poštu jako v Gmailu a zůstávají s ním v souladu. Gmail z adresy odesílá, až když je tam potvrzená.
-settings-addresses-caption-jmap = Nejdřív přidej adresu jako identitu v nastavení svého poskytovatele. Nimbra si ji převezme, až bude připravená, a z ručně zadané adresy odesílá, jen pokud ji nějaká identita pokrývá.
-settings-addresses-caption-other = Nejdřív adresu nastav u svého poskytovatele pošty. Nimbra z ní odesílá přes server tohoto účtu a server, který ji nezná, může zprávu odmítnout nebo ji odeslat z tvé vlastní adresy.
+settings-addresses-caption-jmap = Nejdřív přidej adresu jako identitu v nastavení svého poskytovatele. Lookout Mail si ji převezme, až bude připravená, a z ručně zadané adresy odesílá, jen pokud ji nějaká identita pokrývá.
+settings-addresses-caption-other = Nejdřív adresu nastav u svého poskytovatele pošty. Lookout Mail z ní odesílá přes server tohoto účtu a server, který ji nezná, může zprávu odmítnout nebo ji odeslat z tvé vlastní adresy.
 # Why an address typed in could not be added.
 settings-addresses-not-an-address = To není e-mailová adresa.
 settings-addresses-own-address = To je vlastní adresa účtu.
@@ -556,7 +556,7 @@ settings-signature-limit = { $n ->
        *[other] Účet může mít { $n } podpisů.
     }
 settings-signature-new = Nový podpis
-settings-signature-sent-with = Odesláno z aplikace Nimbra
+settings-signature-sent-with = Odesláno z aplikace Lookout Mail
 # Beside the default signature, and its badge.
 settings-signature-default = Výchozí
 settings-signature-make-default = Nastavit jako výchozí
@@ -608,7 +608,7 @@ settings-signature-picture-prompt = Vybrat
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Soubor se nepodařilo přečíst.
 settings-signature-picture-too-large = Ten soubor má víc než 10 MB. Vyberte menší.
-settings-signature-picture-not-picture = Nimbra tento soubor nemůže použít. Vyberte obrázek PNG, JPEG, GIF nebo WebP.
+settings-signature-picture-not-picture = Lookout Mail tento soubor nemůže použít. Vyberte obrázek PNG, JPEG, GIF nebo WebP.
 settings-signature-picture-too-detailed = Obrázek je na podpis příliš detailní. Nejlépe poslouží jednodušší logo.
 settings-signature-picture-not-saved = Obrázek se na tomto zařízení ({ -device }) nepodařilo uložit.
 
@@ -619,7 +619,7 @@ settings-signature-delete-detail = Nové zprávy ho už nemohou použít. Už od
 settings-signature-delete-confirm = Smazat
 
 # Settings › Shortcuts
-# { $preset } is a set of keys to start from, named after an app: Nimbra, Gmail, Apple
+# { $preset } is a set of keys to start from, named after an app: Lookout Mail, Gmail, Apple
 # Mail or Outlook.
 
 settings-shortcuts-keys-like = Klávesy podle
@@ -671,20 +671,20 @@ settings-notification-send-test = Poslat test
 settings-notification-testing = Čekám na systém…
 settings-notification-failed = Oznámení se nepodařilo odeslat. Zkontroluj nastavení systému.
 settings-guide-ask = Povolit oznámení o nové poště
-settings-guide-ask-detail = Tvůj { -device } se zeptá, jestli ti Nimbra smí posílat oznámení.
+settings-guide-ask-detail = Tvůj { -device } se zeptá, jestli ti Lookout Mail smí posílat oznámení.
 settings-guide-allow = Požádat o povolení
 settings-guide-prompt = Čekám na povolení
 settings-guide-prompt-detail = V žádosti systému { -os } zvol „Povolit“.
 settings-guide-checking = Kontroluji nastavení oznámení…
-settings-guide-bundle = Pro nastavení oznámení otevři Nimbra.app.
+settings-guide-bundle = Pro nastavení oznámení otevři Lookout Mail.app.
 settings-guide-unavailable = K nastavení oznámení nelze získat přístup
-settings-guide-manual = Otevři Nastavení systému › Oznámení › Nimbra a pak se sem vrať.
+settings-guide-manual = Otevři Nastavení systému › Oznámení › Lookout Mail a pak se sem vrať.
 settings-guide-blocked = Oznámení jsou pro Nimbru na tomto zařízení ({ -device }) vypnutá
 settings-guide-still-blocked = Oznámení jsou v Nastavení systému stále vypnutá
 settings-guide-still-quiet = Bannery jsou v Nastavení systému stále vypnuté
-settings-guide-allow-detail = V Nastavení systému › Oznámení › Nimbra zapni „Povolit oznámení“. Pro test se sem vrať.
+settings-guide-allow-detail = V Nastavení systému › Oznámení › Lookout Mail zapni „Povolit oznámení“. Pro test se sem vrať.
 settings-guide-quiet = Bannery jsou vypnuté
-settings-guide-banner-detail = V Nastavení systému › Oznámení › Nimbra vyber „Bannery“ nebo „Upozornění“. Pro test se sem vrať.
+settings-guide-banner-detail = V Nastavení systému › Oznámení › Lookout Mail vyber „Bannery“ nebo „Upozornění“. Pro test se sem vrať.
 settings-guide-open = Otevřít Nastavení systému
 settings-guide-check = Zkontrolovat znovu
 settings-guide-ready = Oznámení jsou povolena
@@ -695,7 +695,7 @@ settings-guide-seen = Ano, viděl(a)
 settings-guide-not-seen = Ne
 settings-guide-done = Oznámení fungují
 settings-guide-missing = Zkontroluj Soustředění a bannery
-settings-guide-focus = V Ovládacím centru zkontroluj, jestli režim soustředění neztlumuje Nimbru. V Nastavení systému › Oznámení › Nimbra vyber „Bannery“ nebo „Upozornění“. Pak to zkus znovu.
+settings-guide-focus = V Ovládacím centru zkontroluj, jestli režim soustředění neztlumuje Nimbru. V Nastavení systému › Oznámení › Lookout Mail vyber „Bannery“ nebo „Upozornění“. Pak to zkus znovu.
 settings-notify-about = Upozorňovat na
 settings-notify-inbox = Doručená pošta
 settings-notify-all-folders = Všechny složky
@@ -712,7 +712,7 @@ settings-sound-hear = Poslechnout
 settings-notification-pictures = Zobrazovat obrázky odesílatelů
 settings-notification-buttons = Tlačítka oznámení
 settings-badge = Odznak na ikoně aplikace
-# macOS: the unread count beside Nimbra's icon in the menu bar, and why it is greyed out
+# macOS: the unread count beside Lookout Mail's icon in the menu bar, and why it is greyed out
 # while that icon is off (Settings › General).
 settings-menu-bar-count = Zobrazovat počet nepřečtených v řádku nabídek
 settings-menu-bar-count-off = Pro použití zapni Zobrazovat Nimbru v řádku nabídek v části Obecné.
@@ -761,7 +761,7 @@ settings-clear = Vymazat poštu uloženou { $os ->
        *[linux] na tomto počítači
     }
 settings-clear-detail = Tvá pošta zůstane na serveru a podle potřeby se stáhne znovu.
-settings-clear-detail-contacts = Tvá pošta zůstane na serveru a podle potřeby se stáhne znovu. Smaže se i to, co si Nimbra uložila z Kontaktů Apple, a Kontakty Apple se vypnou.
+settings-clear-detail-contacts = Tvá pošta zůstane na serveru a podle potřeby se stáhne znovu. Smaže se i to, co si Lookout Mail uložila z Kontaktů Apple, a Kontakty Apple se vypnou.
 settings-clear-button = Vymazat
 # Privacy's Clear: every account's mail.
 settings-clear-all-button = Vymazat vše
@@ -790,14 +790,14 @@ settings-messages =
        *[other] { $count } zpráv
     }
 # The storage bar's key. { $size }, { $free } and { $total } are sizes such as "4.8 GB".
-settings-storage-nimbra = Nimbra · { $size }
+settings-storage-nimbra = Lookout Mail · { $size }
 settings-storage-this-account = Tento účet · { $size }
 settings-storage-other-accounts = Ostatní účty · { $size }
 settings-storage-other-apps = Ostatní aplikace · { $size }
 settings-storage-free = Volné · { $free } z { $total }
 settings-usage-counts = Anonymní počty použití
 settings-usage-counts-detail = Každé spuštění odešle jeden záznam s verzí aplikace a systému { -os }: žádné ID, žádnou adresu, nic o tvé poště. Díky tomu víme, kolik lidí Nimbru používá.
-# What Nimbra does to keep mail private, under the settings.
+# What Lookout Mail does to keep mail private, under the settings.
 settings-fact-encrypted = Šifrováno na disku
 settings-fact-encrypted-detail =
     { $os ->
@@ -813,7 +813,7 @@ settings-fact-sign-ins =
     }
 settings-fact-sign-ins-detail = Hesla a přihlášení se nikdy nezapisují do souboru.
 settings-fact-scopes = Jen to, co potřebuje
-settings-fact-scopes-detail = Nimbra žádá o čtení, organizaci a odesílání. O trvalé mazání požádá jednou.
+settings-fact-scopes-detail = Lookout Mail žádá o čtení, organizaci a odesílání. O trvalé mazání požádá jednou.
 settings-fact-safe = Pošta se zobrazuje bezpečně
 settings-fact-safe-detail = Skripty se nikdy nespouštějí a odkazy se otevírají v prohlížeči. O vzdálených obrázcích, které mohou odesílatelům prozradit, že byla jejich pošta otevřena, rozhoduješ v Nastavení › Čtení.
 settings-shortcuts-how = Klikni na zkratku a změň ji. Esc ruší.
@@ -850,7 +850,7 @@ settings-shortcuts-fixed = { $key } je { $name } a nelze ji změnit.
 
 # Settings › About
 
-# { $version } is Nimbra's version ("1.2.0").
+# { $version } is Lookout Mail's version ("1.2.0").
 settings-about-version = Verze { $version }
 # { $status } is what the last check for a new version found.
 settings-about-version-status = Verze { $version } · { $status }
@@ -861,7 +861,7 @@ settings-about-check = Vyhledat aktualizace
 settings-about-checking = Ověřování…
 settings-about-website = Navštívit web
 # Opens the newsletter question again.
-settings-about-news = Odebírat novinky Nimbry
+settings-about-news = GitHub Releases
 settings-about-privacy = Soukromí
 settings-about-terms = Podmínky
 
@@ -924,7 +924,7 @@ settings-mailbox-use-spam = Použít jako Spam
 settings-account-sign-in = Přihlášení
 settings-account-change-servers = Změnit servery
 # { $incoming } and { $outgoing } are the account's IMAP and SMTP server names.
-settings-account-servers-detail = Příchozí { $incoming }, odchozí { $outgoing }. Změň je nebo heslo: Nimbra je před uložením ověří.
+settings-account-servers-detail = Příchozí { $incoming }, odchozí { $outgoing }. Změň je nebo heslo: Lookout Mail je před uložením ověří.
 settings-account-token-detail = Přihlašuje se tokenem API z Fastmailu. Vytvoř nový, pokud starý přestal fungovat.
 settings-account-password-detail = Přihlašuje se svým heslem nebo klíčem API.
 settings-account-sign-in-microsoft = Přihlašuje se přes Microsoft v prohlížeči.
@@ -934,7 +934,7 @@ settings-account-sign-in-google = Přihlašuje se přes Google v prohlížeči.
 settings-account-shared = Sdílené schránky
 settings-account-shared-detail = Schránky, ke kterým máš v Microsoft 365 úplný přístup, třeba support@. Zobrazují se v postranním panelu pod Sdílené.
 settings-account-shared-add = Přidat
-# On the Add button while Nimbra checks with Microsoft that the mailbox can be opened.
+# On the Add button while Lookout Mail checks with Microsoft that the mailbox can be opened.
 settings-account-shared-checking = Ověřování…
 settings-account-shared-remove = Odstranit sdílenou schránku
 # The group title above the account's mail on this device.
@@ -951,7 +951,7 @@ settings-account-clear = Vymazat poštu tohoto účtu
 # { $size } is how much it frees, such as "1.2 GB".
 settings-account-clear-detail = Uvolní asi { $size }. Pošta zůstane na serveru a podle potřeby se stáhne znovu. Účet zůstane přihlášený.
 
-## Assistants: apps like Claude or Cursor that use Nimbra through MCP.
+## Assistants: apps like Claude or Cursor that use Lookout Mail through MCP.
 
 settings-assistants-loading = Načítání…
 settings-assistants-on = Povolit asistentům používat Nimbru
@@ -967,7 +967,7 @@ settings-assistants-off-detail = Asistenti tento účet nevidí.
 settings-assistants-read-detail = Asistenti mohou vyhledávat a číst jeho poštu a přílohy.
 settings-assistants-triage-detail = Navíc archivovat, přesouvat do koše, označovat hvězdičkou či štítkem a označovat poštu jako přečtenou či nepřečtenou.
 settings-assistants-drafts-detail = Navíc psát koncepty. Ty se jen uloží do Konceptů.
-settings-assistants-send-detail = Navíc žádat o odeslání konceptu. Nimbra ti každou zprávu ukáže a odešle ji jen po tvém „ano“.
+settings-assistants-send-detail = Navíc žádat o odeslání konceptu. Lookout Mail ti každou zprávu ukáže a odešle ji jen po tvém „ano“.
 # Settings › Assistants MCP: which files on this computer assistants may attach to their drafts.
 settings-assistants-files = { $os ->
         [macos] Soubory na tomto Macu
@@ -995,7 +995,7 @@ settings-assistants-disconnect = Odpojit
 settings-assistants-connected = Aplikace { $name } je připojená k Nimbře.
 settings-assistants-not-connected = Přidá Nimbru do nastavení aplikace { $name }.
 settings-assistants-not-installed = Aplikace { $name } zatím na tomto počítači není nastavená.
-settings-assistants-restart-app = Připojeno. Restartuj aplikaci, aby se v ní Nimbra objevila.
+settings-assistants-restart-app = Připojeno. Restartuj aplikaci, aby se v ní Lookout Mail objevila.
 settings-assistants-removed = Odpojeno.
 settings-assistants-status-connected = Připojeno
 settings-assistants-status-ready = Nepřipojeno
@@ -1040,7 +1040,7 @@ settings-assistants-was-refused = Odmítnuto
 settings-assistants-failed = Selhalo
 settings-assistants-facts = Soukromí a bezpečnost
 settings-assistants-fact-provider-title = Tvá pošta jde k poskytovateli asistenta
-settings-assistants-fact-provider = S poštou, kterou asistent čte, se zachází podle podmínek daného poskytovatele. Nimbra tvou poštu nikdy nepoužívá k trénování.
+settings-assistants-fact-provider = S poštou, kterou asistent čte, se zachází podle podmínek daného poskytovatele. Lookout Mail tvou poštu nikdy nepoužívá k trénování.
 settings-assistants-fact-send-title = Každou zprávu schvaluješ ty
 settings-assistants-fact-send = Bez tvého „ano“ v Nimbře se nic neodešle a ještě pár sekund potom to můžeš vrátit zpět.
 settings-assistants-fact-never-title = Něco zůstává mimo dosah
@@ -1061,7 +1061,7 @@ settings-smime-import-prompt = Importovat
 settings-smime-import-button = Importovat
 settings-smime-cancel = Zrušit
 settings-smime-password = Heslo k souboru { $file }
-settings-smime-password-detail = Heslo, se kterým byl soubor exportován. Nimbra uchovává certifikát { $os ->
+settings-smime-password-detail = Heslo, se kterým byl soubor exportován. Lookout Mail uchovává certifikát { $os ->
         [macos] v Klíčence
         [windows] ve Správci pověření Windows
        *[linux] v přihlašovací klíčence
@@ -1078,7 +1078,7 @@ settings-smime-remove-detail = Pošta pro něj zašifrovaná se na { $os ->
 settings-smime-sign = Podepisovat nové zprávy
 settings-smime-sign-detail = Příjemci uvidí, že zpráva je od tebe a nezměnila se.
 settings-smime-encrypt = Šifrovat nové zprávy
-settings-smime-encrypt-detail = Číst je mohou jen příjemci s certifikátem. Nimbra má certifikát příjemce, jakmile ti pošle podepsanou poštu.
+settings-smime-encrypt-detail = Číst je mohou jen příjemci s certifikátem. Lookout Mail má certifikát příjemce, jakmile ti pošle podepsanou poštu.
 settings-smime-unreadable = Ten soubor nešel přečíst.
 settings-smime-wrong-password = Tímto heslem soubor nejde otevřít.
 settings-smime-no-key = Soubor obsahuje certifikát, ale ne soukromý klíč. Exportuj ho znovu i s klíčem.
@@ -1100,7 +1100,7 @@ settings-openpgp-import-prompt = Importovat
 settings-openpgp-import-button = Importovat
 settings-openpgp-cancel = Zrušit
 settings-openpgp-passphrase = Heslo k souboru { $file }
-settings-openpgp-passphrase-detail = Tento klíč je chráněný heslem. Nimbra se na něj zeptá jednou a uchovává klíč { $os ->
+settings-openpgp-passphrase-detail = Tento klíč je chráněný heslem. Lookout Mail se na něj zeptá jednou a uchovává klíč { $os ->
         [macos] v Klíčence
         [windows] ve Správci pověření Windows
        *[linux] v přihlašovací klíčence
@@ -1133,7 +1133,7 @@ settings-openpgp-scheme-detail = Tento účet má certifikát S/MIME i klíč Op
 settings-openpgp-sign = Podepisovat nové zprávy přes OpenPGP
 settings-openpgp-sign-detail = Příjemci uvidí, že zpráva je od tebe a nezměnila se.
 settings-openpgp-encrypt = Šifrovat nové zprávy přes OpenPGP
-settings-openpgp-encrypt-detail = Číst je mohou jen příjemci, jejichž klíč OpenPGP Nimbra má.
+settings-openpgp-encrypt-detail = Číst je mohou jen příjemci, jejichž klíč OpenPGP Lookout Mail má.
 settings-openpgp-unreadable = Ten soubor není klíč OpenPGP.
 settings-openpgp-wrong-passphrase = Tímto heslem klíč nejde odemknout.
 settings-openpgp-no-secret = To je veřejný klíč. Importuj tajný klíč, pak půjde podepisovat a číst šifrovanou poštu.
@@ -1146,10 +1146,10 @@ settings-openpgp-keychain = Klíč se nepodařilo uložit { $os ->
     }.
 settings-openpgp-not-created = Klíč se nepodařilo vytvořit: { $error }
 settings-openpgp-people = Klíče OpenPGP ostatních
-settings-openpgp-people-detail = Klíče, kterými Nimbra šifruje poštu pro ostatní a ověřuje jejich podpisy.
+settings-openpgp-people-detail = Klíče, kterými Lookout Mail šifruje poštu pro ostatní a ověřuje jejich podpisy.
 settings-openpgp-people-import-title = Importovat veřejný klíč
 settings-openpgp-people-empty = Zatím žádné klíče
-settings-openpgp-people-empty-detail = Nimbra klíč přidá, když ho importuješ, najdeš při psaní nebo přidáš ze zprávy.
+settings-openpgp-people-empty-detail = Lookout Mail klíč přidá, když ho importuješ, najdeš při psaní nebo přidáš ze zprávy.
 settings-openpgp-people-added =
     { $count ->
         [one] Přidán { $count } klíč.
@@ -1171,7 +1171,7 @@ settings-openpgp-verify-ask = Porovnej tento otisk s { $address }
 settings-openpgp-verify-detail = Popros majitele, ať ti přečte svůj, osobně nebo při hovoru. Jako ověřený ho označ, jen pokud se shoduje každá skupina.
 settings-openpgp-mark-verified = Označit jako ověřený
 settings-openpgp-remove-key-ask = Odebrat klíč pro { $address }?
-settings-openpgp-remove-key-detail = Poštu pro { $address } nepůjde šifrovat, dokud Nimbra nebude mít pro tuto adresu znovu klíč.
+settings-openpgp-remove-key-detail = Poštu pro { $address } nepůjde šifrovat, dokud Lookout Mail nebude mít pro tuto adresu znovu klíč.
 settings-notes = Poznámky
 settings-row-notes = Zobrazovat poznámky v seznamu
 settings-row-notes-detail = Pod každým e-mailem v seznamu ukazuje jeho poznámku.
@@ -1182,7 +1182,7 @@ settings-note-color-detail = Pro poznámky v seznamu i v otevřených e-mailech.
 settings-filters-what = Třídit novou poštu hned po doručení.
 settings-filters-none = Žádné filtry
 settings-filters-how = Filtr vytvoříš volbou Filtrovat podobné zprávy v nabídce ⋯ u zprávy nebo volbou Nový filtr.
-settings-filters-when = Filtry třídí novou poštu automaticky. Pošta doručená, když je Nimbra zavřená, se roztřídí při příštím spuštění Nimbry. Filtry jsou uložené v tomto počítači.
+settings-filters-when = Filtry třídí novou poštu automaticky. Pošta doručená, když je Lookout Mail zavřená, se roztřídí při příštím spuštění Nimbry. Filtry jsou uložené v tomto počítači.
 settings-filter-new = Nový filtr
 settings-filter-edit = Upravit filtr
 settings-filter-edit-button = Upravit

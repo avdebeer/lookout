@@ -4662,8 +4662,8 @@ mod tests {
             ],
             ..Settings::default()
         };
-        let google = Some("That address is already in Nimbra, with Google.".into());
-        let there = Some("That account is already in Nimbra.".into());
+        let google = Some("That address is already in Lookout Mail, with Google.".into());
+        let there = Some("That account is already in Lookout Mail.".into());
         assert_eq!(
             already_here(&settings, "first@example.com", Kind::Imap),
             google

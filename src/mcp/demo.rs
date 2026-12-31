@@ -704,7 +704,7 @@ async fn answer_sends() {
             }
             let _ = asked
                 .answer
-                .send(Ok("Sent: the user said yes in Nimbra.".into()));
+                .send(Ok("Sent: the user said yes in Lookout Mail.".into()));
             let _ = asked.ended.send(super::SendEnded::Left);
         });
     }

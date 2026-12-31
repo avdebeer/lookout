@@ -13,7 +13,7 @@
 //! the tarball's SHA-256, and Nimbra's Ed25519 signature of that machine, version and
 //! checksum (made in `.github/workflows/linux.yml`, checked with the key in `update.rs`). A
 //! tarball that fails either check is never kept. A checked one's binary and its WPE WebKit
-//! (`lib/nimbra`, where the binary looks for it) are unpacked into ~/.cache/nimbra/update,
+//! (`lib/lookout-mail`, where the binary looks for it) are unpacked into ~/.cache/nimbra/update,
 //! and once Nimbra quits both take the old ones' place together (`SWAP_TARBALL`): a step
 //! that fails puts the old pair back, so a binary never runs with another version's WPE.
 //!
@@ -41,7 +41,7 @@ use super::{
 };
 
 /// Where the .deb and the .rpm install Nimbra.
-const INSTALLED: &str = "/usr/bin/nimbra";
+const INSTALLED: &str = "/usr/bin/lookout-mail";
 
 /// PackageKit's names, flags and codes (pk-enum.h).
 const PACKAGEKIT: &str = "org.freedesktop.PackageKit";
@@ -54,11 +54,11 @@ const ONLY_TRUSTED: u64 = 1 << 1;
 const EXIT_SUCCESS: u32 = 1;
 
 /// Where the tarball's feeds are: each release's own, for each machine, from the newest.
-const TARBALL_FEEDS: &str = "https://github.com/nimbra-mail/desktop/releases/latest/download/";
+const TARBALL_FEEDS: &str = "https://github.com/avdebeer/lookout/releases/latest/download/";
 /// In the update folder: the checked binary and its WPE WebKit (as in the tarball, under
 /// `bin` and `lib`), or the AppImage, and the file with its version.
-const BINARY: &str = "bin/nimbra";
-const WPE: &str = "lib/nimbra";
+const BINARY: &str = "bin/lookout-mail";
+const WPE: &str = "lib/lookout-mail";
 /// The app's icons and metainfo, as install.sh puts them under `<prefix>/share`. An update
 /// brings them too, so a new icon reaches the launcher (`SWAP_TARBALL`).
 const ICONS: &str = "share/icons/hicolor";
@@ -175,7 +175,7 @@ pub(super) fn fetch_and_unpack(
     }
     let machine = std::env::consts::ARCH;
     let version = &manifest.version;
-    let top = format!("nimbra-{version}-linux-{machine}");
+    let top = format!("lookout-mail-{version}-linux-{machine}");
     if !manifest.url.ends_with(&format!("/v{version}/{top}.tar.gz")) {
         bail!("{}", t!("system-update-error-not-ours"));
     }
@@ -258,7 +258,7 @@ fn fetch_appimage(
     let machine = std::env::consts::ARCH;
     let version = &manifest.version;
     if !manifest.url.ends_with(&format!(
-        "/v{version}/nimbra-{version}-linux-{machine}.AppImage"
+        "/v{version}/lookout-mail-{version}-linux-{machine}.AppImage"
     )) {
         bail!("{}", t!("system-update-error-not-ours"));
     }
@@ -311,9 +311,14 @@ pub fn staged() -> Option<String> {
 fn installed_version() -> Option<String> {
     query(
         "dpkg-query",
-        &["--show", "--showformat=${Version}", "nimbra"],
+        &["--show", "--showformat=${Version}", "lookout-mail"],
     )
-    .or_else(|| query("rpm", &["--query", "--queryformat=%{VERSION}", "nimbra"]))
+    .or_else(|| {
+        query(
+            "rpm",
+            &["--query", "--queryformat=%{VERSION}", "lookout-mail"],
+        )
+    })
 }
 
 /// What `program` prints, trimmed, when it succeeds and prints something.
@@ -382,9 +387,9 @@ fi
 exit 0
 "#;
 
-/// Puts the tarball's update waiting in folder `$2` (`bin/nimbra`, and `lib/nimbra` when it
+/// Puts the tarball's update waiting in folder `$2` (`bin/lookout-mail`, and `lib/lookout-mail` when it
 /// carries WPE WebKit) in the place of the binary at `$3` and of its WPE WebKit beside it
-/// (`../lib/nimbra`, where it looks for it), once process `$1` has quit. Opens it if `$4`
+/// (`../lib/lookout-mail`, where it looks for it), once process `$1` has quit. Opens it if `$4`
 /// is 1.
 ///
 /// The binary and its WPE WebKit must stay a pair. Both are first copied beside the old ones
@@ -403,39 +408,39 @@ pid="$1"; work="$2"; exe="$3"; relaunch="$4"
 while kill -0 "$pid" 2>/dev/null; do sleep 0.2; done
 lib="$(dirname "$(dirname "$exe")")/lib"
 wpe=""
-[ -d "$work/lib/nimbra" ] && wpe=1
-rm -rf "$exe.new" "$lib/nimbra.new" "$lib/nimbra.old"
-clean() { rm -rf "$exe.new" "$lib/nimbra.new"; }
+[ -d "$work/lib/lookout-mail" ] && wpe=1
+rm -rf "$exe.new" "$lib/lookout-mail.new" "$lib/lookout-mail.old"
+clean() { rm -rf "$exe.new" "$lib/lookout-mail.new"; }
 done=""
-if [ -n "$wpe" ] && ! { mkdir -p "$lib" && cp -a "$work/lib/nimbra" "$lib/nimbra.new"; }; then
+if [ -n "$wpe" ] && ! { mkdir -p "$lib" && cp -a "$work/lib/lookout-mail" "$lib/lookout-mail.new"; }; then
   clean
-elif ! { cp "$work/bin/nimbra" "$exe.new" && chmod 755 "$exe.new"; }; then
+elif ! { cp "$work/bin/lookout-mail" "$exe.new" && chmod 755 "$exe.new"; }; then
   clean
 elif [ -z "$wpe" ]; then
   if mv -f "$exe.new" "$exe"; then done=1; else clean; fi
 else
   aside=""
-  if [ -e "$lib/nimbra" ]; then
-    if mv "$lib/nimbra" "$lib/nimbra.old"; then aside=1; else aside=failed; fi
+  if [ -e "$lib/lookout-mail" ]; then
+    if mv "$lib/lookout-mail" "$lib/lookout-mail.old"; then aside=1; else aside=failed; fi
   fi
   if [ "$aside" = failed ]; then
     clean
-  elif ! mv "$lib/nimbra.new" "$lib/nimbra"; then
-    [ -z "$aside" ] || mv "$lib/nimbra.old" "$lib/nimbra"
+  elif ! mv "$lib/lookout-mail.new" "$lib/lookout-mail"; then
+    [ -z "$aside" ] || mv "$lib/lookout-mail.old" "$lib/lookout-mail"
     clean
   elif ! mv -f "$exe.new" "$exe"; then
-    rm -rf "$lib/nimbra"
-    [ -z "$aside" ] || mv "$lib/nimbra.old" "$lib/nimbra"
+    rm -rf "$lib/lookout-mail"
+    [ -z "$aside" ] || mv "$lib/lookout-mail.old" "$lib/lookout-mail"
     clean
   else
-    rm -rf "$lib/nimbra.old"
+    rm -rf "$lib/lookout-mail.old"
     done=1
   fi
 fi
 if [ -n "$done" ] && [ -d "$work/share" ]; then
   share="$(dirname "$(dirname "$exe")")/share"
-  for new in "$work"/share/icons/hicolor/*/apps/com.riangle.nimbra.png \
-    "$work"/share/metainfo/com.riangle.nimbra.metainfo.xml; do
+  for new in "$work"/share/icons/hicolor/*/apps/io.github.avdebeer.lookout.png \
+    "$work"/share/metainfo/io.github.avdebeer.lookout.metainfo.xml; do
     [ -f "$new" ] || continue
     old="$share/${new#"$work/share/"}"
     [ -f "$old" ] || continue
@@ -562,7 +567,7 @@ fn install_reporting(version: &str, reporter: &Reporter) -> Result<()> {
 /// .rpm's id carries its release number too ("0.1.28-1").
 fn update_matches(id: &str, version: &str) -> bool {
     let mut parts = id.split(';');
-    parts.next() == Some("nimbra")
+    parts.next() == Some("lookout-mail")
         && parts.next().is_some_and(|v| {
             v == version
                 || v.strip_prefix(version)
@@ -698,17 +703,23 @@ mod tests {
     /// waiting for it (`<root>/work`), the new pair, with WPE WebKit when `wpe`.
     fn installed_and_waiting(root: &Path, wpe: bool) -> (PathBuf, PathBuf) {
         let (install, work) = (root.join("install"), root.join("work"));
-        put(&install.join("bin/nimbra"), "old binary");
-        put(&install.join("lib/nimbra/libWPEWebKit-2.0.so.1"), "old wpe");
+        put(&install.join("bin/lookout-mail"), "old binary");
         put(
-            &install.join("lib/nimbra/wpe-webkit-2.0/WPEWebProcess"),
+            &install.join("lib/lookout-mail/libWPEWebKit-2.0.so.1"),
+            "old wpe",
+        );
+        put(
+            &install.join("lib/lookout-mail/wpe-webkit-2.0/WPEWebProcess"),
             "old process",
         );
-        put(&work.join("bin/nimbra"), "new binary");
+        put(&work.join("bin/lookout-mail"), "new binary");
         if wpe {
-            put(&work.join("lib/nimbra/libWPEWebKit-2.0.so.1"), "new wpe");
+            put(
+                &work.join("lib/lookout-mail/libWPEWebKit-2.0.so.1"),
+                "new wpe",
+            );
         }
-        (install.join("bin/nimbra"), work)
+        (install.join("bin/lookout-mail"), work)
     }
 
     fn run_swap(work: &Path, exe: &Path) {
@@ -737,11 +748,14 @@ mod tests {
         run_swap(&work, &exe);
         let lib = root.join("install/lib");
         assert_eq!(read(&exe), "new binary");
-        assert_eq!(read(&lib.join("nimbra/libWPEWebKit-2.0.so.1")), "new wpe");
+        assert_eq!(
+            read(&lib.join("lookout-mail/libWPEWebKit-2.0.so.1")),
+            "new wpe"
+        );
         // The old folder is gone whole, not merged into.
-        assert!(!lib.join("nimbra/wpe-webkit-2.0").exists());
-        assert!(!lib.join("nimbra.old").exists() && !lib.join("nimbra.new").exists());
-        assert!(!root.join("install/bin/nimbra.new").exists());
+        assert!(!lib.join("lookout-mail/wpe-webkit-2.0").exists());
+        assert!(!lib.join("lookout-mail.old").exists() && !lib.join("lookout-mail.new").exists());
+        assert!(!root.join("install/bin/lookout-mail.new").exists());
         assert!(!work.join("bin").exists() && !work.join("lib").exists());
         let _ = std::fs::remove_dir_all(&root);
     }
@@ -751,14 +765,14 @@ mod tests {
         let root = scratch("icons");
         let (exe, work) = installed_and_waiting(&root, true);
         let share = root.join("install/share");
-        let icon = "icons/hicolor/256x256/apps/com.riangle.nimbra.png";
-        let metainfo = "metainfo/com.riangle.nimbra.metainfo.xml";
+        let icon = "icons/hicolor/256x256/apps/io.github.avdebeer.lookout.png";
+        let metainfo = "metainfo/io.github.avdebeer.lookout.metainfo.xml";
         put(&share.join(icon), "old icon");
         put(&share.join(metainfo), "old metainfo");
         put(&work.join("share").join(icon), "new icon");
         put(&work.join("share").join(metainfo), "new metainfo");
         // A size the install never had is not added.
-        let unknown = "icons/hicolor/1024x1024/apps/com.riangle.nimbra.png";
+        let unknown = "icons/hicolor/1024x1024/apps/io.github.avdebeer.lookout.png";
         put(&work.join("share").join(unknown), "new big icon");
         run_swap(&work, &exe);
         assert_eq!(read(&exe), "new binary");
@@ -777,7 +791,7 @@ mod tests {
         run_swap(&work, &exe);
         assert_eq!(read(&exe), "new binary");
         assert_eq!(
-            read(&root.join("install/lib/nimbra/libWPEWebKit-2.0.so.1")),
+            read(&root.join("install/lib/lookout-mail/libWPEWebKit-2.0.so.1")),
             "old wpe"
         );
         let _ = std::fs::remove_dir_all(&root);
@@ -795,10 +809,13 @@ mod tests {
         run_swap(&work, &exe);
         read_only(&lib, false);
         assert_eq!(read(&exe), "old binary");
-        assert_eq!(read(&lib.join("nimbra/libWPEWebKit-2.0.so.1")), "old wpe");
-        assert!(!lib.join("nimbra.new").exists() && !lib.join("nimbra.old").exists());
+        assert_eq!(
+            read(&lib.join("lookout-mail/libWPEWebKit-2.0.so.1")),
+            "old wpe"
+        );
+        assert!(!lib.join("lookout-mail.new").exists() && !lib.join("lookout-mail.old").exists());
         // Still waiting, for the next quit.
-        assert_eq!(read(&work.join("bin/nimbra")), "new binary");
+        assert_eq!(read(&work.join("bin/lookout-mail")), "new binary");
         let _ = std::fs::remove_dir_all(&root);
     }
 
@@ -814,20 +831,26 @@ mod tests {
         run_swap(&work, &exe);
         read_only(&bin, false);
         assert_eq!(read(&exe), "old binary");
-        assert_eq!(read(&lib.join("nimbra/libWPEWebKit-2.0.so.1")), "old wpe");
-        assert!(lib.join("nimbra/wpe-webkit-2.0/WPEWebProcess").exists());
-        assert!(!lib.join("nimbra.new").exists() && !lib.join("nimbra.old").exists());
+        assert_eq!(
+            read(&lib.join("lookout-mail/libWPEWebKit-2.0.so.1")),
+            "old wpe"
+        );
+        assert!(
+            lib.join("lookout-mail/wpe-webkit-2.0/WPEWebProcess")
+                .exists()
+        );
+        assert!(!lib.join("lookout-mail.new").exists() && !lib.join("lookout-mail.old").exists());
         let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]
     fn only_nimbra_at_that_version_is_the_update() {
         assert!(update_matches(
-            "nimbra;0.1.28;arm64;nimbra.me_apt",
+            "lookout-mail;0.1.28;arm64;nimbra.me_apt",
             "0.1.28"
         ));
-        assert!(update_matches("nimbra;0.1.28;amd64;", "0.1.28"));
-        assert!(!update_matches("nimbra;0.1.27;arm64;", "0.1.28"));
+        assert!(update_matches("lookout-mail;0.1.28;amd64;", "0.1.28"));
+        assert!(!update_matches("lookout-mail;0.1.27;arm64;", "0.1.28"));
         assert!(!update_matches("nimbra-tools;0.1.28;arm64;", "0.1.28"));
         assert!(!update_matches("other;nimbra;0.1.28", "0.1.28"));
     }
@@ -889,16 +912,19 @@ mod tests {
     #[test]
     fn copies_a_system_keeps_are_not_replaced() {
         for path in [
-            "/usr/local/bin/nimbra",
-            "/nix/store/abc-nimbra/bin/nimbra",
-            "/snap/nimbra/1/bin/nimbra",
+            "/usr/local/bin/lookout-mail",
+            "/nix/store/abc-nimbra/bin/lookout-mail",
+            "/snap/nimbra/1/bin/lookout-mail",
         ] {
             assert_eq!(install_of(Path::new(path)), None, "{path}");
         }
         // Where its tarball is unpacked, in a folder this process can write to.
         let folder = std::env::temp_dir().join(format!("nimbra-test-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
-        assert_eq!(install_of(&folder.join("nimbra")), Some(Install::Tarball));
+        assert_eq!(
+            install_of(&folder.join("lookout-mail")),
+            Some(Install::Tarball)
+        );
         let _ = std::fs::remove_dir_all(&folder);
     }
 
@@ -908,7 +934,10 @@ mod tests {
     #[test]
     fn the_tarball_reads_a_feed_old_updaters_never_do() {
         let folder = scratch("feed");
-        let feed = feed("https://nimbra.me/latest.json", &folder.join("nimbra"));
+        let feed = feed(
+            "https://nimbra.me/latest.json",
+            &folder.join("lookout-mail"),
+        );
         let name = format!("latest-tarball-{}.json", std::env::consts::ARCH);
         assert_eq!(feed, format!("{TARBALL_FEEDS}{name}"));
         let workflow = include_str!("../.github/workflows/linux.yml");
@@ -919,9 +948,21 @@ mod tests {
 
     #[test]
     fn an_rpm_update_names_its_release_too() {
-        assert!(update_matches("nimbra;0.1.28-1;x86_64;nimbra", "0.1.28"));
-        assert!(!update_matches("nimbra;0.1.28-;x86_64;nimbra", "0.1.28"));
-        assert!(!update_matches("nimbra;0.1.2-1;x86_64;nimbra", "0.1.28"));
-        assert!(!update_matches("nimbra;0.1.281-1;x86_64;nimbra", "0.1.28"));
+        assert!(update_matches(
+            "lookout-mail;0.1.28-1;x86_64;nimbra",
+            "0.1.28"
+        ));
+        assert!(!update_matches(
+            "lookout-mail;0.1.28-;x86_64;nimbra",
+            "0.1.28"
+        ));
+        assert!(!update_matches(
+            "lookout-mail;0.1.2-1;x86_64;nimbra",
+            "0.1.28"
+        ));
+        assert!(!update_matches(
+            "lookout-mail;0.1.281-1;x86_64;nimbra",
+            "0.1.28"
+        ));
     }
 }

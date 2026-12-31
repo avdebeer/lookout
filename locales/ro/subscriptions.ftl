@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = Cutia poștală afișată
 subscriptions-picked = Selectate: { $n }
 subscriptions-pick-none = Debifează tot
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails =
     { $n ->
         [one] { $n } e-mail
@@ -70,8 +70,8 @@ subscriptions-watch = Un expeditor care încă îți scrie după trei zile revin
 subscriptions-why-page = Acceptă doar pe site-ul său
 subscriptions-why-email = Acceptă doar prin e-mail
 subscriptions-why-refused = A refuzat cererea automată
-subscriptions-why-unreached = Nimbra nu l-a putut contacta
-subscriptions-why-unsure = Nimbra s-a închis înainte de răspuns
+subscriptions-why-unreached = Lookout Mail nu l-a putut contacta
+subscriptions-why-unsure = Lookout Mail s-a închis înainte de răspuns
 subscriptions-why-still-writes = Încă îți scrie după dezabonare
 subscriptions-opened-page = Ai deschis pagina. E gata?
 subscriptions-opened-email = Ai pregătit e-mailul. E trimis?

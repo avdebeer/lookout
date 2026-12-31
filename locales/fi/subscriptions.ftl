@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = Näytettävä postilaatikko
 subscriptions-picked = { $n } valittu
 subscriptions-pick-none = Poista valinnat
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails =
     { $n ->
         [one] { $n } sähköposti
@@ -84,8 +84,8 @@ subscriptions-watch = Lähettäjä, joka kirjoittaa sinulle vielä kolmen päiv�
 subscriptions-why-page = Onnistuu vain verkkosivustolla
 subscriptions-why-email = Onnistuu vain sähköpostitse
 subscriptions-why-refused = Hylkäsi automaattisen pyynnön
-subscriptions-why-unreached = Nimbra ei saanut yhteyttä
-subscriptions-why-unsure = Nimbra suljettiin ennen vastausta
+subscriptions-why-unreached = Lookout Mail ei saanut yhteyttä
+subscriptions-why-unsure = Lookout Mail suljettiin ennen vastausta
 subscriptions-why-still-writes = Kirjoittaa sinulle yhä perumisen jälkeen
 subscriptions-opened-page = Avasit sivun. Onko se tehty?
 subscriptions-opened-email = Valmistelit viestin. Onko se lähetetty?

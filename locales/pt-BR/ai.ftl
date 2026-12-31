@@ -19,16 +19,16 @@ ai-source-local = Neste { -device }
 
 settings-tab-ai = IA
 settings-ai-on = Ajuda na escrita
-settings-ai-on-detail = Resumos, traduções e edições de um modelo que você escolhe. O Nimbra não tem servidor próprio: as solicitações vão só para onde você escolher.
+settings-ai-on-detail = Resumos, traduções e edições de um modelo que você escolhe. O Lookout Mail não tem servidor próprio: as solicitações vão só para onde você escolher.
 settings-ai-missing-model = Escolha um modelo abaixo. Até lá, a Ajuda na escrita fica oculta nos seus e-mails.
 settings-ai-missing-key = Adicione sua chave de API abaixo. Até lá, a Ajuda na escrita fica oculta nos seus e-mails.
-settings-ai-missing-program = O programa não está instalado onde o Nimbra procura. Instale-o e entre, ou escolha outro provedor. Até lá, a Ajuda na escrita fica oculta nos seus e-mails.
+settings-ai-missing-program = O programa não está instalado onde o Lookout Mail procura. Instale-o e entre, ou escolha outro provedor. Até lá, a Ajuda na escrita fica oculta nos seus e-mails.
 settings-ai-missing-address = Este endereço não pode ser usado: precisa de https, ou http simples para localhost. Até ser corrigido, a Ajuda na escrita fica oculta nos seus e-mails.
 settings-ai-provider = Para onde vão as solicitações
 settings-ai-provider-label = Provedor
 settings-ai-stays-local = Fica neste { -device }: seus e-mails não são enviados para lugar nenhum.
 # { $provider }: a company ("Anthropic") or a service's address.
-settings-ai-sends-to = Envia os e-mails sobre os quais você pergunta, e os que o Nimbra encontra para responder às suas perguntas, para { $provider }, de acordo com os termos dele.
+settings-ai-sends-to = Envia os e-mails sobre os quais você pergunta, e os que o Lookout Mail encontra para responder às suas perguntas, para { $provider }, de acordo com os termos dele.
 settings-ai-voice = Escrever como eu
 settings-ai-voice-detail-local = Mostra ao modelo até 10 e-mails que você enviou, para que os textos dele pareçam seus. Eles ficam neste { -device }.
 # { $provider }: a company ("Anthropic") or a service's address.
@@ -67,11 +67,11 @@ settings-ai-cli-program = Programa
 settings-ai-cli-missing = Não encontrado. Instale e faça login, depois abra isto de novo.
 settings-ai-cli-model-detail = Padrão é o modelo que o Claude Code escolhe. Os outros são sempre o mais recente dele desse tipo.
 settings-ai-codex-model-detail = O modelo que o Codex escolhe para você.
-settings-ai-claude-code-note = Funciona pelo seu próprio Claude Code, no seu plano do Claude e de acordo com os termos da Anthropic. O Nimbra nunca lê seu login e não dá nenhuma ferramenta a ele.
-settings-ai-codex-note = Funciona pelo seu próprio Codex, no seu plano do ChatGPT ou com sua chave, e de acordo com os termos da OpenAI. O Nimbra nunca lê seu login e o interrompe se ele tentar usar uma ferramenta.
+settings-ai-claude-code-note = Funciona pelo seu próprio Claude Code, no seu plano do Claude e de acordo com os termos da Anthropic. O Lookout Mail nunca lê seu login e não dá nenhuma ferramenta a ele.
+settings-ai-codex-note = Funciona pelo seu próprio Codex, no seu plano do ChatGPT ou com sua chave, e de acordo com os termos da OpenAI. O Lookout Mail nunca lê seu login e o interrompe se ele tentar usar uma ferramenta.
 settings-ai-gemini-note = Pegue uma chave no Google AI Studio, de um projeto do Cloud com faturamento ativado. No nível gratuito do Google, o que você envia pode ser usado para melhorar os produtos do Google e lido por revisores.
 settings-ai-antigravity-model-detail = Os modelos que o seu Antigravity oferece. Padrão é o que ele escolhe.
-settings-ai-antigravity-note = Funciona pelo seu próprio Antigravity, com sua conta do Google ou sua chave, e de acordo com os termos do Google. O Nimbra nunca lê seu login e o interrompe se ele tentar usar uma ferramenta. Precisa da versão 1.5.1 ou mais recente.
+settings-ai-antigravity-note = Funciona pelo seu próprio Antigravity, com sua conta do Google ou sua chave, e de acordo com os termos do Google. O Lookout Mail nunca lê seu login e o interrompe se ele tentar usar uma ferramenta. Precisa da versão 1.5.1 ou mais recente.
 settings-ai-try = Testar
 settings-ai-try-detail = Corrige uma frase curta, para verificar se ele responde.
 settings-ai-try-button = Testar
@@ -79,9 +79,9 @@ settings-ai-try-running = Perguntando…
 # { $answer }: the model's answer.
 settings-ai-try-worked = Funciona: “{ $answer }”
 settings-ai-facts = Como funciona
-settings-ai-fact-server = O Nimbra não tem serviço de IA nem servidor no meio: ele fala direto com o provedor que você escolhe, com sua própria chave ou login.
+settings-ai-fact-server = O Lookout Mail não tem serviço de IA nem servidor no meio: ele fala direto com o provedor que você escolhe, com sua própria chave ou login.
 settings-ai-fact-review = Nenhum modelo envia, move ou altera nada. Você vê cada resposta antes e escolhe o que manter.
-settings-ai-fact-tools = Os modelos recebem o texto sobre o qual você pergunta, ou os e-mails que o Nimbra encontra para responder à sua pergunta, e nada mais: nenhuma ferramenta, nenhum arquivo.
+settings-ai-fact-tools = Os modelos recebem o texto sobre o qual você pergunta, ou os e-mails que o Lookout Mail encontra para responder à sua pergunta, e nada mais: nenhuma ferramenta, nenhum arquivo.
 
 ## The reader's card
 
@@ -184,11 +184,11 @@ ai-error-no-such-model = Esse modelo não está disponível. Escolha outro em Aj
 ai-error-too-long = É longo demais para este modelo.
 ai-error-provider = O provedor não conseguiu responder desta vez.
 ai-error-bad-answer = Não foi possível ler a resposta.
-ai-error-cli-missing = O programa não está instalado onde o Nimbra procura.
+ai-error-cli-missing = O programa não está instalado onde o Lookout Mail procura.
 ai-error-cli-signed-out = Ele não está conectado. Abra-o em um terminal e faça login primeiro.
-ai-error-tool-refused = Ele tentou usar uma ferramenta, então o Nimbra o interrompeu.
-ai-error-cli-outdated = Esta versão é antiga demais para o Nimbra. Atualize e tente de novo.
-ai-error-cli-extras = Ele tem hooks ou servidores MCP configurados, que poderiam rodar antes que o Nimbra conseguisse pará-los. Remova-os ou escolha outro provedor.
+ai-error-tool-refused = Ele tentou usar uma ferramenta, então o Lookout Mail o interrompeu.
+ai-error-cli-outdated = Esta versão é antiga demais para o Lookout Mail. Atualize e tente de novo.
+ai-error-cli-extras = Ele tem hooks ou servidores MCP configurados, que poderiam rodar antes que o Lookout Mail conseguisse pará-los. Remova-os ou escolha outro provedor.
 ai-error-timed-out = Sem resposta a tempo.
 ai-error-cancelled = Interrompido.
 

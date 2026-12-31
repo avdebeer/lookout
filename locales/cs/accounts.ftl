@@ -24,10 +24,10 @@ accounts-sign-in-other = Přihlas se k druhému účtu v prohlížeči.
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = Žádný účet nebyl přidán: { $error }
 accounts-already-there = Tento účet už v Nimbře je.
-accounts-picture-not-yet = Nimbra zatím nemůže pro tento účet uložit obrázek. Zkus to za chvíli znovu.
+accounts-picture-not-yet = Lookout Mail zatím nemůže pro tento účet uložit obrázek. Zkus to za chvíli znovu.
 # The button of the file picker for an account’s picture.
 accounts-choose = Vybrat
-accounts-continues-in-browser = Nimbra pokračuje ve svém hlavním okně a v prohlížeči.
+accounts-continues-in-browser = Lookout Mail pokračuje ve svém hlavním okně a v prohlížeči.
 accounts-allow-profile = Povol v prohlížeči přístup k profilu a pak se vrať.
 accounts-photo-not-added = Fotka nebyla přidána: { $error }
 accounts-allow-deletion = Povol v prohlížeči trvalé mazání a pak se vrať.
@@ -57,10 +57,10 @@ accounts-signed-out = Odhlášeno. Pošta uložená na { $os ->
         [windows] tomto PC
        *[linux] tomto počítači
     } byla odstraněna.
-accounts-picture-not-opened = Nimbra nemohla tento soubor otevřít. Vyber jiný obrázek.
-accounts-picture-not-read = Nimbra nemohla tento soubor přečíst. Vyber jiný obrázek.
-accounts-site-not-reached = Nimbra se nemohla spojit s webem { $site }. Zkus to za chvíli znovu.
-accounts-site-no-icon = Web { $site } nemá ikonu, kterou by Nimbra mohla použít. Klikni na obrázek účtu v Nastavení › Účty a vyber jiný.
+accounts-picture-not-opened = Lookout Mail nemohla tento soubor otevřít. Vyber jiný obrázek.
+accounts-picture-not-read = Lookout Mail nemohla tento soubor přečíst. Vyber jiný obrázek.
+accounts-site-not-reached = Lookout Mail se nemohla spojit s webem { $site }. Zkus to za chvíli znovu.
+accounts-site-no-icon = Web { $site } nemá ikonu, kterou by Lookout Mail mohla použít. Klikni na obrázek účtu v Nastavení › Účty a vyber jiný.
 
 ## Adding an account, or signing in to one again: the cards and the form.
 
@@ -75,9 +75,9 @@ accounts-add-account = Přidat účet
 accounts-card-google = Gmail a Google Workspace. Přihlášení na stránce Googlu.
 accounts-card-google-app-password = Gmail s heslem aplikace z tvého účtu Google.
 accounts-card-microsoft = Outlook.com, Hotmail a Microsoft 365. Přihlášení na stránce Microsoftu.
-accounts-card-other = Fastmail, iCloud, Zoho nebo vlastní doména. Nimbra najde servery sama.
+accounts-card-other = Fastmail, iCloud, Zoho nebo vlastní doména. Lookout Mail najde servery sama.
 accounts-fastmail-title = Fastmail se přihlašuje tokenem API
-accounts-fastmail-body = Vytvoř ho v nastavení Fastmailu s přístupem k poště a k odesílání e-mailů, aby Nimbra mohla odesílat. Tvé heslo zůstane u Fastmailu.
+accounts-fastmail-body = Vytvoř ho v nastavení Fastmailu s přístupem k poště a k odesílání e-mailů, aby Lookout Mail mohla odesílat. Tvé heslo zůstane u Fastmailu.
 accounts-jmap-title = Tento server podporuje JMAP
 accounts-jmap-body = Přihlas se heslem. Pokud tvůj poskytovatel vydává hesla aplikací nebo klíče API, funguje i ono.
 accounts-jmap-foreign = Server JMAP uvedený pro { $asked } je { $name }, který patří jiné organizaci. Někdo se možná vydává za tvého poskytovatele, aby získal tvé heslo. Pokračuj s tímto serverem, jen pokud ti ho dal tvůj poskytovatel.
@@ -146,22 +146,22 @@ accounts-kept-password = Uloženo { $os ->
 
 ## What went wrong while adding an account.
 
-accounts-servers-not-found = Nimbra nenašla servery tohoto účtu. Zkontroluj je výše.
+accounts-servers-not-found = Lookout Mail nenašla servery tohoto účtu. Zkontroluj je výše.
 accounts-whole-address = Zadej celou e-mailovou adresu.
 accounts-paste-token = Vlož token API.
 accounts-type-password = Zadej heslo k účtu.
 accounts-smtp-login-missing = Zadej uživatelské jméno a heslo odchozího serveru.
 accounts-smtp-login-refused = Odchozí server (SMTP) nepřijal své uživatelské jméno a heslo.
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = Účty { $provider } vyžadují vlastní přihlášení služby { $provider }, které Nimbra zatím nemá.
+accounts-oauth-missing = Účty { $provider } vyžadují vlastní přihlášení služby { $provider }, které Lookout Mail zatím nemá.
 accounts-microsoft-off = Přihlášení přes Microsoft je v této zkušební verzi vypnuté.
 accounts-microsoft-unreachable = Poštovní server Microsoftu není dostupný. Zkontroluj připojení a zkus to znovu.
-accounts-no-jmap = Nimbra pro tuto adresu nenašla server JMAP. Zkontroluj adresu, nebo ji přidej v části Jiná adresa s heslem.
-accounts-jmap-not-found = Nimbra pro tuto adresu nenašla server JMAP. Zadej jeho adresu výše, nebo přepni na IMAP.
+accounts-no-jmap = Lookout Mail pro tuto adresu nenašla server JMAP. Zkontroluj adresu, nebo ji přidej v části Jiná adresa s heslem.
+accounts-jmap-not-found = Lookout Mail pro tuto adresu nenašla server JMAP. Zadej jeho adresu výše, nebo přepni na IMAP.
 accounts-jmap-server-missing = Zadej adresu serveru JMAP.
 accounts-jmap-server-https = Server JMAP musí používat HTTPS.
 accounts-jmap-server-invalid = Toto není platná adresa serveru JMAP.
-accounts-google-app-password-only = Zadej heslo aplikace ze svého účtu Google. Nimbra zatím nemůže pro nové účty použít přihlášení přes Google.
+accounts-google-app-password-only = Zadej heslo aplikace ze svého účtu Google. Lookout Mail zatím nemůže pro nové účty použít přihlášení přes Google.
 accounts-server-unreachable = Server není dostupný. Zkontroluj připojení a zkus to znovu.
 accounts-icloud-custom-domain = iCloud přihlašuje adresu na vlastní doméně tvou adresou iCloud, ne touto. Zadej ji níže jako Uživatelské jméno (končí na @icloud.com, @me.com nebo @mac.com) a použij heslo pro konkrétní aplikaci z account.apple.com.
 accounts-use-app-password-google = Použij heslo aplikace ze svého účtu Google, ne heslo ke Googlu.
@@ -191,8 +191,8 @@ accounts-port-number = { $which ->
 accounts-already-with-google = Tato adresa už v Nimbře je, s přihlášením přes Google.
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] Certifikát příchozího serveru (IMAP) je vystaven na jiný název: { $name }. Nimbra může použít tento název a certifikát ověří jako obvykle.
-       *[outgoing] Certifikát odchozího serveru (SMTP) je vystaven na jiný název: { $name }. Nimbra může použít tento název a certifikát ověří jako obvykle.
+        [incoming] Certifikát příchozího serveru (IMAP) je vystaven na jiný název: { $name }. Lookout Mail může použít tento název a certifikát ověří jako obvykle.
+       *[outgoing] Certifikát odchozího serveru (SMTP) je vystaven na jiný název: { $name }. Lookout Mail může použít tento název a certifikát ověří jako obvykle.
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

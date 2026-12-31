@@ -48,8 +48,8 @@ fn the_inbox_widget_lists_every_accounts_newest_mail_with_links_to_it() {
     assert_eq!(
         links[..2],
         [
-            format!("nimbra://inbox/{home}?thread=h1"),
-            format!("nimbra://inbox/{work}?thread=w1"),
+            format!("lookout-mail://inbox/{home}?thread=h1"),
+            format!("lookout-mail://inbox/{work}?thread=w1"),
         ]
     );
     assert!(content.conversations[0].unread);
@@ -238,8 +238,8 @@ fn a_link_to_an_inbox_opens_it_only_for_an_account_of_the_users() {
         assert!(nimbra.read_with(cx, |n, _| n.mailbox == View::Inbox));
         (taken, nimbra.read_with(cx, |n, _| n.account_id.clone()))
     };
-    assert_eq!(open(cx, "nimbra://inbox"), (true, ids[0].clone()));
-    let [work, home] = [&ids[0], &ids[1]].map(|id| format!("nimbra://inbox/{id}"));
+    assert_eq!(open(cx, "lookout-mail://inbox"), (true, ids[0].clone()));
+    let [work, home] = [&ids[0], &ids[1]].map(|id| format!("lookout-mail://inbox/{id}"));
     assert_eq!(open(cx, &home), (true, ids[1].clone()));
     // Left on another mailbox, it is still its inbox that opens.
     nimbra.update(cx, |n, cx| n.select_mailbox(View::Sent, cx));
@@ -247,9 +247,9 @@ fn a_link_to_an_inbox_opens_it_only_for_an_account_of_the_users() {
     assert_eq!(open(cx, &work), (true, ids[0].clone()));
     assert_eq!(open(cx, &home), (true, ids[1].clone()));
     for link in [
-        "nimbra://inbox/nobody",
-        "nimbra://inboxes",
-        "nimbra://message/%3Cw1@x.test%3E",
+        "lookout-mail://inbox/nobody",
+        "lookout-mail://inboxes",
+        "lookout-mail://message/%3Cw1@x.test%3E",
         "mailto:me@work.example",
     ] {
         assert_eq!(open(cx, link), (false, ids[1].clone()), "{link}");
@@ -312,7 +312,7 @@ fn a_link_to_an_inbox_in_another_space_goes_there_first() {
     let (_one, ids, nimbra, cx, work, home) = super::spaces_tests::launched_in_spaces(&mut app);
     nimbra.update(cx, |n, cx| {
         assert_eq!(n.settings.active_space_id(), work);
-        assert!(n.open_inbox_link(&format!("nimbra://inbox/{}", ids[2]), cx));
+        assert!(n.open_inbox_link(&format!("lookout-mail://inbox/{}", ids[2]), cx));
     });
     cx.run_until_parked();
     nimbra.read_with(cx, |n, _| {

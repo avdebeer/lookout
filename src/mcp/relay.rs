@@ -1,4 +1,4 @@
-//! The helper's relay (`nimbra-mcp`, or `nimbra --mcp` where only one program can be
+//! The helper's relay (`lookout-mail-mcp`, or `nimbra --mcp` where only one program can be
 //! started, as in an AppImage): std only (and on Windows the `windows` crate's pipe I/O),
 //! shared by both.
 
@@ -15,14 +15,14 @@ const STARTING: Duration = Duration::from_secs(20);
 pub fn run() -> ExitCode {
     if std::env::args().any(|arg| arg == "--version") {
         println!(
-            "nimbra-mcp {} (protocol {})",
+            "lookout-mail-mcp {} (protocol {})",
             env!("CARGO_PKG_VERSION"),
             place::VERSION
         );
         return ExitCode::SUCCESS;
     }
     let Some(path) = place::socket() else {
-        return fail("can't tell where Nimbra listens (no home or runtime folder)");
+        return fail("can't tell where Lookout Mail listens (no home or runtime folder)");
     };
     let mut stream = match connect(&path) {
         Ok(stream) => stream,
@@ -33,7 +33,7 @@ pub fn run() -> ExitCode {
     hello.push(place::VERSION);
     let mut answer = [0u8; 1];
     if stream.write_all(&hello).is_err() || stream.read_exact(&mut answer).is_err() {
-        return fail("Nimbra closed the connection");
+        return fail("Lookout Mail closed the connection");
     }
     if answer[0] != place::ACCEPTED {
         return fail(place::refusal(answer[0]));
@@ -43,7 +43,7 @@ pub fn run() -> ExitCode {
 }
 
 fn fail(why: &str) -> ExitCode {
-    eprintln!("nimbra-mcp: {why}");
+    eprintln!("lookout-mail-mcp: {why}");
     ExitCode::FAILURE
 }
 
@@ -111,7 +111,7 @@ pub(super) fn connect_or_start(
         }
         if started.elapsed() > wait {
             return Err(
-                "Nimbra isn't listening: open Nimbra and turn assistants on in Settings › Assistants MCP"
+                "Lookout Mail isn't listening: open Lookout Mail and turn assistants on in Settings › Assistants MCP"
                     .into(),
             );
         }
@@ -124,7 +124,7 @@ pub(super) fn connect_or_start(
 #[cfg(target_os = "macos")]
 fn is_running() -> bool {
     std::process::Command::new("/usr/bin/lsappinfo")
-        .args(["find", "bundleid=com.riangle.nimbra"])
+        .args(["find", "bundleid=io.github.avdebeer.lookout"])
         .stdin(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
         .output()
@@ -153,7 +153,7 @@ pub(crate) const IN_BACKGROUND: &str = "--background";
 /// focus where it is but still shows the window.
 #[cfg(target_os = "macos")]
 fn start_nimbra() -> Result<(), String> {
-    // The app this helper is inside, if it is (Nimbra.app/Contents/MacOS/nimbra-mcp), else
+    // The app this helper is inside, if it is (Nimbra.app/Contents/MacOS/lookout-mail-mcp), else
     // whichever Nimbra Launch Services knows.
     let bundle = std::env::current_exe()
         .ok()
@@ -163,18 +163,18 @@ fn start_nimbra() -> Result<(), String> {
     open.arg("-g");
     match bundle {
         Some(app) => open.arg(app),
-        None => open.args(["-b", "com.riangle.nimbra"]),
+        None => open.args(["-b", "io.github.avdebeer.lookout"]),
     };
     let status = open
         .args(["--args", IN_BACKGROUND])
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .status()
-        .map_err(|error| format!("couldn't start Nimbra: {error}"))?;
+        .map_err(|error| format!("couldn't start Lookout Mail: {error}"))?;
     if status.success() {
         Ok(())
     } else {
-        Err("couldn't start Nimbra: is it installed?".into())
+        Err("couldn't start Lookout Mail: is it installed?".into())
     }
 }
 
@@ -185,14 +185,14 @@ fn start_nimbra() -> Result<(), String> {
     let image = crate::program::appimage();
     let exe = std::env::current_exe().map_err(|error| error.to_string())?;
     let name = if cfg!(windows) {
-        "nimbra.exe"
+        "lookout-mail.exe"
     } else {
-        "nimbra"
+        "lookout-mail"
     };
     let app = image
         .or_else(|| exe.parent().map(|dir| dir.join(name)))
         .filter(|app| app.exists())
-        .ok_or("couldn't find Nimbra beside nimbra-mcp: open Nimbra yourself")?;
+        .ok_or("couldn't find Lookout Mail beside lookout-mail-mcp: open Lookout Mail yourself")?;
     std::process::Command::new(app)
         .arg(IN_BACKGROUND)
         .stdin(std::process::Stdio::null())
@@ -200,7 +200,7 @@ fn start_nimbra() -> Result<(), String> {
         .stderr(std::process::Stdio::null())
         .spawn()
         .map(|_| ())
-        .map_err(|error| format!("couldn't start Nimbra: {error}"))
+        .map_err(|error| format!("couldn't start Lookout Mail: {error}"))
 }
 
 /// A named pipe, opened for overlapped I/O. One thread reads while another writes, and on a

@@ -62,7 +62,7 @@ compose-status-signed-out = Logg på igjen for å sende.
 compose-status-drop = Slipp filer her for å legge dem ved.
 compose-discard-draft = Forkast utkast
 compose-send-later = Send senere
-compose-send-later-tip = Sendes fra denne { -device } mens Nimbra kjører
+compose-send-later-tip = Sendes fra denne { -device } mens Lookout Mail kjører
 compose-send = Send
 
 # Asked when a composer with something written is closed.

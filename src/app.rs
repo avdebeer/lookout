@@ -128,7 +128,7 @@ mod server_waits;
 
 #[path = "kept.rs"]
 mod kept;
-// Links to an email (`nimbra://message/…`): opening one from another app, and Copy Nimbra link.
+// Links to an email (`lookout-mail://message/…`): opening one from another app, and Copy Nimbra link.
 #[path = "message_links.rs"]
 mod message_links;
 // What the Mac's desktop widgets show (`widgets`).
@@ -7348,7 +7348,7 @@ impl Nimbra {
 
         let enabled = self.menu_state();
         div()
-            .id("nimbra")
+            .id("lookout-mail")
             .key_context(
                 if self.modal_open() || (self.naming_template() && !composing_elsewhere) {
                     crate::shortcuts::MODAL

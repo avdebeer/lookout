@@ -72,12 +72,12 @@ sidebar-demo-accounts = Munka · 3 fiók
 sidebar-update-restart = Újraindítás
 sidebar-update-install = Frissítés
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = A Nimbra { $version } készen áll
-sidebar-update-available = Elérhető: Nimbra { $version }
+sidebar-update-ready = A Lookout Mail { $version } készen áll
+sidebar-update-available = Elérhető: Lookout Mail { $version }
 sidebar-update-restart-detail = A frissítéshez indítsa újra a Nimbrát
 sidebar-update-install-detail = A frissítés telepítése
 # $version is the version just installed.
-sidebar-just-updated = Frissítve: Nimbra { $version }
+sidebar-just-updated = Frissítve: Lookout Mail { $version }
 sidebar-read-changelog = A változásnapló elolvasása
 sidebar-open-release-notes = A kiadási megjegyzések megnyitása
 sidebar-dismiss = Bezárás

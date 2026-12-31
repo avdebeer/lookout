@@ -62,7 +62,7 @@ compose-status-signed-out = Conectați-vă din nou pentru a trimite.
 compose-status-drop = Plasați fișierele aici pentru a le atașa.
 compose-discard-draft = Renunță la ciornă
 compose-send-later = Trimite mai târziu
-compose-send-later-tip = Trimis de pe acest { -device } cât timp Nimbra rulează
+compose-send-later-tip = Trimis de pe acest { -device } cât timp Lookout Mail rulează
 compose-send = Trimite
 
 # Asked when a composer with something written is closed.

@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = You’re offline. Nimbra will catch up when the connection is back.
+errors-offline = You’re offline. Lookout Mail will catch up when the connection is back.
 # The mail server was reached but took too long to answer. { $host } is its name.
 errors-no-answer = { $host } took too long to answer. Try again in a moment.
 errors-signed-out = Your sign-in has expired
@@ -25,9 +25,9 @@ errors-shared-mailbox-already-there = That shared mailbox is already there.
 errors-shared-mailbox-not-microsoft = Only a Microsoft account can open a shared mailbox this way.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = An account can open at most { $most } shared mailboxes.
-errors-shared-mailbox-no-id = Nimbra could not add it. Try again.
+errors-shared-mailbox-no-id = Lookout Mail could not add it. Try again.
 errors-may-have-arrived = Gmail’s answer did not arrive. Check your connection.
-errors-too-large = This conversation is too large to open in Nimbra.
+errors-too-large = This conversation is too large to open in Lookout Mail.
 errors-draft-gone = That draft is no longer in Gmail.
 # A password was refused where the provider takes only an app password. { $provider } is
 # "apple" (iCloud) or "other"; { $name } is the provider’s name (Google, Yahoo, AOL).

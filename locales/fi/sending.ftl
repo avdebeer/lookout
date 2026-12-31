@@ -3,7 +3,7 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Lähetetään…
-sending-recovery-incomplete = Nimbra ei voinut tarkistaa kaikkia odottavia viestejä. Katso Lähetetyt ja Luonnokset ennen kuin lähetät uudelleen.
+sending-recovery-incomplete = Lookout Mail ei voinut tarkistaa kaikkia odottavia viestejä. Katso Lähetetyt ja Luonnokset ennen kuin lähetät uudelleen.
 sending-sent = Viesti lähetetty.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Odottanut viesti ”{ $subject }” lähetettiin.
@@ -70,10 +70,10 @@ sending-called-back =
        *[other] Viestejä ei lähetetä. Ne siirtyvät luonnoksiin, kun yhteys palaa.
     }
 
-# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+# A message found unfinished when Lookout Mail opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Viesti
 sending-quoted-subject = ”{ $subject }”
 sending-quit-writing = { $what } jäi kesken.
-sending-quit-unscheduled = { $what } jäi ajastamatta, kun Nimbra lopetettiin.
+sending-quit-unscheduled = { $what } jäi ajastamatta, kun Lookout Mail lopetettiin.
 # A draft written before quitting could not reach its server yet. { $why } is the sentence before.
 sending-why-saved-locally = { $why } Se on tallennettu paikallisesti ja siirtyy luonnoksiin, kun palvelin vastaa.

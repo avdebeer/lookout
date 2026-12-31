@@ -1,5 +1,5 @@
-# Nimbra's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
-# draft to change and send. Short: they are often narrow. The buttons Nimbra has elsewhere
+# Lookout Mail's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
+# draft to change and send. Short: they are often narrow. The buttons Lookout Mail has elsewhere
 # (Archive, Reply, Send…) keep their words from there.
 
 ## The list of emails
@@ -21,8 +21,8 @@ mcp-view-more-emails = és még { $n } levél
 # { $name } is a person or a company.
 mcp-view-blocked = Letiltva: { $name }
 mcp-view-left-list = Leiratkozva: { $name }
-# Nimbra is asking in a small window of its own.
-mcp-view-answer-there = Válaszoljon a Nimbra ablakában.
+# Lookout Mail is asking in a small window of its own.
+mcp-view-answer-there = Válaszoljon a Lookout Mail ablakában.
 # The user said no there.
 mcp-view-nothing-changed = Semmi sem változott.
 mcp-view-mailbox-empty = Nem maradt semmi ebben a postafiókban.
@@ -41,7 +41,7 @@ mcp-view-not-all = Néhány levelet nem sikerült archiválni.
 mcp-view-file-opened = { $file } megnyitva a számítógépén.
 # Sent as the user's own words to the assistant, which then writes a draft. A request, as
 # one speaks to an assistant.
-mcp-view-ask-reply = Válaszolj arra a levélre, amelyet a Nimbra listájában kiválasztottam
+mcp-view-ask-reply = Válaszolj arra a levélre, amelyet a Lookout Mail listájában kiválasztottam
 # The assistant's app can't take that message.
 mcp-view-ask-yourself = Kérje a beszélgetésben, hogy válaszoljon erre a levélre.
 mcp-view-opening = Megnyitás…
@@ -57,12 +57,12 @@ mcp-view-draft-text = A piszkozat szövege
 mcp-view-from = Feladó: { $address }
 # For screen readers: takes a recipient off. { $name } is their name or address.
 mcp-view-remove = { $name } eltávolítása
-# A button, for screen readers and as a tooltip: opens the draft in Nimbra's composer.
+# A button, for screen readers and as a tooltip: opens the draft in Lookout Mail's composer.
 mcp-view-open-in-nimbra = Megnyitás a Nimbrában
-mcp-view-opened-in-nimbra = Megnyitva a Nimbra szerkesztőjében.
+mcp-view-opened-in-nimbra = Megnyitva a Lookout Mail szerkesztőjében.
 # A button: goes on in the conversation after all.
 mcp-view-edit-here = Szerkesztés itt
-# Under the text: what Nimbra adds below it.
+# Under the text: what Lookout Mail adds below it.
 mcp-view-signed-quoted = Az aláírás és az idézett üzenet ez alá kerül.
 mcp-view-signed = Az aláírás ez alá kerül.
 mcp-view-quoted = Az idézett üzenet ez alá kerül.
@@ -76,13 +76,13 @@ mcp-view-edits = A módosításai az üzenettel együtt mennek. Ha megnyitja, a 
 mcp-view-edited = Itt módosítva
 mcp-view-confirm-there = Várakozás az Ön megerősítésére a Nimbrában…
 # The user said yes, and can still undo it for a few seconds.
-mcp-view-queued = Megerősítve: a Nimbra küldi az üzenetet.
+mcp-view-queued = Megerősítve: a Lookout Mail küldi az üzenetet.
 mcp-view-sent = Elküldve.
 mcp-view-not-sent = Nincs elküldve.
 mcp-view-deleted = Piszkozat törölve.
 mcp-view-gone = Ezt a piszkozatot már elküldték, törölték vagy megnyitották a Nimbrában.
 mcp-view-scheduled = Ütemezve a Nimbrában: a módosításhoz ott vonja vissza.
-# The draft was changed in Nimbra or by the assistant while it was changed here. The two
+# The draft was changed in Lookout Mail or by the assistant while it was changed here. The two
 # buttons after it choose a version.
 mcp-view-changed = Ez a piszkozat időközben máshol megváltozott.
 mcp-view-see-theirs = Az új megtekintése
@@ -92,9 +92,9 @@ mcp-view-keep-mine = A sajátom megtartása
 
 mcp-view-failed = Nem sikerült. Próbálja újra egy pillanat múlva, vagy végezze el a Nimbrában.
 mcp-view-error-level = Ez a fiók ezt nem engedélyezi. A Beállítások › MCP-asszisztensek részben módosíthatja.
-mcp-view-error-busy = A Nimbra most elfoglalt. Próbálja újra egy pillanat múlva.
+mcp-view-error-busy = A Lookout Mail most elfoglalt. Próbálja újra egy pillanat múlva.
 mcp-view-error-too-many = Túl sok kérés egyszerre. Próbálja újra egy perc múlva.
-mcp-view-error-asking = A Nimbra most mást kérdez Öntől. Előbb arra válaszoljon.
+mcp-view-error-asking = A Lookout Mail most mást kérdez Öntől. Előbb arra válaszoljon.
 mcp-view-error-open = A Nimbrában valami más van megnyitva. Előbb fejezze be vagy zárja be.
 # Someone new was accepted or blocked already.
 mcp-view-error-answered = Ott már senki sem vár válaszra.

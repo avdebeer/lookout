@@ -78,7 +78,7 @@ async fn ask_settings(change: Option<Value>) -> Result<SettingsNow, String> {
     })));
     match tokio::time::timeout(std::time::Duration::from_secs(10), answered).await {
         Ok(Ok(told)) => told,
-        _ => Err("Nimbra is busy: try again in a moment".into()),
+        _ => Err("Lookout Mail is busy: try again in a moment".into()),
     }
 }
 
@@ -102,7 +102,7 @@ async fn ask_settings(change: Option<Value>) -> Result<SettingsNow, String> {
 #[tool_router(router = settings_json_router, vis = "pub(super)")]
 impl Tools {
     #[tool(
-        description = "Nimbra's settings as JSON: appearance, reading, writing, the list, the sidebar, swipes and keyboard shortcuts, and the layout presets (Nimbra, Gmail, Apple Mail, Outlook). Read it before change_settings_json. What guards the user or names people, accounts or folders (remote pictures, undo send, notifications, AI, accounts, quick actions) isn't in it, and is theirs to change in Nimbra › Settings.",
+        description = "Lookout Mail's settings as JSON: appearance, reading, writing, the list, the sidebar, swipes and keyboard shortcuts, and the layout presets (Lookout Mail, Gmail, Apple Mail, Outlook). Read it before change_settings_json. What guards the user or names people, accounts or folders (remote pictures, undo send, notifications, AI, accounts, quick actions) isn't in it, and is theirs to change in Lookout Mail › Settings.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn read_settings_json(&self) -> Result<Json<SettingsJsonOut>, String> {
@@ -124,7 +124,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Changes any of the settings read_settings_json gives, several at once: give only those that change, in the same shape. Nimbra shows the user every change, and only their yes makes them, all together (waits up to 5 minutes).",
+        description = "Changes any of the settings read_settings_json gives, several at once: give only those that change, in the same shape. Lookout Mail shows the user every change, and only their yes makes them, all together (waits up to 5 minutes).",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -138,7 +138,7 @@ impl Tools {
     ) -> Result<Json<ChangedOut>, String> {
         let mut detail = String::new();
         let result = async {
-            within_limit("Nimbra", "settings", 10)?;
+            within_limit("Lookout Mail", "settings", 10)?;
             self.settings().await?;
             let changes = ask_settings(Some(Value::Object(input.settings)))
                 .await?

@@ -3,7 +3,7 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Wysyłanie…
-sending-recovery-incomplete = Nimbra nie mogła sprawdzić wszystkich oczekujących wiadomości. Zanim wyślesz ponownie, zajrzyj do folderów Wysłane i Wersje robocze.
+sending-recovery-incomplete = Lookout Mail nie mogła sprawdzić wszystkich oczekujących wiadomości. Zanim wyślesz ponownie, zajrzyj do folderów Wysłane i Wersje robocze.
 sending-sent = Wiadomość wysłana.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = Wysłano oczekującą wiadomość „{ $subject }”.
@@ -74,7 +74,7 @@ sending-called-back =
        *[other] Wiadomości nie zostaną wysłane. Trafią do wersji roboczych, gdy połączenie wróci.
     }
 
-# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+# A message found unfinished when Lookout Mail opens. { $what } is "A message" or the quoted subject.
 sending-a-message = Wiadomość
 sending-quoted-subject = Wiadomość „{ $subject }”
 sending-quit-writing = { $what } nie została dokończona.

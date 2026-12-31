@@ -415,7 +415,7 @@ impl Nimbra {
     /// The settings as they are, and what `change` would change in them once read as the app
     /// reads them: `Err` says what can't be.
     fn settings_for_assistant(&self, change: Option<&Value>) -> Result<SettingsNow, String> {
-        const BUSY: &str = "Nimbra can't read its settings right now: try again in a moment";
+        const BUSY: &str = "Lookout Mail can't read its settings right now: try again in a moment";
         let mine = self.settings_as_file().ok_or(BUSY)?;
         let settings = offered(&mine);
         let Some(change) = change else {
@@ -504,7 +504,7 @@ impl Nimbra {
                 stays.then(|| "can't have inbox: it is the only way to it".into())
             }
             "app.app_icon" if crate::app_icon::find(said).is_none() => {
-                Some("is not an icon Nimbra has".into())
+                Some("is not an icon Lookout Mail has".into())
             }
             "app.display.interface_size" => {
                 let steps = crate::ui::ZOOM_STEPS;
@@ -920,7 +920,7 @@ pub(super) mod tests {
                     .iter()
                     .find(|c| c.at.ends_with(&["names".into()]));
                 if preset == Preset::Outlook {
-                    assert_eq!(names.unwrap().values(), "Nimbra → Outlook");
+                    assert_eq!(names.unwrap().values(), "Lookout Mail → Outlook");
                 }
                 assert!(n.change_settings_for_assistant(&told.changes, cx));
                 assert_eq!(Layout::now(n).nearest(), (preset, 0));

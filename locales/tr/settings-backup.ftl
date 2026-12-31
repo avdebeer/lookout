@@ -8,7 +8,7 @@ settings-backup-export = Dışa aktar…
 
 # The settings as a file someone edits by hand.
 settings-file-title = Ayar dosyası
-settings-file-detail = Tercihleriniz ve kısayollarınız JSON olarak; düzenleyebilir veya diğer yapılandırma dosyalarınızla birlikte tutabilirsiniz. Dosyada değiştirdikleriniz Nimbra’ya döndüğünüzde geçerli olur. Hesaplar dahil değildir.
+settings-file-detail = Tercihleriniz ve kısayollarınız JSON olarak; düzenleyebilir veya diğer yapılandırma dosyalarınızla birlikte tutabilirsiniz. Dosyada değiştirdikleriniz Lookout Mail’ya döndüğünüzde geçerli olur. Hesaplar dahil değildir.
 settings-file-open = Dosyayı aç
 settings-file-not-an-object = içinde ayar yok
 settings-file-not-read = Ayar dosyası okunamadı ve hiçbir şey değiştirilmedi: { $error }

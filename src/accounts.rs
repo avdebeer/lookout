@@ -3117,7 +3117,7 @@ mod tests {
         // A file that is not there is said plainly.
         let error = read_picture(&dir.join("gone.png")).unwrap_err().to_string();
         assert!(
-            error.starts_with("Nimbra could not open that file."),
+            error.starts_with("Lookout Mail could not open that file."),
             "{error}"
         );
         std::fs::remove_dir_all(&dir).ok();

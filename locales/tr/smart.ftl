@@ -53,7 +53,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mail’de zaten burada olmayan bir akıllı posta kutusu yok.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Nimbra’da olmayan bir koşul nedeniyle dışarıda bırakıldı: { $names }.
+smart-import-left-out = Lookout Mail’da olmayan bir koşul nedeniyle dışarıda bırakıldı: { $names }.
 smart-import-unreadable = Bu dosya Apple Mail’in akıllı posta kutularını içermiyor. SyncedSmartMailboxes.plist dosyasını seçin.
 # While the window a file is chosen in is open.
 smart-import-which = ~/Library/Mail/V10/MailData içindeki SyncedSmartMailboxes.plist dosyasını seçin. Library klasörü gizlidir: ⇧⌘G tuşlarına basıp yolu yazın.

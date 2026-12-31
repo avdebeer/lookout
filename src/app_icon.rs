@@ -230,7 +230,7 @@ fn tell_dock(key: &str) {
         if !center.is_null() {
             let nil: *mut AnyObject = std::ptr::null_mut();
             let _: () = msg_send![center,
-                postNotificationName: string("com.riangle.nimbra.DockIconChanged"),
+                postNotificationName: string("io.github.avdebeer.lookout.DockIconChanged"),
                 object: nil,
                 userInfo: nil,
                 deliverImmediately: true];

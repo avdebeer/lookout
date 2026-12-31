@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Jeni jashtë linje. Nimbra do të përditësohet kur të kthehet lidhja.
+errors-offline = Jeni jashtë linje. Lookout Mail do të përditësohet kur të kthehet lidhja.
 errors-no-answer = { $host } vonoi shumë të përgjigjet. Provoni përsëri pas pak.
 errors-signed-out = Hyrja juaj ka skaduar
 errors-rate-limited = Gmail është i zënë tani (shumë kërkesa). Provoni përsëri pas një minute.
@@ -20,9 +20,9 @@ errors-shared-mailbox-already-there = Kjo kuti postare e përbashkët është ta
 errors-shared-mailbox-not-microsoft = Vetëm një llogari Microsoft mund të hapë një kuti postare të përbashkët në këtë mënyrë.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Një llogari mund të hapë deri në { $most } kuti postare të përbashkëta.
-errors-shared-mailbox-no-id = Nimbra nuk arriti ta shtonte. Provoni përsëri.
+errors-shared-mailbox-no-id = Lookout Mail nuk arriti ta shtonte. Provoni përsëri.
 errors-may-have-arrived = Përgjigjja e Gmail nuk mbërriti. Kontrolloni lidhjen.
-errors-too-large = Kjo bisedë është shumë e madhe për t’u hapur në Nimbra.
+errors-too-large = Kjo bisedë është shumë e madhe për t’u hapur në Lookout Mail.
 errors-draft-gone = Ajo skicë nuk është më në Gmail.
 # A password was refused where the provider takes only an app password. { $provider } is
 # "apple" (iCloud) or "other"; { $name } is the provider’s name (Google, Yahoo, AOL).

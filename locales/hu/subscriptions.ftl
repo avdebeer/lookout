@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = Megjelenített postafiók
 subscriptions-picked = { $n } kijelölve
 subscriptions-pick-none = Jelölések törlése
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails = { $n } e-mail
 subscriptions-opened = { $n }/{ $opened } megnyitva
 subscriptions-marked-read = { $n }/{ $read } olvasottnak jelölve
@@ -60,8 +60,8 @@ subscriptions-watch = Az a feladó, aki három nap után is ír neked, visszaker
 subscriptions-why-page = Csak a webhelyén lehetséges
 subscriptions-why-email = Csak e-mailben lehetséges
 subscriptions-why-refused = Elutasította az automatikus kérést
-subscriptions-why-unreached = A Nimbra nem érte el
-subscriptions-why-unsure = A Nimbra a válasz előtt bezárult
+subscriptions-why-unreached = A Lookout Mail nem érte el
+subscriptions-why-unsure = A Lookout Mail a válasz előtt bezárult
 subscriptions-why-still-writes = A leiratkozás után is ír neked
 subscriptions-opened-page = Megnyitottad az oldalát. Kész van?
 subscriptions-opened-email = Előkészítetted a levelet. Elküldted?

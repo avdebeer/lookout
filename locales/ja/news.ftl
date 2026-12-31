@@ -1,10 +1,10 @@
 # The newsletter question: shown by itself once (a minute into the third launch), and
-# again whenever it is opened from Settings › About › Get Nimbra news. "Nimbra" and
+# again whenever it is opened from Settings › About › Get Lookout Mail news. "Lookout Mail" and
 # "nimbra.me" stay as they are.
 
 news-overline = 一度だけの質問
 news-title = 新機能のお知らせを受け取りますか？
-news-body = メールのことはよくわかっています。私たちも毎日受信ボックスの中で過ごしているので、ニュースレターがすぐに雑音になることを知っています。登録していただければ、Nimbraに新しいものが加わったときだけお便りします。
+news-body = メールのことはよくわかっています。私たちも毎日受信ボックスの中で過ごしているので、ニュースレターがすぐに雑音になることを知っています。登録していただければ、Lookout Mailに新しいものが加わったときだけお便りします。
 news-promise-rare = 年に数回だけ。毎週のまとめは送りません
 news-promise-private = 共有も販売もしません
 news-promise-leave = どのメールからでもワンクリックで配信停止できます
@@ -22,5 +22,5 @@ news-failed = nimbra.meに接続できませんでした。接続を確認して
 # After subscribing.
 news-done-overline = 登録完了
 news-done-title = ありがとうございます。手短にお届けします。
-news-done-body = Nimbraに新しいものが加わったときに短いお知らせを送ります。それ以外は何も届きません。どのメールにも配信停止のリンクがあります。
+news-done-body = Lookout Mailに新しいものが加わったときに短いお知らせを送ります。それ以外は何も届きません。どのメールにも配信停止のリンクがあります。
 news-done = 完了

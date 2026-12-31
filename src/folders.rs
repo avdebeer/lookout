@@ -31,7 +31,7 @@ fn portable() -> Option<PathBuf> {
     static ROOT: std::sync::OnceLock<Option<PathBuf>> = std::sync::OnceLock::new();
     ROOT.get_or_init(|| {
         portable_root(
-            std::env::var_os("NIMBRA_HOME"),
+            std::env::var_os("LOOKOUT_MAIL_HOME"),
             std::env::current_exe().ok(),
         )
     })
@@ -49,7 +49,7 @@ pub fn is_portable() -> bool {
 }
 
 /// Where a portable copy keeps everything, for someone who wants Nimbra in a folder of
-/// their own (another drive, a USB stick): `NIMBRA_HOME` when it is an absolute folder,
+/// their own (another drive, a USB stick): `LOOKOUT_MAIL_HOME` when it is an absolute folder,
 /// else the program's own folder when a file named `portable` is beside the program.
 /// `None` for an ordinary install.
 #[cfg(any(test, target_os = "windows"))]
@@ -70,9 +70,9 @@ pub fn data() -> Option<PathBuf> {
         return Some(root.join("Data"));
     }
     #[cfg(all(not(test), target_os = "macos"))]
-    return home().map(|home| home.join("Library/Application Support/Nimbra"));
+    return home().map(|home| home.join("Library/Application Support/Lookout Mail"));
     #[cfg(all(not(test), target_os = "windows"))]
-    return std::env::var_os("APPDATA").map(|dir| PathBuf::from(dir).join("Nimbra"));
+    return std::env::var_os("APPDATA").map(|dir| PathBuf::from(dir).join("Lookout Mail"));
     #[cfg(all(not(test), not(any(target_os = "macos", target_os = "windows"))))]
     return xdg("XDG_DATA_HOME", ".local/share");
 }
@@ -86,9 +86,10 @@ pub fn cache() -> Option<PathBuf> {
         return Some(root.join("Cache"));
     }
     #[cfg(all(not(test), target_os = "macos"))]
-    return home().map(|home| home.join("Library/Caches/Nimbra"));
+    return home().map(|home| home.join("Library/Caches/Lookout Mail"));
     #[cfg(all(not(test), target_os = "windows"))]
-    return std::env::var_os("LOCALAPPDATA").map(|dir| PathBuf::from(dir).join("Nimbra/Cache"));
+    return std::env::var_os("LOCALAPPDATA")
+        .map(|dir| PathBuf::from(dir).join("Lookout Mail/Cache"));
     #[cfg(all(not(test), not(any(target_os = "macos", target_os = "windows"))))]
     return xdg("XDG_CACHE_HOME", ".cache");
 }
@@ -97,7 +98,7 @@ pub fn cache() -> Option<PathBuf> {
 /// folder elsewhere.
 pub fn logs() -> Option<PathBuf> {
     #[cfg(all(not(test), target_os = "macos"))]
-    return home().map(|home| home.join("Library/Logs/Nimbra"));
+    return home().map(|home| home.join("Library/Logs/Lookout Mail"));
     #[cfg(any(test, not(target_os = "macos")))]
     return cache();
 }
@@ -198,7 +199,6 @@ pub fn install() {
             tell_unguarded_once();
         }
     }
-    #[cfg(not(target_os = "macos"))]
     if let (Some(data), Some(cache)) = (data(), cache())
         && let Err(error) = nimbra_core::paths::set(&data, &cache)
     {
@@ -354,7 +354,7 @@ fn xdg(variable: &str, fallback: &str) -> Option<PathBuf> {
     std::env::var_os(variable)
         .map(PathBuf::from)
         .or_else(|| home().map(|home| home.join(fallback)))
-        .map(|dir| dir.join("nimbra"))
+        .map(|dir| dir.join("lookout-mail"))
 }
 
 #[cfg(test)]
@@ -368,7 +368,7 @@ mod tests {
 
     #[test]
     fn an_ordinary_install_is_not_portable() {
-        let program = own_file("ordinary/nimbra.exe");
+        let program = own_file("ordinary/lookout-mail.exe");
         std::fs::create_dir_all(program.parent().expect("its folder")).expect("made");
         assert_eq!(super::portable_root(None, Some(program)), None);
         assert_eq!(super::portable_root(None, None), None);
@@ -380,7 +380,7 @@ mod tests {
         std::fs::create_dir_all(&folder).expect("made");
         std::fs::write(folder.join("portable"), b"").expect("marked");
         assert_eq!(
-            super::portable_root(None, Some(folder.join("nimbra.exe"))),
+            super::portable_root(None, Some(folder.join("lookout-mail.exe"))),
             Some(folder)
         );
     }
@@ -390,7 +390,7 @@ mod tests {
         let folder = own_file("folder-named-portable");
         std::fs::create_dir_all(folder.join("portable")).expect("made");
         assert_eq!(
-            super::portable_root(None, Some(folder.join("nimbra.exe"))),
+            super::portable_root(None, Some(folder.join("lookout-mail.exe"))),
             None
         );
     }
@@ -404,7 +404,7 @@ mod tests {
         assert_eq!(
             super::portable_root(
                 Some(home.clone().into_os_string()),
-                Some(marked.join("nimbra.exe"))
+                Some(marked.join("lookout-mail.exe"))
             ),
             Some(home)
         );

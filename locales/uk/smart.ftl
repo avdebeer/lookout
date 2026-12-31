@@ -55,7 +55,7 @@ smart-imported = { $n ->
 }
 smart-import-none = В Apple Mail немає динамічних скриньок, яких ще немає тут.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Пропущено через умову, якої немає в Nimbra: { $names }.
+smart-import-left-out = Пропущено через умову, якої немає в Lookout Mail: { $names }.
 smart-import-unreadable = Цей файл не містить динамічних скриньок Apple Mail. Виберіть SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Виберіть SyncedSmartMailboxes.plist у ~/Library/Mail/V10/MailData. Папку Library приховано: натисніть ⇧⌘G і введіть шлях.

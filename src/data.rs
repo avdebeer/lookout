@@ -1011,7 +1011,7 @@ fn sample_threads() -> Vec<Mail> {
                 "Elena Brooks",
                 "EB",
                 Tone::Rose,
-                "Nimbra moodboard",
+                "Lookout Mail moodboard",
                 "Pulled a few references for the aurora wallpaper and the serif.",
                 "Wednesday",
             );

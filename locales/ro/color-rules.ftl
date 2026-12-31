@@ -49,7 +49,7 @@ color-rules-form = Formular
 # ("Edit").
 color-rules-title-new = Regulă de culoare nouă
 color-rules-title-edit = Editează regula de culoare
-# The same words and signs as in Nimbra's search, like from:dana.
+# The same words and signs as in Lookout Mail's search, like from:dana.
 color-rules-search = Sintaxă de căutare
 # Over the conditions: mail has to meet every one of them.
 color-rules-all = Îndeplinește toate aceste condiții

@@ -19,16 +19,16 @@ ai-source-local = Op deze { -device }
 
 settings-tab-ai = AI
 settings-ai-on = Schrijfhulp
-settings-ai-on-detail = Samenvattingen, vertalingen en bewerkingen door een model dat je zelf kiest. Nimbra heeft geen eigen server: verzoeken gaan alleen naar wat je kiest.
+settings-ai-on-detail = Samenvattingen, vertalingen en bewerkingen door een model dat je zelf kiest. Lookout Mail heeft geen eigen server: verzoeken gaan alleen naar wat je kiest.
 settings-ai-missing-model = Kies hieronder een model. Tot die tijd blijft Schrijfhulp verborgen in je mail.
 settings-ai-missing-key = Voeg hieronder je API-sleutel toe. Tot die tijd blijft Schrijfhulp verborgen in je mail.
-settings-ai-missing-program = Het programma is niet geïnstalleerd waar Nimbra zoekt. Installeer het en meld je aan, of kies een andere aanbieder. Tot die tijd blijft Schrijfhulp verborgen in je mail.
+settings-ai-missing-program = Het programma is niet geïnstalleerd waar Lookout Mail zoekt. Installeer het en meld je aan, of kies een andere aanbieder. Tot die tijd blijft Schrijfhulp verborgen in je mail.
 settings-ai-missing-address = Dit adres is niet bruikbaar: het moet https zijn, of gewone http naar localhost. Tot dat is opgelost, blijft Schrijfhulp verborgen in je mail.
 settings-ai-provider = Waar verzoeken heen gaan
 settings-ai-provider-label = Provider
 settings-ai-stays-local = Blijft op deze { -device }: je e-mail wordt nergens heen gestuurd.
 # { $provider }: a company ("Anthropic") or a service's address.
-settings-ai-sends-to = Stuurt de e-mail waarover je iets vraagt, en de e-mails die Nimbra vindt om je vragen te beantwoorden, naar { $provider }, onder diens voorwaarden.
+settings-ai-sends-to = Stuurt de e-mail waarover je iets vraagt, en de e-mails die Lookout Mail vindt om je vragen te beantwoorden, naar { $provider }, onder diens voorwaarden.
 settings-ai-voice = Schrijven zoals ik
 settings-ai-voice-detail-local = Laat het model tot 10 e-mails zien die je hebt verstuurd, zodat wat het schrijft als jou klinkt. Ze blijven op deze { -device }.
 # { $provider }: a company ("Anthropic") or a service's address.
@@ -67,11 +67,11 @@ settings-ai-cli-program = Programma
 settings-ai-cli-missing = Niet gevonden. Installeer het en log in, en open dit dan opnieuw.
 settings-ai-cli-model-detail = Standaard is het model dat Claude Code kiest. De andere zijn altijd de nieuwste van hun soort.
 settings-ai-codex-model-detail = Het model dat Codex voor je kiest.
-settings-ai-claude-code-note = Draait via je eigen Claude Code, op je Claude-abonnement en onder de voorwaarden van Anthropic. Nimbra leest je inloggegevens nooit en geeft het geen tools.
-settings-ai-codex-note = Draait via je eigen Codex, op je ChatGPT-abonnement of sleutel en onder de voorwaarden van OpenAI. Nimbra leest je inloggegevens nooit en stopt het als het een tool probeert te gebruiken.
+settings-ai-claude-code-note = Draait via je eigen Claude Code, op je Claude-abonnement en onder de voorwaarden van Anthropic. Lookout Mail leest je inloggegevens nooit en geeft het geen tools.
+settings-ai-codex-note = Draait via je eigen Codex, op je ChatGPT-abonnement of sleutel en onder de voorwaarden van OpenAI. Lookout Mail leest je inloggegevens nooit en stopt het als het een tool probeert te gebruiken.
 settings-ai-gemini-note = Haal een sleutel op in Google AI Studio, uit een Cloud-project met facturering aan. Op het gratis niveau van Google kan wat je verstuurt worden gebruikt om de producten van Google te verbeteren en door beoordelaars worden gelezen.
 settings-ai-antigravity-model-detail = De modellen die je Antigravity aanbiedt. Standaard is het model dat het zelf kiest.
-settings-ai-antigravity-note = Draait via je eigen Antigravity, op je Google-account of sleutel en onder de voorwaarden van Google. Nimbra leest je inloggegevens nooit en stopt het als het een tool probeert te gebruiken. Vereist versie 1.5.1 of nieuwer.
+settings-ai-antigravity-note = Draait via je eigen Antigravity, op je Google-account of sleutel en onder de voorwaarden van Google. Lookout Mail leest je inloggegevens nooit en stopt het als het een tool probeert te gebruiken. Vereist versie 1.5.1 of nieuwer.
 settings-ai-try = Probeer het
 settings-ai-try-detail = Verbetert een korte zin, om te zien of het antwoordt.
 settings-ai-try-button = Probeer
@@ -79,9 +79,9 @@ settings-ai-try-running = Bezig met vragen…
 # { $answer }: the model's answer.
 settings-ai-try-worked = Het werkt: “{ $answer }”
 settings-ai-facts = Zo werkt het
-settings-ai-fact-server = Nimbra heeft geen AI-dienst en geen server ertussen: het praat rechtstreeks met de provider die je kiest, met je eigen sleutel of inloggegevens.
+settings-ai-fact-server = Lookout Mail heeft geen AI-dienst en geen server ertussen: het praat rechtstreeks met de provider die je kiest, met je eigen sleutel of inloggegevens.
 settings-ai-fact-review = Een model verstuurt, verplaatst of wijzigt niets. Je ziet elk antwoord eerst en kiest zelf wat je houdt.
-settings-ai-fact-tools = Modellen krijgen de tekst waarover je iets vraagt, of de e-mails die Nimbra vindt om je vraag te beantwoorden, en verder niets: geen tools, geen bestanden.
+settings-ai-fact-tools = Modellen krijgen de tekst waarover je iets vraagt, of de e-mails die Lookout Mail vindt om je vraag te beantwoorden, en verder niets: geen tools, geen bestanden.
 
 ## The reader's card
 
@@ -184,11 +184,11 @@ ai-error-no-such-model = Dat model is niet beschikbaar. Kies een ander in Instel
 ai-error-too-long = Dat is te lang voor dit model.
 ai-error-provider = De provider kon deze keer niet antwoorden.
 ai-error-bad-answer = Het antwoord kon niet worden gelezen.
-ai-error-cli-missing = Het programma is niet geïnstalleerd waar Nimbra zoekt.
+ai-error-cli-missing = Het programma is niet geïnstalleerd waar Lookout Mail zoekt.
 ai-error-cli-signed-out = Het is niet ingelogd. Open het in een terminal en log eerst in.
-ai-error-tool-refused = Het probeerde een tool te gebruiken, dus Nimbra heeft het gestopt.
-ai-error-cli-outdated = Deze versie is te oud voor Nimbra. Werk hem bij en probeer het opnieuw.
-ai-error-cli-extras = Er zijn hooks of MCP-servers ingesteld, die kunnen starten voordat Nimbra ze kan stoppen. Verwijder ze, of kies een andere provider.
+ai-error-tool-refused = Het probeerde een tool te gebruiken, dus Lookout Mail heeft het gestopt.
+ai-error-cli-outdated = Deze versie is te oud voor Lookout Mail. Werk hem bij en probeer het opnieuw.
+ai-error-cli-extras = Er zijn hooks of MCP-servers ingesteld, die kunnen starten voordat Lookout Mail ze kan stoppen. Verwijder ze, of kies een andere provider.
 ai-error-timed-out = Niet op tijd een antwoord.
 ai-error-cancelled = Gestopt.
 

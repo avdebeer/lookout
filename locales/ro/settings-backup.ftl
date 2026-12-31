@@ -8,7 +8,7 @@ settings-backup-export = Exportă…
 
 # The settings as a file someone edits by hand.
 settings-file-title = Fișierul de setări
-settings-file-detail = Preferințele și scurtăturile dvs. în format JSON, de editat sau de păstrat alături de celelalte fișiere de configurare. Ce modificați în el se aplică atunci când reveniți în Nimbra. Conturile nu sunt incluse.
+settings-file-detail = Preferințele și scurtăturile dvs. în format JSON, de editat sau de păstrat alături de celelalte fișiere de configurare. Ce modificați în el se aplică atunci când reveniți în Lookout Mail. Conturile nu sunt incluse.
 settings-file-open = Deschide fișierul
 settings-file-not-an-object = nu conține setări
 settings-file-not-read = Fișierul de setări nu a putut fi citit și nu s-a modificat nimic: { $error }

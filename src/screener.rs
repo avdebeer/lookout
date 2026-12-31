@@ -464,7 +464,7 @@ impl Nimbra {
             (self.client_for(Some(&account)), self.store_of(&account))
         else {
             return tell(Err(
-                "that account isn't connected in Nimbra right now".into()
+                "that account isn't connected in Lookout Mail right now".into(),
             ));
         };
         if !let_in && self.offline {

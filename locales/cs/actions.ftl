@@ -27,8 +27,8 @@ actions-menu-first-sync-count =
        *[other] { $n } konverzací
     }
 
-# The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+# The update pill. { $version } is Lookout Mail's version number.
+actions-menu-version = Lookout Mail { $version }
 actions-menu-restart = Restartovat
 actions-menu-update = Aktualizovat
 actions-menu-updating = Aktualizace na Nimbru { $version }…
@@ -65,7 +65,7 @@ actions-menu-copy-link = Kopírovat odkaz
 actions-menu-save-image = Uložit obrázek jako…
 actions-menu-copy-image = Kopírovat obrázek
 actions-menu-open-image = Otevřít obrázek
-actions-menu-copy-nimbra-link = Kopírovat odkaz Nimbra
+actions-menu-copy-nimbra-link = Kopírovat odkaz Lookout Mail
 actions-link-copied = Odkaz zkopírován
 actions-address-copied = Adresa zkopírována
 

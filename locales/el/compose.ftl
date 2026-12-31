@@ -62,7 +62,7 @@ compose-status-signed-out = Συνδεθείτε ξανά για αποστολ�
 compose-status-drop = Αφήστε αρχεία εδώ για να τα επισυνάψετε.
 compose-discard-draft = Απόρριψη πρόχειρου
 compose-send-later = Αποστολή αργότερα
-compose-send-later-tip = Στέλνεται από αυτόν τον { -device } ενώ το Nimbra εκτελείται
+compose-send-later-tip = Στέλνεται από αυτόν τον { -device } ενώ το Lookout Mail εκτελείται
 compose-send = Αποστολή
 
 # Asked when a composer with something written is closed.

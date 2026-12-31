@@ -4777,7 +4777,7 @@ impl Nimbra {
             ));
         }
         if !draft {
-            if nimbra_core::links::message_link(&header.message_id).is_some() {
+            if crate::links::message_link(&header.message_id).is_some() {
                 items.push((
                     MessageAction::CopyLink,
                     "link",

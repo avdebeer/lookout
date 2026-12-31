@@ -91,7 +91,7 @@ shortcuts-action-print = Görüşmeyi yazdır
 shortcuts-action-print-message = Bu iletiyi yazdır
 shortcuts-action-close-window = Pencereyi kapat
 shortcuts-action-minimise = Küçült
-shortcuts-action-hide-app = Nimbra’yı gizle
+shortcuts-action-hide-app = Lookout Mail’yı gizle
 
 # What a key that cannot be changed does, in the prompt when a new shortcut takes it:
 # "⌘Q is { name }, which can't be changed."
@@ -109,7 +109,7 @@ shortcuts-fixed-text-bigger = Daha büyük metin
 shortcuts-fixed-text-smaller = Daha küçük metin
 shortcuts-fixed-text-default = Varsayılan metin boyutu
 shortcuts-fixed-quit = Çık
-shortcuts-fixed-hide-app = Nimbra’yı gizle
+shortcuts-fixed-hide-app = Lookout Mail’yı gizle
 shortcuts-fixed-hide-others = Diğerlerini gizle
 shortcuts-fixed-minimize = Küçült
 shortcuts-fixed-open-settings = Ayarlar

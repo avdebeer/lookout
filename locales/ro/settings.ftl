@@ -35,7 +35,7 @@ settings-search-empty = Nicio setare găsită
 
 # Settings › Diagnostics
 
-settings-diagnostics-detail = Un raport despre funcționarea Nimbra, util pentru o problemă precum un cont care nu termină de încărcat. Este creat pe acest computer și nu pleacă nicăieri până nu îl trimiteți sau copiați. Adresele, parolele și datele de conectare sunt ascunse și nu conține niciun e-mail.
+settings-diagnostics-detail = Un raport despre funcționarea Lookout Mail, util pentru o problemă precum un cont care nu termină de încărcat. Este creat pe acest computer și nu pleacă nicăieri până nu îl trimiteți sau copiați. Adresele, parolele și datele de conectare sunt ascunse și nu conține niciun e-mail.
 settings-diagnostics-making = Se creează raportul…
 settings-diagnostics-email = Trimite la asistență
 # { $address } is support's email address.
@@ -46,7 +46,7 @@ settings-diagnostics-log = Afișează fișierul jurnal
 settings-diagnostics-refresh = Reîmprospătează
 # The page's explanation, and under it, beside a lock, what is never in the report
 # (settings-diagnostics-detail, in two).
-settings-diagnostics-intro = Un raport despre funcționarea Nimbra, util pentru o problemă precum un cont care nu termină de încărcat. Este creat pe acest computer și nu pleacă nicăieri până nu îl trimiteți sau copiați.
+settings-diagnostics-intro = Un raport despre funcționarea Lookout Mail, util pentru o problemă precum un cont care nu termină de încărcat. Este creat pe acest computer și nu pleacă nicăieri până nu îl trimiteți sau copiați.
 settings-diagnostics-private = Adresele, parolele și datele de conectare sunt ascunse și nu conține niciun e-mail.
 # The summary card: when the report was made, and the mailbox shown with its state.
 settings-diagnostics-made = Raport creat
@@ -116,7 +116,7 @@ settings-diagnostics-wrap = Încadrează rândurile
 # Clear log, in the log's title, and the question it asks first.
 settings-diagnostics-clear = Golește jurnalul
 settings-diagnostics-clear-title = Goliți jurnalul?
-settings-diagnostics-clear-detail = Jurnalul Nimbra de pe acest computer este golit, iar rândurile noi încep de acum. Acțiunea nu poate fi anulată.
+settings-diagnostics-clear-detail = Jurnalul Lookout Mail de pe acest computer este golit, iar rândurile noi încep de acum. Acțiunea nu poate fi anulată.
 settings-diagnostics-clear-confirm = Golește
 settings-diagnostics-clear-failed = Jurnalul nu a putut fi golit.
 
@@ -133,19 +133,19 @@ settings-blocked-unblock = Deblochează
 # Beside "Blocked senders" when no one is blocked (else the number).
 settings-blocked-count-none = Niciunul
 
-# A notice when the system refused to make Nimbra the default mail app.
+# A notice when the system refused to make Lookout Mail the default mail app.
 settings-mail-app-not-made =
     { $os ->
-        [macos] macOS nu a setat Nimbra ca aplicație de e-mail implicită. Încercați din nou peste câteva momente.
-        [windows] Windows nu a setat Nimbra ca aplicație de e-mail implicită. Încercați din nou peste câteva momente.
-       *[linux] Sistemul nu a setat Nimbra ca aplicație de e-mail implicită. Încercați din nou peste câteva momente.
+        [macos] macOS nu a setat Lookout Mail ca aplicație de e-mail implicită. Încercați din nou peste câteva momente.
+        [windows] Windows nu a setat Lookout Mail ca aplicație de e-mail implicită. Încercați din nou peste câteva momente.
+       *[linux] Sistemul nu a setat Lookout Mail ca aplicație de e-mail implicită. Încercați din nou peste câteva momente.
     }
 
 # The dialog before removing an account.
 settings-sign-out = Deconectează
 # { $email } is the account's address.
 settings-sign-out-title = Vă deconectați de la { $email }?
-settings-sign-out-detail = Nimbra se deconectează de la cont și îi șterge mesajele și notele dvs. despre ele de pe acest { -device }. Mesajele de pe server și celelalte conturi rămân neschimbate.
+settings-sign-out-detail = Lookout Mail se deconectează de la cont și îi șterge mesajele și notele dvs. despre ele de pe acest { -device }. Mesajele de pe server și celelalte conturi rămân neschimbate.
 # Under it, when the account still has something waiting; { $n } is how many.
 settings-sign-out-unsent =
     { $n ->
@@ -165,7 +165,7 @@ settings-sign-out-scheduled =
         [few] { $n } mesaje programate nu vor fi trimise. Rămân în Ciorne.
        *[other] { $n } de mesaje programate nu vor fi trimise. Rămân în Ciorne.
     }
-# The switch beside each account in Settings › Accounts: off, Nimbra stops checking the
+# The switch beside each account in Settings › Accounts: off, Lookout Mail stops checking the
 # account and leaves it out of the main window, keeping its sign-in and mail.
 settings-account-turn-off = Dezactivați contul
 settings-account-turn-on = Activați contul
@@ -174,7 +174,7 @@ settings-account-last-on = Cel puțin un cont rămâne activat
 
 # Settings › General
 
-settings-login = Deschide Nimbra la autentificare
+settings-login = Deschide Lookout Mail la autentificare
 settings-check-every = Verifică mesajele noi
 # The choices of how often to check: "10 s", "1 min".
 settings-seconds = { $n } s
@@ -188,33 +188,33 @@ settings-save-ask = Întreabă de fiecare dată
 settings-save-choose = Alege
 # { $folder } is the folder's name.
 settings-save-ask-detail = Întreabă pentru fiecare fișier, pornind din { $folder }.
-# Nimbra's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
+# Lookout Mail's icon in the tray (the menu bar on a Mac), and closing the window leaving it running.
 settings-tray =
     { $os ->
-        [macos] Afișează Nimbra în bara de meniuri
-       *[other] Păstrează Nimbra în zona de notificare
+        [macos] Afișează Lookout Mail în bara de meniuri
+       *[other] Păstrează Lookout Mail în zona de notificare
     }
 settings-tray-detail =
     { $os ->
-        [macos] Deschideți Nimbra, verificați mesajele noi sau ieșiți din pictograma sa din bara de meniuri.
-       *[other] La închiderea ferestrei, Nimbra rămâne pornită în zona de notificare, verifică mesajele noi și vă anunță. Ieșiți din meniul pictogramei.
+        [macos] Deschideți Lookout Mail, verificați mesajele noi sau ieșiți din pictograma sa din bara de meniuri.
+       *[other] La închiderea ferestrei, Lookout Mail rămâne pornită în zona de notificare, verifică mesajele noi și vă anunță. Ieșiți din meniul pictogramei.
     }
 # Linux, on a desktop with no tray (GNOME without an extension): in place of the two above.
-settings-tray-none = Păstrează Nimbra pornită în fundal
-settings-tray-none-detail = La închiderea ferestrei, Nimbra rămâne pornită, verifică mesajele noi și vă anunță. Deschideți din nou Nimbra pentru a readuce fereastra sau apăsați { -mod }Q în ea pentru a ieși.
+settings-tray-none = Păstrează Lookout Mail pornită în fundal
+settings-tray-none-detail = La închiderea ferestrei, Lookout Mail rămâne pornită, verifică mesajele noi și vă anunță. Deschideți din nou Lookout Mail pentru a readuce fereastra sau apăsați { -mod }Q în ea pentru a ieși.
 settings-auto-update = Actualizează automat
 # What the update check does: where it looks differs (the Mac's feed is on nimbra.me,
-# Windows' on Nimbra's GitHub releases, Linux's package source).
+# Windows' on Lookout Mail's GitHub releases, Linux's package source).
 settings-auto-update-detail =
     { $os ->
         [macos] Caută o versiune nouă pe nimbra.me la câteva ore, o descarcă în fundal și vă cere să reporniți. Verificarea nu trimite nimic în afară de cerere.
-        [windows] Caută o versiune nouă printre lansările Nimbra de pe GitHub la câteva ore, o descarcă în fundal și vă cere să reporniți. Verificarea nu trimite nimic în afară de cerere.
-       *[linux] Caută o versiune nouă pe nimbra.me la câteva ore și v-o oferă. Sistemul o instalează din sursa de pachete Nimbra, apoi reporniți. Verificarea nu trimite nimic în afară de cerere.
+        [windows] Caută o versiune nouă printre lansările Lookout Mail de pe GitHub la câteva ore, o descarcă în fundal și vă cere să reporniți. Verificarea nu trimite nimic în afară de cerere.
+       *[linux] Caută o versiune nouă pe nimbra.me la câteva ore și v-o oferă. Sistemul o instalează din sursa de pachete Lookout Mail, apoi reporniți. Verificarea nu trimite nimic în afară de cerere.
     }
-settings-auto-update-detail-github = Caută o versiune nouă printre lansările Nimbra de pe GitHub la câteva ore, o descarcă în fundal și vă cere să reporniți. Verificarea nu trimite nimic în afară de cerere.
+settings-auto-update-detail-github = Caută o versiune nouă printre lansările Lookout Mail de pe GitHub la câteva ore, o descarcă în fundal și vă cere să reporniți. Verificarea nu trimite nimic în afară de cerere.
 settings-mail-app = Aplicație de e-mail implicită
 settings-mail-app-make-default = Setează ca implicită
-settings-mail-app-windows = Deschide Setările Windows, unde alegeți Nimbra pentru e-mail.
+settings-mail-app-windows = Deschide Setările Windows, unde alegeți Lookout Mail pentru e-mail.
 
 # Settings › Accounts
 
@@ -236,7 +236,7 @@ settings-account-photo-google = Afișați poza Google
 settings-account-photo-google-detail = Permiteți o dată accesul la profilul de bază în browser, cu același cont.
 settings-account-photo-allow = Permite
 settings-account-photo-letter = O literă în loc de poză?
-settings-account-photo-letter-detail = Google oferă această imagine oricărei aplicații. Poza dvs. necesită People API activat în proiectul Google Cloud al Nimbra.
+settings-account-photo-letter-detail = Google oferă această imagine oricărei aplicații. Poza dvs. necesită People API activat în proiectul Google Cloud al Lookout Mail.
 settings-account-photo-check-again = Verifică din nou
 settings-account-photo-none = Google nu are o poză pentru acest cont
 settings-account-photo-none-detail = Dacă ați setat una, administratorul Workspace poate să o ascundă de aplicații.
@@ -249,7 +249,7 @@ settings-theme-light = Luminoasă
 settings-theme-dark = Întunecată
 settings-colors = Culori
 # The sets of colours' names.
-settings-colors-nimbra = Nimbra
+settings-colors-nimbra = Lookout Mail
 settings-colors-mono = Mono
 settings-colors-one = One
 settings-colors-nord = Nord
@@ -292,7 +292,7 @@ settings-custom-hex-detail = O culoare hex, sau una dintre acestea
 settings-custom-low-contrast = Unele texte pot fi greu de citit pe fundalul lor
 settings-custom-send = Trimite
 settings-interface-size = Mărimea interfeței
-settings-interface-size-detail = Tot ce este în ferestrele Nimbra ({ -alt }{ -mod }+ și { -alt }{ -mod }−)
+settings-interface-size-detail = Tot ce este în ferestrele Lookout Mail ({ -alt }{ -mod }+ și { -alt }{ -mod }−)
 settings-follow-text-size = Urmează mărimea textului din sistem
 settings-follow-text-size-detail = Mărimea interfeței crește odată cu mărimea textului aleasă în setările de accesibilitate ale sistemului
 settings-text-size = Mărimea textului din e-mailuri
@@ -362,7 +362,7 @@ settings-conversations = Grupează mesajele în conversații
 settings-conversations-detail = Răspunsurile stau împreună pe un rând. Dezactivat, lista arată fiecare e-mail separat.
 settings-group-by-sender = Grupează e-mailurile după expeditor
 settings-group-by-sender-detail = Conversațiile cu o singură persoană sau un singur serviciu ocupă un singur rând.
-# Settings › Appearance: layouts to start from. { $preset } is one's name: Nimbra, Gmail,
+# Settings › Appearance: layouts to start from. { $preset } is one's name: Lookout Mail, Gmail,
 # Apple Mail or Outlook.
 settings-presets = Presetări
 settings-presets-detail = Un aspect de la care să porniți. Stabilește panoul de citire, lista, bara de instrumente și numele căsuțelor, precum și conversațiile, ordinea mesajelor și locul în care se deschide un mesaj nou. Apoi le puteți schimba pe fiecare.
@@ -399,8 +399,8 @@ settings-text-size-back-to-default = Înapoi la implicit
 
 # The app icons' names (Settings › Appearance › App Icon).
 settings-app-icon-nimbra = Automată
-settings-app-icon-nimbra-light = Nimbra luminoasă
-settings-app-icon-nimbra-dark = Nimbra întunecată
+settings-app-icon-nimbra-light = Lookout Mail luminoasă
+settings-app-icon-nimbra-dark = Lookout Mail întunecată
 settings-app-icon-daybreak = Zori
 settings-app-icon-borealis = Aurora
 settings-app-icon-ember = Jar
@@ -415,7 +415,7 @@ settings-app-icon-luxe = Lux
 settings-app-icon-blue-moon = Lună albastră
 settings-app-icon-lunar-tide = Maree lunară
 settings-app-icon-starlight = Lumina stelelor
-settings-app-icon-detail = Afișată în { -dock }, chiar și când Nimbra este închisă.
+settings-app-icon-detail = Afișată în { -dock }, chiar și când Lookout Mail este închisă.
 
 # Settings › Privacy & Security › Contacts and Profile Pictures
 
@@ -506,13 +506,13 @@ settings-addresses-default-detail = Mesajele noi pornesc de la ea, în acest con
 settings-addresses-remove = Elimină adresa
 settings-addresses-unaligned = Gmail o trimite de pe propriile servere, așa că unii destinatari o pot trata ca spam. În Gmail, trimiteți-o prin serverul ei SMTP sau adăugați Gmail în SPF și DKIM pentru domeniul ei.
 settings-addresses-add-gmail = Adaugă o adresă
-settings-addresses-add-gmail-detail = Gmail verifică mai întâi că este a dvs. Nimbra o preia când este gata.
+settings-addresses-add-gmail-detail = Gmail verifică mai întâi că este a dvs. Lookout Mail o preia când este gata.
 settings-addresses-open-gmail = Deschide setările Gmail
 settings-addresses-add = Adaugă
 # Under the card of addresses.
 settings-addresses-caption-gmail = Acestea vin din Trimiteți e-mailul ca din Gmail și rămân sincronizate. Gmail trimite de la o adresă doar după ce a fost confirmată acolo.
-settings-addresses-caption-jmap = Adăugați mai întâi adresa ca identitate în setările furnizorului. Nimbra o preia când este gata și trimite de la o adresă scrisă de mână doar dacă o acoperă o identitate.
-settings-addresses-caption-other = Configurați mai întâi adresa la furnizorul de e-mail. Nimbra trimite de la ea prin serverul acestui cont, iar un server care nu o cunoaște poate refuza mesajul sau îl poate trimite de la adresa dvs.
+settings-addresses-caption-jmap = Adăugați mai întâi adresa ca identitate în setările furnizorului. Lookout Mail o preia când este gata și trimite de la o adresă scrisă de mână doar dacă o acoperă o identitate.
+settings-addresses-caption-other = Configurați mai întâi adresa la furnizorul de e-mail. Lookout Mail trimite de la ea prin serverul acestui cont, iar un server care nu o cunoaște poate refuza mesajul sau îl poate trimite de la adresa dvs.
 # Why an address typed in could not be added.
 settings-addresses-not-an-address = Aceasta nu este o adresă de e-mail.
 settings-addresses-own-address = Aceasta este chiar adresa contului.
@@ -532,7 +532,7 @@ settings-signatures-account = Fiecare cont are semnăturile lui, plus cele comun
 # A notice: { $n } is how many signatures an account can have.
 settings-signature-limit = Un cont poate avea { $n } semnături.
 settings-signature-new = Semnătură nouă
-settings-signature-sent-with = Trimis cu Nimbra
+settings-signature-sent-with = Trimis cu Lookout Mail
 # Beside the default signature, and its badge.
 settings-signature-default = Implicită
 settings-signature-make-default = Setează ca implicită
@@ -580,7 +580,7 @@ settings-signature-picture-prompt = Alege
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Fișierul nu a putut fi citit.
 settings-signature-picture-too-large = Fișierul depășește 10 MB. Alegeți unul mai mic.
-settings-signature-picture-not-picture = Nimbra nu poate folosi acest fișier. Alegeți o imagine PNG, JPEG, GIF sau WebP.
+settings-signature-picture-not-picture = Lookout Mail nu poate folosi acest fișier. Alegeți o imagine PNG, JPEG, GIF sau WebP.
 settings-signature-picture-too-detailed = Imaginea are prea multe detalii pentru o semnătură. Un logo mai simplu funcționează cel mai bine.
 settings-signature-picture-not-saved = Imaginea nu a putut fi salvată pe acest { -device }.
 
@@ -591,7 +591,7 @@ settings-signature-delete-detail = Mesajele noi nu o mai pot folosi. Mesajele de
 settings-signature-delete-confirm = Șterge
 
 # Settings › Shortcuts
-# { $preset } is a set of keys to start from, named after an app: Nimbra, Gmail, Apple
+# { $preset } is a set of keys to start from, named after an app: Lookout Mail, Gmail, Apple
 # Mail or Outlook.
 
 settings-shortcuts-keys-like = Taste ca în
@@ -633,37 +633,37 @@ settings-notify = Notifică-mă despre mesajele noi
 settings-mute-new-mail = Dezactivează notificările pentru mesaje noi
 settings-mute-spaces = Spații fără sunet
 # Under a switch the system's settings keep from working.
-settings-notifications-blocked = Dezactivat pentru Nimbra în { -notification-settings }.
+settings-notifications-blocked = Dezactivat pentru Lookout Mail în { -notification-settings }.
 # Setup in the macOS Notifications pane. Allow Notifications is the system switch.
 settings-notification-send-test = Trimite test
 settings-notification-testing = Se așteaptă sistemul…
 settings-notification-failed = Nu s-a putut trimite o notificare. Verificați configurările sistemului.
 settings-guide-ask = Permite alertele pentru mesaje noi
-settings-guide-ask-detail = { -device } vă va întreba dacă Nimbra vă poate trimite notificări.
+settings-guide-ask-detail = { -device } vă va întreba dacă Lookout Mail vă poate trimite notificări.
 settings-guide-allow = Cere permisiunea
 settings-guide-prompt = Se așteaptă permisiunea
 settings-guide-prompt-detail = Alegeți „Permite” în solicitarea { -os }.
 settings-guide-checking = Se verifică configurările notificărilor…
-settings-guide-bundle = Deschideți Nimbra.app pentru a configura notificările.
+settings-guide-bundle = Deschideți Lookout Mail.app pentru a configura notificările.
 settings-guide-unavailable = Nu s-a putut accesa configurarea notificărilor
-settings-guide-manual = Deschideți Configurări sistem › Notificări › Nimbra, apoi reveniți aici.
-settings-guide-blocked = Notificările Nimbra sunt dezactivate pe acest { -device }
+settings-guide-manual = Deschideți Configurări sistem › Notificări › Lookout Mail, apoi reveniți aici.
+settings-guide-blocked = Notificările Lookout Mail sunt dezactivate pe acest { -device }
 settings-guide-still-blocked = Notificările sunt încă dezactivate în Configurări sistem
 settings-guide-still-quiet = Bannerele sunt încă dezactivate în Configurări sistem
-settings-guide-allow-detail = În Configurări sistem › Notificări › Nimbra, activați „Permite notificările”. Reveniți aici pentru test.
+settings-guide-allow-detail = În Configurări sistem › Notificări › Lookout Mail, activați „Permite notificările”. Reveniți aici pentru test.
 settings-guide-quiet = Bannerele sunt dezactivate
-settings-guide-banner-detail = În Configurări sistem › Notificări › Nimbra, alegeți „Bannere” sau „Alerte”. Reveniți aici pentru test.
+settings-guide-banner-detail = În Configurări sistem › Notificări › Lookout Mail, alegeți „Bannere” sau „Alerte”. Reveniți aici pentru test.
 settings-guide-open = Deschide Configurări sistem
 settings-guide-check = Verifică din nou
 settings-guide-ready = Notificările sunt permise
-settings-guide-sample = Aceasta este o notificare de test de la Nimbra.
+settings-guide-sample = Aceasta este o notificare de test de la Lookout Mail.
 settings-guide-test-detail = Trimiteți un banner de test fără să folosiți mesajele dvs.
 settings-guide-confirm = Ați văzut bannerul de test?
 settings-guide-seen = Da, l-am văzut
 settings-guide-not-seen = Nu
 settings-guide-done = Notificările funcționează
 settings-guide-missing = Verificați Concentrarea și bannerele
-settings-guide-focus = În Centrul de control, verificați dacă o concentrare reduce la tăcere Nimbra. În Configurări sistem › Notificări › Nimbra, alegeți „Bannere” sau „Alerte”. Apoi încercați din nou.
+settings-guide-focus = În Centrul de control, verificați dacă o concentrare reduce la tăcere Lookout Mail. În Configurări sistem › Notificări › Lookout Mail, alegeți „Bannere” sau „Alerte”. Apoi încercați din nou.
 settings-notify-about = Notifică pentru
 settings-notify-inbox = Inbox
 settings-notify-all-folders = Toate dosarele
@@ -680,10 +680,10 @@ settings-sound-hear = Ascultă
 settings-notification-pictures = Afișează pozele expeditorilor
 settings-notification-buttons = Butoanele notificărilor
 settings-badge = Insignă pe pictograma aplicației
-# macOS: the unread count beside Nimbra's icon in the menu bar, and why it is greyed out
+# macOS: the unread count beside Lookout Mail's icon in the menu bar, and why it is greyed out
 # while that icon is off (Settings › General).
 settings-menu-bar-count = Afișează numărul necitite în bara de meniuri
-settings-menu-bar-count-off = Activați Afișează Nimbra în bara de meniuri, în General, ca să-l folosiți.
+settings-menu-bar-count-off = Activați Afișează Lookout Mail în bara de meniuri, în General, ca să-l folosiți.
 settings-badge-counts = Numărul din insignă
 settings-badge-spaces = Spații în insignă
 
@@ -714,7 +714,7 @@ settings-keep-years =
 settings-keep-everything = Tot
 settings-clear = Șterge e-mailurile păstrate pe acest { -device }
 settings-clear-detail = E-mailurile rămân pe server și se descarcă din nou la nevoie.
-settings-clear-detail-contacts = E-mailurile rămân pe server și se descarcă din nou la nevoie. Ce păstrează Nimbra din Contacte Apple se șterge și el, iar Contacte Apple se dezactivează.
+settings-clear-detail-contacts = E-mailurile rămân pe server și se descarcă din nou la nevoie. Ce păstrează Lookout Mail din Contacte Apple se șterge și el, iar Contacte Apple se dezactivează.
 settings-clear-button = Șterge
 # Privacy's Clear: every account's mail.
 settings-clear-all-button = Șterge tot
@@ -737,14 +737,14 @@ settings-messages =
        *[other] { $count } de mesaje
     }
 # The storage bar's key. { $size }, { $free } and { $total } are sizes such as "4.8 GB".
-settings-storage-nimbra = Nimbra · { $size }
+settings-storage-nimbra = Lookout Mail · { $size }
 settings-storage-this-account = Acest cont · { $size }
 settings-storage-other-accounts = Alte conturi · { $size }
 settings-storage-other-apps = Alte aplicații · { $size }
 settings-storage-free = Liber · { $free } din { $total }
 settings-usage-counts = Statistici anonime de utilizare
-settings-usage-counts-detail = Fiecare pornire trimite o singură numărare, cu versiunile aplicației și { -os }: fără ID, fără adresă, nimic despre e-mailuri. Ne spune câte persoane folosesc Nimbra.
-# What Nimbra does to keep mail private, under the settings.
+settings-usage-counts-detail = Fiecare pornire trimite o singură numărare, cu versiunile aplicației și { -os }: fără ID, fără adresă, nimic despre e-mailuri. Ne spune câte persoane folosesc Lookout Mail.
+# What Lookout Mail does to keep mail private, under the settings.
 settings-fact-encrypted = Criptate pe disc
 settings-fact-encrypted-detail =
     { $os ->
@@ -760,7 +760,7 @@ settings-fact-sign-ins =
     }
 settings-fact-sign-ins-detail = Parolele și datele de conectare nu sunt scrise niciodată într-un fișier.
 settings-fact-scopes = Doar ce are nevoie
-settings-fact-scopes-detail = Nimbra cere să citească, să organizeze și să trimită. Ștergerea definitivă se cere o dată.
+settings-fact-scopes-detail = Lookout Mail cere să citească, să organizeze și să trimită. Ștergerea definitivă se cere o dată.
 settings-fact-safe = E-mailuri afișate în siguranță
 settings-fact-safe-detail = Scripturile nu rulează niciodată, iar linkurile se deschid în browser. Imaginile externe, care le pot spune expeditorilor că le-ați deschis mesajul, sunt la alegerea dvs. în Setări › Citire.
 settings-shortcuts-how = Faceți clic pe o scurtătură pentru a o schimba. Esc anulează.
@@ -792,7 +792,7 @@ settings-shortcuts-fixed = { $key } este { $name } și nu poate fi schimbat.
 
 # Settings › About
 
-# { $version } is Nimbra's version ("1.2.0").
+# { $version } is Lookout Mail's version ("1.2.0").
 settings-about-version = Versiunea { $version }
 # { $status } is what the last check for a new version found.
 settings-about-version-status = Versiunea { $version } · { $status }
@@ -803,7 +803,7 @@ settings-about-check = Caută actualizări
 settings-about-checking = Se verifică…
 settings-about-website = Vizitează site-ul
 # Opens the newsletter question again.
-settings-about-news = Primește noutăți Nimbra
+settings-about-news = GitHub Releases
 settings-about-privacy = Confidențialitate
 settings-about-terms = Termeni
 
@@ -862,7 +862,7 @@ settings-mailbox-use-spam = Folosiți ca Spam
 settings-account-sign-in = Conectare
 settings-account-change-servers = Schimbați serverele
 # { $incoming } and { $outgoing } are the account's IMAP and SMTP server names.
-settings-account-servers-detail = Primire { $incoming }, trimitere { $outgoing }. Schimbați-le sau parola: Nimbra le verifică înainte de a le păstra.
+settings-account-servers-detail = Primire { $incoming }, trimitere { $outgoing }. Schimbați-le sau parola: Lookout Mail le verifică înainte de a le păstra.
 settings-account-token-detail = Se conectează cu un token API de la Fastmail. Creați unul nou dacă cel vechi nu mai funcționează.
 settings-account-password-detail = Se conectează cu parola sa sau cu o cheie API.
 settings-account-sign-in-microsoft = Se conectează cu Microsoft, în browser.
@@ -872,7 +872,7 @@ settings-account-sign-in-google = Se conectează cu Google, în browser.
 settings-account-shared = Cutii poștale partajate
 settings-account-shared-detail = Cutiile poștale la care aveți Acces deplin în Microsoft 365, cum ar fi support@. Apar la Partajate în bara laterală.
 settings-account-shared-add = Adaugă
-# On the Add button while Nimbra checks with Microsoft that the mailbox can be opened.
+# On the Add button while Lookout Mail checks with Microsoft that the mailbox can be opened.
 settings-account-shared-checking = Se verifică…
 settings-account-shared-remove = Elimină cutia poștală partajată
 # The group title above the account's mail on this device.
@@ -885,13 +885,13 @@ settings-account-clear = Șterge e-mailurile acestui cont
 # { $size } is how much it frees, such as "1.2 GB".
 settings-account-clear-detail = Eliberează aproximativ { $size }. E-mailurile rămân pe server și se descarcă din nou la nevoie. Contul rămâne conectat.
 
-## Assistants: apps like Claude or Cursor that use Nimbra through MCP.
+## Assistants: apps like Claude or Cursor that use Lookout Mail through MCP.
 
 settings-assistants-loading = Se încarcă…
-settings-assistants-on = Permite asistenților să folosească Nimbra
+settings-assistants-on = Permite asistenților să folosească Lookout Mail
 settings-assistants-on-detail = Claude, Cursor și alte aplicații care vorbesc MCP pot accesa conturile pe care le permiteți. Nu se partajează nimic până nu alegeți nivelul unui cont.
 settings-assistants-accounts = Conturi
-settings-assistants-live = Folosesc Nimbra acum
+settings-assistants-live = Folosesc Lookout Mail acum
 settings-assistants-off = Dezactivat
 settings-assistants-read = Citire
 settings-assistants-triage = Triere
@@ -901,7 +901,7 @@ settings-assistants-off-detail = Asistenții nu pot vedea acest cont.
 settings-assistants-read-detail = Asistenții pot căuta și citi e-mailurile și atașamentele lui.
 settings-assistants-triage-detail = În plus, pot arhiva, muta la coș, marca cu stea sau etichetă și marca e-mailuri ca citite sau necitite.
 settings-assistants-drafts-detail = În plus, pot scrie ciorne. Acestea sunt doar salvate în Ciorne.
-settings-assistants-send-detail = În plus, pot cere trimiterea unei ciorne. Nimbra vă arată fiecare mesaj, care pleacă doar dacă spuneți da.
+settings-assistants-send-detail = În plus, pot cere trimiterea unei ciorne. Lookout Mail vă arată fiecare mesaj, care pleacă doar dacă spuneți da.
 # Settings › Assistants MCP: which files on this computer assistants may attach to their drafts.
 settings-assistants-files = Fișiere pe acest { -device }
 settings-assistants-files-label = Atașare la ciorne
@@ -917,15 +917,15 @@ settings-assistants-files-any-warning = Un asistent poate atașa la o ciornă or
 # The button of the system's folder picker.
 settings-assistants-files-choose = Permite
 settings-assistants-connect-title = Conectați un asistent
-settings-assistants-claude-code = Rulați o dată această comandă într-un terminal pentru a adăuga Nimbra în Claude Code.
+settings-assistants-claude-code = Rulați o dată această comandă într-un terminal pentru a adăuga Lookout Mail în Claude Code.
 settings-assistants-copy = Copiază
 settings-assistants-copied = Copiat. Lipiți-l acolo unde vi-l cere asistentul.
 settings-assistants-connect = Conectează
 settings-assistants-disconnect = Deconectează
-settings-assistants-connected = { $name } este conectat la Nimbra.
-settings-assistants-not-connected = Adaugă Nimbra în setările { $name }.
+settings-assistants-connected = { $name } este conectat la Lookout Mail.
+settings-assistants-not-connected = Adaugă Lookout Mail în setările { $name }.
 settings-assistants-not-installed = { $name } nu este încă configurat pe acest computer.
-settings-assistants-restart-app = Conectat. Reporniți aplicația pentru a vedea Nimbra în ea.
+settings-assistants-restart-app = Conectat. Reporniți aplicația pentru a vedea Lookout Mail în ea.
 settings-assistants-removed = Deconectat.
 settings-assistants-status-connected = Conectat
 settings-assistants-status-ready = Neconectat
@@ -970,9 +970,9 @@ settings-assistants-was-refused = Refuzat
 settings-assistants-failed = Eșuat
 settings-assistants-facts = Confidențialitate și siguranță
 settings-assistants-fact-provider-title = E-mailurile ajung la furnizorul asistentului
-settings-assistants-fact-provider = E-mailurile citite de un asistent sunt tratate conform termenilor acelui furnizor. Nimbra nu folosește niciodată e-mailurile dvs. pentru antrenare.
+settings-assistants-fact-provider = E-mailurile citite de un asistent sunt tratate conform termenilor acelui furnizor. Lookout Mail nu folosește niciodată e-mailurile dvs. pentru antrenare.
 settings-assistants-fact-send-title = Aprobați fiecare mesaj
-settings-assistants-fact-send = Nu se trimite nimic fără acordul dvs. în Nimbra, iar după aceea mai puteți anula câteva secunde.
+settings-assistants-fact-send = Nu se trimite nimic fără acordul dvs. în Lookout Mail, iar după aceea mai puteți anula câteva secunde.
 settings-assistants-fact-never-title = Unele lucruri rămân interzise
 settings-assistants-fact-asks = Asistenții nu pot niciodată să șteargă definitiv e-mailuri, să vă vadă datele de conectare ori să schimbe ce au voie să facă. Filtrele, căsuțele poștale inteligente și câteva setări se schimbă doar cu acordul dvs.
 settings-assistants-fact-injection-title = E-mailurile pot conține instrucțiuni
@@ -991,7 +991,7 @@ settings-smime-import-prompt = Importă
 settings-smime-import-button = Importă
 settings-smime-cancel = Anulează
 settings-smime-password = Parola pentru { $file }
-settings-smime-password-detail = Parola cu care a fost exportat fișierul. Nimbra păstrează certificatul în { -secrets }, niciodată fișierul sau parola lui.
+settings-smime-password-detail = Parola cu care a fost exportat fișierul. Lookout Mail păstrează certificatul în { -secrets }, niciodată fișierul sau parola lui.
 settings-smime-password-placeholder = Parolă
 settings-smime-issued = Emis de { $issuer }, valabil până la { $date }
 settings-smime-remove = Elimină
@@ -1000,7 +1000,7 @@ settings-smime-remove-detail = Mesajele criptate pentru el nu se vor deschide pe
 settings-smime-sign = Semnează mesajele noi
 settings-smime-sign-detail = Destinatarii pot vedea că mesajul este de la dvs. și nu s-a schimbat.
 settings-smime-encrypt = Criptează mesajele noi
-settings-smime-encrypt-detail = Doar destinatarii cu certificat le pot citi. Nimbra are certificatul unui destinatar după ce acesta vă trimite un mesaj semnat.
+settings-smime-encrypt-detail = Doar destinatarii cu certificat le pot citi. Lookout Mail are certificatul unui destinatar după ce acesta vă trimite un mesaj semnat.
 settings-smime-unreadable = Fișierul nu a putut fi citit.
 settings-smime-wrong-password = Parola nu deschide fișierul.
 settings-smime-no-key = Fișierul are un certificat, dar nu și o cheie privată. Exportați-l din nou împreună cu cheia.
@@ -1018,7 +1018,7 @@ settings-openpgp-import-prompt = Importă
 settings-openpgp-import-button = Importă
 settings-openpgp-cancel = Anulează
 settings-openpgp-passphrase = Fraza de acces pentru { $file }
-settings-openpgp-passphrase-detail = Această cheie este protejată cu o frază de acces. Nimbra o cere o singură dată și păstrează cheia în { -secrets }, niciodată fișierul sau fraza lui de acces.
+settings-openpgp-passphrase-detail = Această cheie este protejată cu o frază de acces. Lookout Mail o cere o singură dată și păstrează cheia în { -secrets }, niciodată fișierul sau fraza lui de acces.
 settings-openpgp-passphrase-placeholder = Frază de acces
 settings-openpgp-fingerprint = Amprentă { $fingerprint }
 settings-openpgp-details = { $algorithm }, creată la { $created }
@@ -1043,7 +1043,7 @@ settings-openpgp-scheme-detail = Acest cont are un certificat S/MIME și o cheie
 settings-openpgp-sign = Semnează mesajele noi cu OpenPGP
 settings-openpgp-sign-detail = Destinatarii pot vedea că mesajul este de la dvs. și nu s-a schimbat.
 settings-openpgp-encrypt = Criptează mesajele noi cu OpenPGP
-settings-openpgp-encrypt-detail = Doar destinatarii a căror cheie OpenPGP o are Nimbra le pot citi.
+settings-openpgp-encrypt-detail = Doar destinatarii a căror cheie OpenPGP o are Lookout Mail le pot citi.
 settings-openpgp-unreadable = Fișierul nu este o cheie OpenPGP.
 settings-openpgp-wrong-passphrase = Fraza de acces nu deblochează cheia.
 settings-openpgp-no-secret = Aceasta este o cheie publică. Importați cheia secretă ca să semnați și să citiți mesaje criptate.
@@ -1052,10 +1052,10 @@ settings-openpgp-unusable = Această cheie a expirat, a fost revocată sau nu po
 settings-openpgp-keychain = Cheia nu a putut fi salvată în { -secrets }.
 settings-openpgp-not-created = Cheia nu a putut fi creată: { $error }
 settings-openpgp-people = Cheile OpenPGP ale altor persoane
-settings-openpgp-people-detail = Cheile cu care Nimbra criptează mesajele către alte persoane și le verifică semnăturile.
+settings-openpgp-people-detail = Cheile cu care Lookout Mail criptează mesajele către alte persoane și le verifică semnăturile.
 settings-openpgp-people-import-title = Importați o cheie publică
 settings-openpgp-people-empty = Nicio cheie încă
-settings-openpgp-people-empty-detail = Nimbra adaugă una când o importați, o găsiți în timp ce scrieți sau o adăugați dintr-un mesaj.
+settings-openpgp-people-empty-detail = Lookout Mail adaugă una când o importați, o găsiți în timp ce scrieți sau o adăugați dintr-un mesaj.
 settings-openpgp-people-added =
     { $count ->
         [one] S-a adăugat { $count } cheie.
@@ -1076,7 +1076,7 @@ settings-openpgp-verify-ask = Comparați această amprentă cu { $address }
 settings-openpgp-verify-detail = Rugați persoana să vi-o citească pe a sa, în persoană sau la telefon. Marcați-o ca verificată doar dacă fiecare grup se potrivește.
 settings-openpgp-mark-verified = Marchează ca verificată
 settings-openpgp-remove-key-ask = Eliminați cheia pentru { $address }?
-settings-openpgp-remove-key-detail = Mesajele către { $address } nu pot fi criptate până când Nimbra nu are din nou o cheie pentru această adresă.
+settings-openpgp-remove-key-detail = Mesajele către { $address } nu pot fi criptate până când Lookout Mail nu are din nou o cheie pentru această adresă.
 settings-notes = Note
 settings-row-notes = Afișează notele în listă
 settings-row-notes-detail = Arată fiecare notă sub e-mailul ei din listă.
@@ -1087,7 +1087,7 @@ settings-note-color-detail = Pentru notele din listă și din e-mailurile deschi
 settings-filters-what = Sortează e-mailurile noi pe măsură ce sosesc.
 settings-filters-none = Niciun filtru
 settings-filters-how = Pentru a crea unul, alegeți Filtrează mesaje similare din meniul ⋯ al unui mesaj sau Filtru nou.
-settings-filters-when = Filtrele sortează automat e-mailurile noi. E-mailurile care sosesc cât Nimbra este închis sunt sortate la următoarea pornire a Nimbra. Filtrele sunt păstrate pe acest computer.
+settings-filters-when = Filtrele sortează automat e-mailurile noi. E-mailurile care sosesc cât Lookout Mail este închis sunt sortate la următoarea pornire a Lookout Mail. Filtrele sunt păstrate pe acest computer.
 settings-filter-new = Filtru nou
 settings-filter-edit = Editează filtrul
 settings-filter-edit-button = Editează

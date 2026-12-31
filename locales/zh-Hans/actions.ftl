@@ -24,12 +24,12 @@ actions-menu-first-sync-count =
        *[other] { $n } 个对话
     }
 
-# The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+# The update pill. { $version } is Lookout Mail's version number.
+actions-menu-version = Lookout Mail { $version }
 actions-menu-restart = 重新启动
 actions-menu-update = 更新
-actions-menu-updating = 正在更新到 Nimbra { $version }…
-actions-menu-checking = 正在检查 Nimbra { $version }…
+actions-menu-updating = 正在更新到 Lookout Mail { $version }…
+actions-menu-checking = 正在检查 Lookout Mail { $version }…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = 关闭
@@ -62,7 +62,7 @@ actions-menu-copy-link = 拷贝链接
 actions-menu-save-image = 将图片存储为…
 actions-menu-copy-image = 拷贝图片
 actions-menu-open-image = 打开图片
-actions-menu-copy-nimbra-link = 拷贝 Nimbra 链接
+actions-menu-copy-nimbra-link = 拷贝 Lookout Mail 链接
 actions-link-copied = 已拷贝链接
 actions-address-copied = 已拷贝地址
 

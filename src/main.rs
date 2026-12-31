@@ -25,6 +25,8 @@ mod csd;
 mod data;
 mod daylight;
 mod dedup;
+mod links;
+mod nextcloud;
 mod smart_import;
 mod smart_mailboxes;
 // How the interface follows the system's text size and contrast (Settings › Appearance).
@@ -627,7 +629,7 @@ fn app_menus() -> Vec<gpui::Menu> {
     vec![
         Menu {
             disabled: false,
-            name: "Nimbra".into(),
+            name: "Lookout Mail".into(),
             windows_menu: false,
             items: vec![
                 MenuItem::action(t!("menu-app-about-nimbra"), AboutNimbra),
@@ -1111,7 +1113,7 @@ pub(crate) fn open_main_window(cx: &mut App, app: Option<gpui::Entity<Nimbra>>) 
                 window_background: crate::ui::main_window_background(),
                 window_min_size: Some(least),
                 ..crate::ui::app_window(
-                    "Nimbra",
+                    "Lookout Mail",
                     window_bounds,
                     saved.map(|(display, _)| display),
                     18.,

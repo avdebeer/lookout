@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = 오프라인 상태입니다. 연결되면 Nimbra가 이어서 동기화합니다.
+errors-offline = 오프라인 상태입니다. 연결되면 Lookout Mail가 이어서 동기화합니다.
 errors-no-answer = { $host }의 응답이 너무 늦습니다. 잠시 후 다시 시도하십시오.
 errors-signed-out = 로그인이 만료되었습니다
 errors-rate-limited = 지금은 Gmail이 혼잡합니다(요청이 너무 많음). 잠시 후 다시 시도하십시오.
@@ -20,9 +20,9 @@ errors-shared-mailbox-already-there = 이미 추가된 공유 메일함입니다
 errors-shared-mailbox-not-microsoft = 이 방법으로는 Microsoft 계정만 공유 메일함을 열 수 있습니다.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = 계정 하나로 공유 메일함을 최대 { $most }개까지 열 수 있습니다.
-errors-shared-mailbox-no-id = Nimbra에서 추가하지 못했습니다. 다시 시도하십시오.
+errors-shared-mailbox-no-id = Lookout Mail에서 추가하지 못했습니다. 다시 시도하십시오.
 errors-may-have-arrived = Gmail의 응답이 도착하지 않았습니다. 연결 상태를 확인하십시오.
-errors-too-large = 이 대화는 너무 커서 Nimbra에서 열 수 없습니다.
+errors-too-large = 이 대화는 너무 커서 Lookout Mail에서 열 수 없습니다.
 errors-draft-gone = 해당 임시 저장 메일이 더 이상 Gmail에 없습니다.
 # A password was refused where the provider takes only an app password. { $provider } is
 # "apple" (iCloud) or "other"; { $name } is the provider’s name (Google, Yahoo, AOL).

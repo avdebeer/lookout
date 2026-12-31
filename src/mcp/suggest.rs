@@ -94,8 +94,8 @@ fn answer<E>(
 ) -> Result<Suggested, String> {
     match answer {
         Ok(Ok(answer)) => answer,
-        Ok(Err(_)) => Err("the user didn't agree (declined in Nimbra)".into()),
-        Err(_) => Err("the user didn't answer in Nimbra, so nothing was changed".into()),
+        Ok(Err(_)) => Err("the user didn't agree (declined in Lookout Mail)".into()),
+        Err(_) => Err("the user didn't answer in Lookout Mail, so nothing was changed".into()),
     }
 }
 
@@ -166,7 +166,7 @@ async fn free_draft(linked: &Linked, id: &str) -> Result<mail::Draft, String> {
         return Err(held(queued).into());
     }
     if linked.scheduled.iter().any(|scheduled| scheduled == id) {
-        return Err("the user has scheduled this draft to be sent: they have to cancel that in Nimbra before it can be changed".into());
+        return Err("the user has scheduled this draft to be sent: they have to cancel that in Lookout Mail before it can be changed".into());
     }
     let client = linked.client.clone();
     let reading = id.to_string();
@@ -221,7 +221,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Suggests changes to a draft the user wrote, when they ask for it. Nimbra asks the user first, once for each draft, then opens it with the changes marked, and they accept or reject them there. Nothing is saved or sent by this. For a draft this assistant wrote, use update_draft.",
+        description = "Suggests changes to a draft the user wrote, when they ask for it. Lookout Mail asks the user first, once for each draft, then opens it with the changes marked, and they accept or reject them there. Nothing is saved or sent by this. For a draft this assistant wrote, use update_draft.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -270,11 +270,11 @@ impl Tools {
                     return Ok(Json(SuggestOut {
                         draft_id: input.draft_id.clone(),
                         state: "shown",
-                        note: "The changes are marked in Nimbra's composer. The user accepts or rejects them there: don't say they were made. read_user_draft gives the text as it is.",
+                        note: "The changes are marked in Lookout Mail's composer. The user accepts or rejects them there: don't say they were made. read_user_draft gives the text as it is.",
                     }));
                 }
             }
-            Err("Nimbra is busy: try again in a moment".into())
+            Err("Lookout Mail is busy: try again in a moment".into())
         }
         .await;
         self.logged("suggest_draft_changes", &input.account, detail, result)

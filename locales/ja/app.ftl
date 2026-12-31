@@ -6,7 +6,7 @@ app-notice-view = 表示
 app-cancel = キャンセル
 app-settings-window = 設定
 
-## Where Nimbra keeps sign-ins and mail on this computer.
+## Where Lookout Mail keeps sign-ins and mail on this computer.
 
 app-keychain-refused = { -secrets }からサインイン情報を読み取れませんでした。何も削除されておらず、サインインしたままです。もう一度お試しください。{ $os ->
         [linux] デスクトップ
@@ -15,12 +15,12 @@ app-keychain-refused = { -secrets }からサインイン情報を読み取れま
 app-keychain-waiting = { $os ->
         [linux] デスクトップ
        *[other] { -os }
-    }がパスワードまたは許可を求めている可能性があります。別のウインドウの後ろに隠れているかもしれません。応答があり次第、Nimbraは続行します。
+    }がパスワードまたは許可を求めている可能性があります。別のウインドウの後ろに隠れているかもしれません。応答があり次第、Lookout Mailは続行します。
 app-store-unavailable = この{ -device }に保存されたデータを開けませんでした。何も削除されていません。{ $os ->
         [macos] キーチェーン
         [windows] 資格情報マネージャー
        *[linux] キーリング
-    }へのアクセスを許可して、Nimbraを開き直してください。
+    }へのアクセスを許可して、Lookout Mailを開き直してください。
 app-keyring-unavailable = サインイン情報を保存または読み取れません。キーリングが起動しませんでした。GNOME Keyring、KWallet、KeePassXC など Secret Service を提供するキーリングをインストールまたは起動してから、もう一度お試しください。
 
 ## Mailbox names, as titles.
@@ -70,7 +70,7 @@ app-list-changed = その間にリストが変わったため、何も実行さ�
 # { $whose } is the account’s address.
 app-other-sign-in-expired = { $whose }のサインインの有効期限が切れました。そのアカウントに切り替えて、もう一度接続してください。
 app-another-sign-in-expired = 別のアカウントのサインインの有効期限が切れました。そのアカウントに切り替えて、もう一度接続してください。
-app-portable-unguarded = Nimbraはこのドライブ上のフォルダーをあなた専用にできませんでした。このPCを使うほかの人も、開いたり変更したりできます。
+app-portable-unguarded = Lookout Mailはこのドライブ上のフォルダーをあなた専用にできませんでした。このPCを使うほかの人も、開いたり変更したりできます。
 app-microsoft-expired = Microsoftのサインインの有効期限が切れました。続けるには、もう一度サインインしてください。
 app-password-refused = サーバーがこのアカウントのパスワードを受け付けなくなりました。続けるには、もう一度サインインしてください。
 app-token-refused = サーバーがこのアカウントのAPIトークンを受け付けなくなりました。続けるには、もう一度サインインしてください。
@@ -84,9 +84,9 @@ app-delete-forever-title = { $n ->
     }
 app-delete-forever-body = サーバーから完全に削除されます。この操作は取り消せません。
 app-delete-forever = 完全に削除
-# An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
+# An assistant (Claude, Cursor…) connects to Lookout Mail for the first time. { $name } is the app.
 app-allow-assistant-title = { $name }を許可しますか？
-app-allow-assistant-body = { $name }がNimbraのアシスタントツールを使おうとしています。アクセスできるのは「設定 › MCPアシスタント」でオンにしたアカウントだけで、何かを送信する前には必ずNimbraが確認します。読み取られたメールは、そのアシスタントの提供元に送られます。
+app-allow-assistant-body = { $name }がLookout Mailのアシスタントツールを使おうとしています。アクセスできるのは「設定 › MCPアシスタント」でオンにしたアカウントだけで、何かを送信する前には必ずLookout Mailが確認します。読み取られたメールは、そのアシスタントの提供元に送られます。
 app-allow-assistant = 許可
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = { $name }の代わりに送信しますか？
@@ -105,8 +105,8 @@ app-assistant-send-unknown = { $people } にメールを送ったことはあり
 app-assistant-send-in = { $n } 秒後に送信
 app-assistant-sending = { $name }の代わりに送信中…
 app-assistant-unsent = 送信されていません。下書きは「下書き」に残っています。
-# Edit was pressed on an assistant's message while another one is being written in Nimbra.
-app-assistant-edit-busy = 先にNimbraで開いているものを終えるか閉じてから、このメッセージを編集してください。
+# Edit was pressed on an assistant's message while another one is being written in Lookout Mail.
+app-assistant-edit-busy = 先にLookout Mailで開いているものを終えるか閉じてから、このメッセージを編集してください。
 # Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
 app-assistant-edit-changed = この下書きは、その間に変更されました。表示しているのは現在の内容で、会話の中で加えた変更は含まれていません。
 # In the command palette, while an assistant's question waits in its own window: goes to it.
@@ -142,7 +142,7 @@ app-assistant-setting-then = 変更後
 app-assistant-setting-on = オン
 app-assistant-setting-off = オフ
 app-assistant-suggest-title = { $name }によるこの下書きへの変更の提案を許可しますか？
-app-assistant-suggest-body = { $name }が{ $account }の「{ $subject }」への変更を提案しようとしています。変更はメッセージの中で承認または却下できます。Nimbraを終了するまで、{ $name }はこの下書きに入力した内容を読み、再び提案できます。
+app-assistant-suggest-body = { $name }が{ $account }の「{ $subject }」への変更を提案しようとしています。変更はメッセージの中で承認または却下できます。Lookout Mailを終了するまで、{ $name }はこの下書きに入力した内容を読み、再び提案できます。
 app-assistant-settings-title = { $n ->
         [1] { $name }による設定の変更を許可しますか？
        *[other] { $name }による { $n } 件の設定の変更を許可しますか？
@@ -160,7 +160,7 @@ app-assistant-settings-shortcut = ショートカット：{ $action }
 app-assistant-settings-hide-sidebar = サイドバーを非表示
 app-assistant-settings-hidden-mailboxes = 非表示のメールボックス
 app-full-access-title = もう1つ許可が必要です
-app-full-access-body = 完全に削除するには、Googleのメールへのフルアクセスが必要です。Nimbraは必要になるまでこの許可を求めません。許可するためにブラウザでGoogleが開きます。許可するまで何も削除されません。
+app-full-access-body = 完全に削除するには、Googleのメールへのフルアクセスが必要です。Lookout Mailは必要になるまでこの許可を求めません。許可するためにブラウザでGoogleが開きます。許可するまで何も削除されません。
 app-full-access-continue = ブラウザで続ける
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -216,7 +216,7 @@ app-status-own-servers = メールサーバーがこのアカウントのパス�
 app-status-connect = 受信ボックスを接続
 app-status-first-gmail = Googleアカウントのアプリパスワードを使ってGmailを、またはほかのアドレスを追加します。メールは暗号化され、この{ -device }に保存されます。
 app-status-add-gmail = Gmailを追加
-app-status-google = サインインするために、ブラウザでGoogleが開きます。Nimbraはメールを読んでアーカイブし、作成したメールを送信できます。メールを完全に削除するときは、先にGoogleに許可を求めます。
+app-status-google = サインインするために、ブラウザでGoogleが開きます。Lookout Mailはメールを読んでアーカイブし、作成したメールを送信できます。メールを完全に削除するときは、先にGoogleに許可を求めます。
 app-status-connect-gmail = Gmailを接続
 app-status-failed = 問題が起きました
 app-status-try-again = もう一度試す
@@ -227,7 +227,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = 受信ボックスを取得しています
 app-status-few-seconds = 数秒かかります。
-app-welcome-private = Nimbraはプロバイダ経由でサインインします。メールは暗号化され、この{ -device }に保存されます。
+app-welcome-private = Lookout Mailはプロバイダ経由でサインインします。メールは暗号化され、この{ -device }に保存されます。
 app-status-other-address = 別のアドレスを使う
 app-google-before = 以前Googleでサインインしましたか？
 app-use-google-sign-in = Googleサインインを使う
@@ -248,7 +248,7 @@ app-mailbox-back-from-snooze = スヌーズから戻りました
 # An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }：最終更新 { $time }
-# The same, when it has not answered since Nimbra started.
+# The same, when it has not answered since Lookout Mail started.
 app-mailbox-not-checked = { $account }：新着メールを確認できませんでした
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = 下書きは削除されませんでした：{ $error }
@@ -268,8 +268,8 @@ app-diagnostics-body =
 
 app-contacts-about = このMacの連絡先から、アドレスを候補に表示し、検索で人を見つけ、写真を表示します。どこにも送信されません。
 app-contacts-restricted = このMacではApple連絡先を利用できません。
-app-contacts-denied = Nimbraは連絡先の読み取りを許可されていません。システム設定で許可できます。
-app-contacts-not-asked = Nimbraが連絡先を読み取るには、許可が必要です。
+app-contacts-denied = Lookout Mailは連絡先の読み取りを許可されていません。システム設定で許可できます。
+app-contacts-not-asked = Lookout Mailが連絡先を読み取るには、許可が必要です。
 app-contacts-waiting = macOSがアクセスの許可を求めるのを待っています。
 app-contacts-not-read = 連絡先を読み取れませんでした。
 app-contacts-reading = 連絡先を読み取っています。
@@ -313,7 +313,7 @@ app-downloads = ダウンロード
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = メールサーバーの応答に時間がかかっています。大きなメールボックスでは、初回に数分かかることがあります。Nimbraは自動的に再試行するので、操作は必要ありません。
+app-loading-slow = メールサーバーの応答に時間がかかっています。大きなメールボックスでは、初回に数分かかることがあります。Lookout Mailは自動的に再試行するので、操作は必要ありません。
 app-loading-rate-limited = メールサービスから、少し速度を落とすよう求められました。自動的に再試行するので、操作は必要ありません。
 
 # The card at the bottom of the window while an account's mail service holds it back for
@@ -326,7 +326,7 @@ app-cooldown-left = { $time } 後に再試行
 app-cooldown-now = 再試行中…
 # The card's title, and the notification when that starts.
 app-cooldown-title = 同期を一時停止しました
-app-cooldown-body = { $account } がメールサービスの上限に達しました。Nimbraは { $time } 後に自動的に再試行します。
+app-cooldown-body = { $account } がメールサービスの上限に達しました。Lookout Mailは { $time } 後に自動的に再試行します。
 
 ## For screen readers: the main window's panes.
 

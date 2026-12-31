@@ -49,7 +49,7 @@ color-rules-form = Φόρμα
 # ("Edit").
 color-rules-title-new = Νέος κανόνας χρώματος
 color-rules-title-edit = Επεξεργασία κανόνα χρώματος
-# The same words and signs as in Nimbra's search, like from:dana.
+# The same words and signs as in Lookout Mail's search, like from:dana.
 color-rules-search = Σύνταξη αναζήτησης
 # Over the conditions: mail has to meet every one of them.
 color-rules-all = Να ισχύουν όλα αυτά

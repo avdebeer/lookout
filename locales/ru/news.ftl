@@ -1,10 +1,10 @@
 # The newsletter question: shown by itself once (a minute into the third launch), and
-# again whenever it is opened from Settings › About › Get Nimbra news. "Nimbra" and
+# again whenever it is opened from Settings › About › Get Lookout Mail news. "Lookout Mail" and
 # "nimbra.me" stay as they are.
 
 news-overline = Один вопрос, всего один раз
 news-title = Хотите узнавать о новых функциях?
-news-body = Мы понимаем почту. Мы тоже живём во входящих, поэтому знаем, как быстро рассылка превращается в шум. Скажите «да», и мы будем писать, только когда в Nimbra появится что-то новое.
+news-body = Мы понимаем почту. Мы тоже живём во входящих, поэтому знаем, как быстро рассылка превращается в шум. Скажите «да», и мы будем писать, только когда в Lookout Mail появится что-то новое.
 news-promise-rare = Несколько писем в год, никаких еженедельных дайджестов
 news-promise-private = Не передаём и не продаём
 news-promise-leave = Отписаться можно в один клик из любого письма
@@ -22,5 +22,5 @@ news-failed = Не удалось связаться с nimbra.me. Провер�
 # After subscribing.
 news-done-overline = Вы подписаны
 news-done-title = Спасибо. Будем кратки.
-news-done-body = Ждите короткое письмо, когда в Nimbra появится что-то новое, а в промежутках ничего. В каждом есть ссылка для отписки.
+news-done-body = Ждите короткое письмо, когда в Lookout Mail появится что-то новое, а в промежутках ничего. В каждом есть ссылка для отписки.
 news-done = Готово

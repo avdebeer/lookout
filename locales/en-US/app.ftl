@@ -6,22 +6,22 @@ app-notice-view = View
 app-cancel = Cancel
 app-settings-window = Settings
 
-## Where Nimbra keeps sign-ins and mail on this computer.
+## Where Lookout Mail keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra could not read your sign-in from { -secrets }. Nothing was deleted and you are still signed in. Try again, and allow access if { $os ->
+app-keychain-refused = Lookout Mail could not read your sign-in from { -secrets }. Nothing was deleted and you are still signed in. Try again, and allow access if { $os ->
         [linux] your desktop
        *[other] { -os }
     } asks.
 app-keychain-waiting = { $os ->
         [linux] Your desktop
        *[other] { -os }
-    } may be asking for your password or for permission, perhaps behind another window. Nimbra carries on as soon as it has an answer.
-app-store-unavailable = Nimbra could not open what it keeps on this { -device }. Nothing was deleted. Allow { $os ->
+    } may be asking for your password or for permission, perhaps behind another window. Lookout Mail carries on as soon as it has an answer.
+app-store-unavailable = Lookout Mail could not open what it keeps on this { -device }. Nothing was deleted. Allow { $os ->
         [macos] Keychain
         [windows] Credential Manager
        *[linux] keyring
-    } access and reopen Nimbra.
-app-keyring-unavailable = Nimbra can’t keep or read your sign-in: the keyring didn’t start. Install or start one that offers the Secret Service, such as GNOME Keyring, KWallet or KeePassXC, then try again.
+    } access and reopen Lookout Mail.
+app-keyring-unavailable = Lookout Mail can’t keep or read your sign-in: the keyring didn’t start. Install or start one that offers the Secret Service, such as GNOME Keyring, KWallet or KeePassXC, then try again.
 
 ## Mailbox names, as titles.
 
@@ -59,7 +59,7 @@ app-view-deleted-items = Deleted Items
 app-view-search = Search
 # A label whose name is not known yet.
 app-view-label = Label
-# The label Nimbra keeps the blocked senders' mail under. On the server it stays "Blocked".
+# The label Lookout Mail keeps the blocked senders' mail under. On the server it stays "Blocked".
 app-view-blocked = Blocked
 
 ## Search fields.
@@ -76,7 +76,7 @@ app-list-changed = The list changed meanwhile, so nothing was done.
 app-other-sign-in-expired = The sign-in for { $whose } expired. Switch to it to connect again.
 app-another-sign-in-expired = The sign-in for another account expired. Switch to it to connect again.
 # Windows: a portable copy on a drive with no access lists (FAT, exFAT), shown once.
-app-portable-unguarded = Nimbra couldn’t keep its folders on this drive private to you. Other people who use this PC can open and change them.
+app-portable-unguarded = Lookout Mail couldn’t keep its folders on this drive private to you. Other people who use this PC can open and change them.
 app-microsoft-expired = Your Microsoft sign-in expired. Sign in again to continue.
 app-password-refused = The server stopped taking this account’s password. Sign in again to continue.
 app-token-refused = The server stopped taking this account’s API token. Sign in again to continue.
@@ -91,9 +91,9 @@ app-delete-forever-title = { $n ->
     }
 app-delete-forever-body = They are deleted from the server for good. This can’t be undone.
 app-delete-forever = Delete forever
-# An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
+# An assistant (Claude, Cursor…) connects to Lookout Mail for the first time. { $name } is the app.
 app-allow-assistant-title = Allow { $name }?
-app-allow-assistant-body = { $name } wants to use Nimbra’s assistant tools. It can only reach the accounts you turn on in Settings › Assistants MCP, and Nimbra asks you before anything is sent. Mail it reads goes to that assistant’s provider.
+app-allow-assistant-body = { $name } wants to use Lookout Mail’s assistant tools. It can only reach the accounts you turn on in Settings › Assistants MCP, and Lookout Mail asks you before anything is sent. Mail it reads goes to that assistant’s provider.
 app-allow-assistant = Allow
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Send for { $name }?
@@ -114,8 +114,8 @@ app-assistant-send-unknown = You have never written to { $people }.
 app-assistant-send-in = Sending in { $n } s
 app-assistant-sending = Sending for { $name }…
 app-assistant-unsent = Not sent. The draft is still in Drafts.
-# Edit was pressed on an assistant's message while another one is being written in Nimbra.
-app-assistant-edit-busy = Finish or close what is open in Nimbra first, then edit this message.
+# Edit was pressed on an assistant's message while another one is being written in Lookout Mail.
+app-assistant-edit-busy = Finish or close what is open in Lookout Mail first, then edit this message.
 # Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
 app-assistant-edit-changed = This draft changed in the meantime. Here it is as it is now, without the changes you made in the conversation.
 # In the command palette, while an assistant's question waits in its own window: goes to it.
@@ -152,7 +152,7 @@ app-assistant-setting-off = Off
 # An assistant asks to suggest changes to a draft the user wrote. { $name } is the assistant,
 # { $subject } the draft's subject, { $account } the address.
 app-assistant-suggest-title = Let { $name } suggest changes to this draft?
-app-assistant-suggest-body = { $name } wants to suggest changes to “{ $subject }” in { $account }. You accept or reject them in the message. Until you quit Nimbra, it can read what you type in this draft and suggest again.
+app-assistant-suggest-body = { $name } wants to suggest changes to “{ $subject }” in { $account }. You accept or reject them in the message. Until you quit Lookout Mail, it can read what you type in this draft and suggest again.
 app-assistant-settings-title = { $n ->
         [one] Let { $name } change a setting?
        *[other] Let { $name } change { $n } settings?
@@ -172,7 +172,7 @@ app-assistant-settings-shortcut = Shortcut: { $action }
 app-assistant-settings-hide-sidebar = Hide sidebar
 app-assistant-settings-hidden-mailboxes = Hidden mailboxes
 app-full-access-title = One more permission
-app-full-access-body = Deleting permanently needs Google’s full mail access, which Nimbra does not ask for until it is needed. Google opens in your browser to allow it; nothing is deleted until you do.
+app-full-access-body = Deleting permanently needs Google’s full mail access, which Lookout Mail does not ask for until it is needed. Google opens in your browser to allow it; nothing is deleted until you do.
 app-full-access-continue = Continue in browser
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -219,7 +219,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Sign in again
 app-status-sign-in = Sign in
-app-status-microsoft-ended = Microsoft ended this account’s sign-in. Nimbra opens Microsoft in your browser to sign in again.
+app-status-microsoft-ended = Microsoft ended this account’s sign-in. Lookout Mail opens Microsoft in your browser to sign in again.
 app-status-waiting-microsoft = Waiting for Microsoft
 app-status-waiting-google = Waiting for Google
 app-status-finish-in-browser = Finish signing in in your browser, then come back here.
@@ -230,7 +230,7 @@ app-status-own-servers = The mail server stopped taking this account’s passwor
 app-status-connect = Connect your inbox
 app-status-first-gmail = Add Gmail with an app password from your Google Account, or any other address. Your mail stays on this { -device }, encrypted.
 app-status-add-gmail = Add Gmail
-app-status-google = Nimbra opens Google in your browser to sign in. It can read and archive your mail, and send what you write. Deleting mail forever asks Google for your permission first.
+app-status-google = Lookout Mail opens Google in your browser to sign in. It can read and archive your mail, and send what you write. Deleting mail forever asks Google for your permission first.
 app-status-connect-gmail = Connect Gmail
 app-status-failed = Something went wrong
 app-status-try-again = Try again
@@ -241,7 +241,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Fetching your inbox
 app-status-few-seconds = This takes a few seconds.
-app-welcome-private = Nimbra signs in with your provider. Your mail stays on this { -device }, encrypted.
+app-welcome-private = Lookout Mail signs in with your provider. Your mail stays on this { -device }, encrypted.
 app-status-other-address = Use another address
 app-google-before = Signed in with Google before?
 app-use-google-sign-in = Use Google sign-in
@@ -263,7 +263,7 @@ app-mailbox-back-from-snooze = Back from snooze
 # An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }: last updated { $time }
-# The same, when it has not answered since Nimbra started.
+# The same, when it has not answered since Lookout Mail started.
 app-mailbox-not-checked = { $account }: could not be checked for new mail
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = The draft was not deleted: { $error }
@@ -283,8 +283,8 @@ app-diagnostics-body =
 
 app-contacts-about = Suggests addresses, finds people in search and shows their photos, from the contacts on this Mac. Nothing is sent anywhere.
 app-contacts-restricted = Apple Contacts is not available on this Mac.
-app-contacts-denied = Nimbra is not allowed to read your contacts. You can allow it in System Settings.
-app-contacts-not-asked = Nimbra needs your permission to read your contacts.
+app-contacts-denied = Lookout Mail is not allowed to read your contacts. You can allow it in System Settings.
+app-contacts-not-asked = Lookout Mail needs your permission to read your contacts.
 app-contacts-waiting = Waiting for macOS to ask you for access.
 app-contacts-not-read = Your contacts could not be read.
 app-contacts-reading = Reading your contacts.
@@ -322,7 +322,7 @@ app-kept-paused-offline = You’re offline
 app-kept-paused-signed-out = Signed out. Sign in again to continue
 app-kept-paused-slow-down = The server asked to slow down
 app-kept-paused-no-answer = The server isn’t responding
-# Gmail limits how much an account downloads a day: Nimbra waits for room again.
+# Gmail limits how much an account downloads a day: Lookout Mail waits for room again.
 app-kept-paused-daily-limit = Daily download limit reached
 # One of those, and when it tries again today. { $why } is one of them; { $time } is a
 # time of day ("12:10 PM").
@@ -338,8 +338,8 @@ app-downloads = Downloads
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = The mail server is taking a while to answer: a large mailbox can take some minutes the first time. Nimbra keeps trying by itself; nothing is needed from you.
-app-loading-rate-limited = The mail service asked Nimbra to slow down for a moment. It keeps trying by itself; nothing is needed from you.
+app-loading-slow = The mail server is taking a while to answer: a large mailbox can take some minutes the first time. Lookout Mail keeps trying by itself; nothing is needed from you.
+app-loading-rate-limited = The mail service asked Lookout Mail to slow down for a moment. It keeps trying by itself; nothing is needed from you.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
@@ -351,7 +351,7 @@ app-cooldown-left = Retrying in { $time }
 app-cooldown-now = Retrying…
 # The card's title, and the notification when that starts.
 app-cooldown-title = Sync paused
-app-cooldown-body = { $account } reached its mail service's limit. Nimbra retries by itself in { $time }.
+app-cooldown-body = { $account } reached its mail service's limit. Lookout Mail retries by itself in { $time }.
 
 ## For screen readers: the main window's panes.
 

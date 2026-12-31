@@ -62,7 +62,7 @@ compose-status-signed-out = Hyni përsëri për të dërguar.
 compose-status-drop = Lëshoni skedarët këtu për t’i bashkëngjitur.
 compose-discard-draft = Hidh skicën
 compose-send-later = Dërgo më vonë
-compose-send-later-tip = Dërgohet nga ky { -device } kur Nimbra është e hapur
+compose-send-later-tip = Dërgohet nga ky { -device } kur Lookout Mail është e hapur
 compose-send = Dërgo
 
 # Asked when a composer with something written is closed.

@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = 표시된 메일함
 subscriptions-picked = { $n }개 선택됨
 subscriptions-pick-none = 모두 선택 해제
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails = { $n }통
 subscriptions-opened = { $n }통 중 { $opened }통 열어봄
 subscriptions-marked-read = { $n }통 중 { $read }통 읽음 표시됨
@@ -60,8 +60,8 @@ subscriptions-watch = 3일 후에도 메일을 보내는 발신자는 다시 맨
 subscriptions-why-page = 웹사이트에서만 취소할 수 있음
 subscriptions-why-email = 이메일로만 취소할 수 있음
 subscriptions-why-refused = 자동 요청을 거부함
-subscriptions-why-unreached = Nimbra가 연결하지 못함
-subscriptions-why-unsure = 답변 전에 Nimbra가 종료됨
+subscriptions-why-unreached = Lookout Mail가 연결하지 못함
+subscriptions-why-unsure = 답변 전에 Lookout Mail가 종료됨
 subscriptions-why-still-writes = 구독 취소 후에도 메일을 보냄
 subscriptions-opened-page = 페이지를 열었습니다. 완료했나요?
 subscriptions-opened-email = 이메일을 준비했습니다. 보냈나요?
