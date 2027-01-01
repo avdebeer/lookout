@@ -1165,6 +1165,7 @@ impl Nimbra {
 
     /// Clears everything that belongs to the account shown, and makes `id` the account shown.
     pub(super) fn reset_account(&mut self, id: String, cx: &mut Context<Self>) {
+        self.lookout_filter = None;
         self.close_menu_window(cx);
         self.close_undo(cx);
         // What is being written is saved to its account's Drafts.
@@ -2933,6 +2934,10 @@ pub(super) fn stored_connection(
     microsoft: Option<&crate::microsoft::Config>,
     split: bool,
 ) -> anyhow::Result<Option<Arc<mail::Client>>> {
+    if super::pop3::is_pop(&account.id) {
+        return Ok(crate::servers::stored_password(&account.id)?
+            .and_then(|pw| super::pop3::client(account, pw)));
+    }
     let connection = match account.kind() {
         AccountKind::Jmap => {
             nimbra_core::accounts::jmap_connection(account, crate::jmap::stored_token(&account.id)?)

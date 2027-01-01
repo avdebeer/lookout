@@ -20,8 +20,9 @@ const MAX: usize = 128 * 1024 * 1024;
 const IDLE: Duration = Duration::from_secs(1800);
 type Action = (String, Vec<u8>, oneshot::Sender<bool>);
 type Book = Vec<nimbra_core::system_contacts::Match>;
-static CONTACTS: RwLock<Book> = RwLock::new(Vec::new());
-pub(super) fn matches(q: &str) -> Book {
+include!("lookout_profiles.rs");
+static CONTACTS: RwLock<Option<(String, String, Book)>> = RwLock::new(None);
+pub(super) fn matches(q: &str, space: &str) -> Book {
     let q = q.to_lowercase();
     if q.is_empty() {
         return vec![];
@@ -29,7 +30,10 @@ pub(super) fn matches(q: &str) -> Book {
     CONTACTS
         .read()
         .unwrap()
-        .iter()
+        .as_ref()
+        .filter(|(s, _, _)| s == space)
+        .into_iter()
+        .flat_map(|(_, _, b)| b.iter())
         .filter(|m| {
             m.person.address.to_lowercase().contains(&q)
                 || m.person.name.to_lowercase().contains(&q)
@@ -45,16 +49,18 @@ struct WindowData {
     local: Vec<std::path::PathBuf>,
     tx: mpsc::UnboundedSender<Action>,
     pending: Option<(Url, String, String)>,
-    bound: Option<u64>,
+    bound: Option<Session>,
+    login_space: String,
 }
 #[derive(Clone)]
 struct Session {
     base: Url,
     auth: String,
     uid: String,
-    epoch: u64,
+    id: String,
+    space: String,
 }
-static LOGIN: Mutex<Option<Session>> = Mutex::new(None);
+
 type Reply = (u16, Vec<u8>);
 fn ok(value: V) -> Result<Reply> {
     Ok((200, serde_json::to_vec(&value)?))
@@ -81,7 +87,7 @@ fn remote(method: &str, url: &str, headers: &[(&str, &str)], bytes: &[u8]) -> Re
     let mut b = ureq::http::Request::builder()
         .uri(url)
         .method(method)
-        .header("User-Agent", "Lookout Mail/1.0");
+        .header("User-Agent", "Lookout Mail/1.1");
     for (k, v) in headers {
         b = b.header(*k, *v);
     }
@@ -182,11 +188,20 @@ impl WindowData {
                 v.as_object_mut().unwrap().remove("key");
                 v["default"] = json!(std::env::var("LOOKOUT_NEXTCLOUD_URL").unwrap_or_default());
                 v["providers"] = json!(providers());
-                let session = LOGIN.lock().unwrap().clone();
-                if let Some(s) = session {
-                    self.bound = Some(s.epoch);
-                    v["uid"] = json!(s.uid);
-                    v["base"] = json!(s.base.as_str());
+                v["registry"] = self.profiles()?;
+                if !self.management()
+                    && let Some(p) = v["registry"]["profiles"].as_array().and_then(|a| {
+                        a.iter()
+                            .find(|p| self.bound.as_ref().is_some_and(|b| p["id"] == b.id))
+                            .or_else(|| a.first())
+                    })
+                {
+                    let id = field(p, "id")?.to_owned();
+                    if let Ok(account) = self.bind(&id) {
+                        v["uid"] = account["uid"].clone();
+                        v["base"] = account["base"].clone();
+                        v["id"] = account["id"].clone();
+                    }
                 }
                 return ok(v);
             }
@@ -194,9 +209,11 @@ impl WindowData {
                 let v = input()?;
                 let base = crate::nextcloud::server(field(&v, "base")?)
                     .context("Enter an HTTPS Nextcloud address")?;
+                self.login_space = v["space"].as_str().unwrap_or(self.space()).to_string();
                 ensure!(
-                    LOGIN.lock().unwrap().is_none(),
-                    "Disconnect the existing account first"
+                    self.valid_space(&self.login_space)
+                        && (self.meta["manage"] == "accounts" || self.login_space == self.space()),
+                    "Invalid Space"
                 );
                 let spec = require_json(remote(
                     "POST",
@@ -253,17 +270,40 @@ impl WindowData {
                     &[],
                 )?)?;
                 let uid = field(&profile["ocs"]["data"], "id")?.to_owned();
-                let epoch = getrandom::u64().map_err(std::io::Error::other)?;
-                let mut guard = LOGIN.lock().unwrap();
-                ensure!(guard.is_none(), "Another window connected first");
-                *guard = Some(Session {
-                    base: base.clone(),
+                let id = format!("c10d{}", mail::new_account_id()?);
+                let space = self.login_space.clone();
+                let profile = Profile {
+                    id: id.clone(),
+                    space: space.clone(),
+                    base: base.to_string(),
                     uid: uid.clone(),
+                };
+                crate::servers::store_password(
+                    &id,
+                    &json!({"uid":uid,"base":base.as_str(),"auth":auth}).to_string(),
+                )?;
+                if let Err(e) = change(|d| {
+                    ensure!(
+                        !d.profiles
+                            .iter()
+                            .any(|p| p.base == profile.base && p.uid == uid),
+                        "Already connected. Select the existing account."
+                    );
+                    d.profiles.push(profile);
+                    Ok(())
+                }) {
+                    crate::servers::forget_password(&id);
+                    return Err(e);
+                }
+                self.bound = Some(Session {
+                    id: id.clone(),
+                    space,
+                    uid: uid.clone(),
+                    base: base.clone(),
                     auth,
-                    epoch,
                 });
-                self.bound = Some(epoch);
-                let result = ok(json!({"uid":uid,"base":base.as_str()}));
+                let result =
+                    ok(json!({"uid":uid,"base":base.as_str(),"id":id,"registry":self.profiles()?}));
                 self.pending = None;
                 return result;
             }
@@ -297,12 +337,36 @@ impl WindowData {
             "/billing" => return billing(input()?),
             _ => {}
         }
-        let s = LOGIN
-            .lock()
-            .unwrap()
-            .clone()
-            .filter(|x| Some(x.epoch) == self.bound)
-            .context("Sign in again")?;
+        match route {
+            "/select" => return ok(self.bind(field(&input()?, "id")?)?),
+            "/labels" => return self.label_update(input()?),
+            "/move" if self.meta["manage"] == "accounts" => {
+                let v = input()?;
+                let id = field(&v, "id")?;
+                let space = field(&v, "space")?;
+                ensure!(self.valid_space(space), "Invalid Space");
+                change(|d| {
+                    d.profiles
+                        .iter_mut()
+                        .find(|p| p.id == id)
+                        .context("Account removed")?
+                        .space = space.into();
+                    Ok(())
+                })?;
+                *CONTACTS.write().unwrap() = None;
+                self.bound = None;
+                return ok(self.profiles()?);
+            }
+            _ => {}
+        }
+        let s = self.bound.clone().context("Choose a Nextcloud account")?;
+        ensure!(
+            data(|d| d.profiles.iter().any(|p| p.id == s.id
+                && p.space == s.space
+                && p.uid == s.uid
+                && p.base == s.base.as_str()))?,
+            "Account changed. Reopen this workspace."
+        );
         match route {
             "/logout" => {
                 let code = remote(
@@ -313,8 +377,13 @@ impl WindowData {
                 )
                 .map(|r| r.0)
                 .unwrap_or(0);
-                *LOGIN.lock().unwrap() = None;
-                CONTACTS.write().unwrap().clear();
+                change(|d| {
+                    d.profiles.retain(|p| p.id != s.id);
+                    Ok(())
+                })?;
+                crate::servers::forget_password(&s.id);
+                self.bound = None;
+                *CONTACTS.write().unwrap() = None;
                 return ok(json!({"revoked":(200..300).contains(&code)}));
             }
             "/contacts" => {
@@ -341,7 +410,7 @@ impl WindowData {
                         });
                     }
                 }
-                *CONTACTS.write().unwrap() = book;
+                *CONTACTS.write().unwrap() = Some((s.space, s.id, book));
                 return ok(json!(true));
             }
             "/cloud" => {
@@ -546,7 +615,13 @@ impl Nimbra {
         paths: Vec<std::path::PathBuf>,
         cx: &mut Context<Self>,
     ) {
-        if let Err(e) = self.cloud_open(at, paths, cx) {
+        if let Err(e) = self.cloud_open(at, paths, None, cx) {
+            self.say_failure(e.to_string());
+            cx.notify()
+        }
+    }
+    pub(super) fn manage_lookout(&mut self, section: &str, cx: &mut Context<Self>) {
+        if let Err(e) = self.cloud_open(None, vec![], Some(section), cx) {
             self.say_failure(e.to_string());
             cx.notify()
         }
@@ -555,11 +630,12 @@ impl Nimbra {
         &mut self,
         at: Option<usize>,
         local: Vec<std::path::PathBuf>,
+        manage: Option<&str>,
         cx: &mut Context<Self>,
     ) -> Result<()> {
         let mut client = None;
         let mut attachments = vec![];
-        let draft = if at.is_none() {
+        let draft = if at.is_none() && manage.is_none() {
             self.compose.as_ref().map(|c| c.serial)
         } else {
             None
@@ -585,6 +661,15 @@ impl Nimbra {
             attachments = h.attachments;
             names.extend(attachments.iter().map(|a| mail::safe_file_name(&a.name)));
             meta = json!({"key":h.key,"mid":h.message_id,"link":crate::links::message_link(&h.message_id),"subject":m.shown_subject().to_string(),"body":body,"from":h.from.name,"email":h.from.address,"sources":names,"draft":false});
+            meta["thread"] = json!(key(&m, &self.account_id));
+        } else if let Some(section) = manage {
+            meta["manage"] = json!(section);
+            if section == "labels"
+                && let Some(m) = self.open_mail()
+            {
+                meta["thread"] = json!(key(&m, &self.account_id));
+                meta["subject"] = json!(m.subject)
+            }
         } else if let Some(c) = &self.compose {
             meta["subject"] = json!(c.subject.read(cx).text());
             meta["body"] = json!(c.typed(cx));
@@ -596,6 +681,17 @@ impl Nimbra {
             );
             meta["oversize"] = json!(!local.is_empty());
         }
+        meta["space"] = json!(self.settings.active_space_id());
+        let mut spaces = self
+            .settings
+            .spaces
+            .iter()
+            .map(|s| json!({"id":s.id,"name":s.name}))
+            .collect::<Vec<_>>();
+        if spaces.is_empty() {
+            spaces.push(json!({"id":"","name":"Default"}))
+        }
+        meta["spaces"] = json!(spaces);
         let listener = tiny_http::Server::http("127.0.0.1:0")
             .map_err(|_| anyhow::anyhow!("Cannot open the local workspace"))?;
         let host = listener.server_addr().to_ip().unwrap().to_string();
@@ -613,6 +709,7 @@ impl Nimbra {
             tx,
             pending: None,
             bound: None,
+            login_space: String::new(),
         };
         std::thread::Builder::new()
             .name("lookout-workspace".into())
@@ -621,6 +718,12 @@ impl Nimbra {
             while let Some((action, bytes, ack)) = rx.next().await {
                 let result = this
                     .update(cx, |this, cx| {
+                        if action == "refresh" {
+                            this.lookout_filter = None;
+                            this.list_changed(cx);
+                            cx.notify();
+                            return true;
+                        }
                         let Some(serial) = draft else { return false };
                         this.on_serial(serial, cx, |this, cx| {
                             let Some(c) = this.compose.as_mut() else {

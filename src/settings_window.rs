@@ -4706,6 +4706,24 @@ impl SettingsWindow {
             "settings-account-add",
             keywords = ["gmail", "imap", "jmap", "sign in"]
         );
+        rows.insert(
+            0,
+            button(
+                t,
+                ButtonKind::Secondary,
+                "Nextcloud accounts & Spaces",
+                None,
+            )
+            .id("cloud-accounts")
+            .a11y_button("Nextcloud accounts & Spaces")
+            .stop(self.stops.get("cloud-accounts", cx), t)
+            .press_soft()
+            .on_click(cx.listener(|this, _, _, cx| {
+                this.owner
+                    .update(cx, |n, cx| n.manage_lookout("accounts", cx))
+            }))
+            .into_any_element(),
+        );
         let actions = div().flex().gap(dp(8.)).when(can_add, |d| {
             d.child(
                 button(t, ButtonKind::Secondary, &add.label(), None)
@@ -13417,6 +13435,18 @@ enum Provider {
 
 /// The account's provider, and the words for its tooltip.
 fn provider_of(account: &crate::settings::AccountRef) -> (Provider, String) {
+    if super::pop3::is_pop(&account.id) {
+        return (
+            Provider::Other,
+            format!(
+                "POP3 · {}",
+                account
+                    .servers
+                    .as_ref()
+                    .map_or("", |s| s.imap.host.as_str())
+            ),
+        );
+    }
     if let Some(server) = &account.jmap {
         return (Provider::Other, jmap_provider(server).into());
     }

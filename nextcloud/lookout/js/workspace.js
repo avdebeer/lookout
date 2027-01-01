@@ -40,7 +40,9 @@
     root.innerHTML = `<div class="lo-page"><header><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffcc57" d="M3 6l13 3v4L3 16zm34 0-13 3v4l13 3zM16 6l4-4 4 4zm2 2h4l2 10h-8z"/><path fill="white" d="M3 19h34L20 30zm0 3 17 11 17-11v15H3z"/></svg><div class="grow"><h1>Lookout Mail</h1><small id="lo-user">Nextcloud workspace</small></div><a id="lo-approve" target="_blank" rel="noreferrer" hidden>Approve sign-in ↗</a>${btn('logout','Disconnect')}</header>
 <div id="lo-status" class="lo-status" role="status">Opening workspace…</div>
 <div class="lo-grid"><nav aria-label="Nextcloud applications">${Object.entries(tabs).map(([k,v])=>btn('tab-'+k,v)).join('')}</nav><div>
-<article id="lo-connect" hidden><h2>Connect to Nextcloud</h2>${line(field('base','Nextcloud server','url'),btn('login','Sign in',true))}<p>Enter the HTTPS address including any installation subfolder. Approve the connection in your browser. Lookout keeps the app password in memory.</p></article>
+<article hidden id="lo-profiles"><h2>Nextcloud accounts</h2><p id="lo-spaceNote"></p><div id="lo-accountList"></div>${line(select('space','Space'),btn('addCloud','Add Nextcloud account'))}</article>
+<article hidden id="lo-tags"><h2>Local labels</h2><p id="lo-which"></p><div id="lo-tagList"></div>${line(field('newTag','New label'),btn('addTag','Add label'))}</article>
+<article id="lo-connect" hidden><h2>Connect to Nextcloud</h2>${line(field('base','Nextcloud server','url'),btn('login','Sign in',true))}<p>Enter the HTTPS address including any installation subfolder. Approve the connection in your browser. Lookout stores app passwords in your operating system credential store.</p></article>
 <details id="lo-context"><summary id="lo-summary">Message details</summary>
 ${field('subject','Subject')+line(field('sender','Sender'),field('email','Sender email','email'))+area('body','Message text',5)}
 ${line(field('sourcefile','Choose a local file','file'),select('source','File to use'))}
@@ -164,6 +166,60 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       $('user').textContent = uid ? uid + ' · ' + new URL(base).host : 'Nextcloud workspace'
     }
     session(ctx)
+    function draw(registry) {
+      if (!native || !registry) return
+      const manage = ctx.manage === 'accounts'
+      $('profiles').hidden = ctx.manage === 'labels'
+      $('space').parentElement.hidden = !manage
+      const spaceName = id => ctx.spaces.find(s => s.id === id)?.name || 'Unassigned'
+      $('spaceNote').textContent = manage ? 'Choose the destination Space before adding or moving an account. Create Spaces and assign mail in Settings → Spaces.' : 'Space · ' + spaceName(ctx.space)
+      clear('accountList')
+      for (const p of registry.profiles) {
+        const active = p.id === ctx.id
+        const item = row('accountList', p.uid + ' · ' + p.base + ' · ' + spaceName(p.space))
+        if (manage) {
+          item.append(button('Move to selected Space', async () => {
+            draw(await api('move',{id:p.id,space:val('space')}))
+            return 'Account moved. Reopen the workspace in its new Space.'
+          }),button('Disconnect',async () => {
+            if(!confirm('Disconnect '+p.uid+' from '+p.base+'?'))return
+            await api('select',{id:p.id})
+            const result=await api('logout')
+            item.remove()
+            return result.revoked?'Disconnected.':'Removed locally. Revoke the app password in Nextcloud.'
+          }))
+        } else if (!active) item.append(button('Use account', async () => {
+          if (!confirm('Switch accounts and reset this workspace? Unsaved edits will be lost.')) return
+          await api('select',{id:p.id})
+          history.replaceState(null,'',location.pathname+'#'+secret)
+          location.reload()
+        }))
+      }
+      $('tags').hidden = ctx.manage !== 'labels' && !ctx.thread
+      $('which').textContent = ctx.thread ? 'Apply labels to '+ctx.subject : 'Open a message first to apply a label. Changes here affect this device only.'
+      clear('tagList')
+      for(const name of registry.labels){
+        const item = row('tagList',name)
+        const update = async (action,value=name) => draw(await api('labels',{action,old:name,name:value}))
+        if(ctx.thread)item.append(button(registry.assigned?.includes(name)?'Remove from message':'Apply',()=>update('toggle')))
+        item.append(button('Rename',()=>{const value=prompt('New label name',name);if(value)return update('rename',value)}),
+          button('Delete',()=>{if(confirm('Delete '+name+' from all local messages?'))return update('delete')}))
+      }
+    }
+    if(native && ctx.registry){
+      options('space',ctx.spaces.map(s=>[s.id,s.name]))
+      set('space',ctx.space)
+      on('addTag',async()=>{draw(await api('labels',{action:'add',name:val('newTag')}));set('newTag','')})
+      on('addCloud',()=>{$('connect').hidden=false;$('base').focus()})
+      draw(ctx.registry)
+      if(ctx.manage){
+        root.querySelector('nav').hidden=true
+        root.querySelector('.lo-grid').style.gridTemplateColumns='1fr'
+        $('context').hidden=true
+        $('logout').hidden=true
+        $('connect').hidden=ctx.manage==='labels'
+      }
+    }
 
     function tab(k) {
       for (let id in tabs) {
@@ -172,7 +228,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       }
     }
     for (const id in tabs) $('tab-' + id).onclick = () => tab(id)
-    tab('files')
+    tab(ctx.manage?'manage':'files')
     set('base', ctx.default || 'https://')
     for (const [key, v] of Object.entries({
         subject: ctx.subject,
@@ -217,7 +273,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
     on('regular', () => draft('ordinary', ''))
     on('login', async () => {
       const entry = await api('start', {
-        base: val('base')
+        base: val('base'), space: ctx.manage ? val('space') : ctx.space
       })
       const link = $('approve');
       link.href = safeURL(entry.login);
@@ -228,7 +284,9 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         await wait(2000);
         const s = await api('poll');
         if (!s.waiting) {
-          session(s);
+          if(ctx.manage){draw(s.registry);$('connect').hidden=true}
+          else if(ctx.uid){history.replaceState(null,'',location.pathname+'#'+secret);location.reload()}
+          else {session(s);ctx.id=s.id;ctx.uid=s.uid;draw(s.registry)}
           link.hidden = true;
           return 'Connected. Select an app to get started.'
         }

@@ -7,6 +7,9 @@ BASE='https://cloud.test/group/'
 card='BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Ada\r\nEMAIL:ada@example.org\r\nCATEGORIES:Team\r\nEND:VCARD'
 ical='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:{0}\r\nUID:test\r\nDTSTAMP:20261231T100000Z\r\nDTSTART:20270101T110000Z\r\nSUMMARY:Check in\r\nATTENDEE;PARTSTAT=NEEDS-ACTION:mailto:me@example.org\r\nEND:{0}\r\nEND:VCALENDAR'
 calls=[]
+profiles=[{'space':'work','id':'one','uid':'alice','base':BASE},{'space':'home','id':'two','uid':'bob','base':BASE}]
+registry={'profiles':profiles,'labels':['Personal','Business','Meeting','Accounting'],'assigned':[]}
+mode=None
 def dav(rows):
  return '<d:multistatus xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav" xmlns:a="urn:ietf:params:xml:ns:carddav">'+''.join('<d:response><d:href>/group/remote.php/dav/'+p+'</d:href><d:propstat><d:prop><d:getetag>"v1"</d:getetag>'+s+'</d:prop></d:propstat></d:response>' for p,s in rows)+'</d:multistatus>'
 def route(r):
@@ -22,6 +25,18 @@ def route(r):
   assert q.headers['x-lookout']=='example'
   path=q.headers.get('x-path',f);method=q.headers.get('x-method',q.method)
  calls.append((method,path,data,q.headers))
+ if path=='context' and mode:
+  return r.fulfill(json={'manage':mode,'thread':'thread1','subject':'Example','space':'work','spaces':[{'id':'work','name':'Work'},{'id':'home','name':'Home'}],'registry':registry,'sources':[]})
+ if path=='move':
+  args=json.loads(data)
+  next(p for p in profiles if p['id']==args['id'])['space']=args['space']
+  return r.fulfill(json=registry)
+ if path=='labels':
+  args=json.loads(data)
+  if args['action']=='add': registry['labels'].append(args['name'])
+  if args['action']=='toggle':registry['assigned'].append(args['name'])
+  if args['action']=='delete':registry['labels'].remove(args['name'])
+  return r.fulfill(json=registry)
  if path=='context':return r.fulfill(json={'subject':'Quarterly accounts','body':'Invoice data','email':'ada@example.org','from':'Ada','draft':True,'mid':'123','link':'lookout-mail://message/123','sources':['Mail.eml','Item.pdf','Invite.ics'],'uid':'me','base':BASE,'providers':['Ollama','Gemini']})
  if path=='source' and json.loads(data)['index']==2:return r.fulfill(body=ical.format('VEVENT').replace('VERSION:2.0','VERSION:2.0\r\nMETHOD:REQUEST').replace('UID:test','UID:test\r\nORGANIZER:mailto:ada@example.org'))
  if path=='source':return r.fulfill(body=b'example bytes')
@@ -78,6 +93,15 @@ with sync_playwright() as pw:
  assert el('insert').is_visible() and el('copy').is_visible()
  click('customer')
  assert not errors,errors
+ mode='accounts'
+ page.goto('about:blank');page.goto('http://127.0.0.1:8089/#example')
+ el('space').select_option('home')
+ action('accountList','Move to selected Space')
+ assert profiles[0]['space']=='home'
+ mode='labels'
+ page.goto('about:blank');page.goto('http://127.0.0.1:8089/#example')
+ el('newTag').fill('House');click('addTag');action('tagList','Apply');action('tagList','Delete')
+ assert registry['assigned']==['Personal'] and 'Personal' not in registry['labels'] and 'House' in registry['labels']
  print(len(calls),'desktop requests checked')
  page.route(BASE+'app',lambda r:r.fulfill(content_type='text/html',body='<div id="lookout" data-uid="me" data-base="'+BASE+'"></div>'))
  page.goto(BASE+'app');page.add_script_tag(path=str(APP/'js/ical.js'));page.add_script_tag(path=str(APP/'js/workspace.js'))

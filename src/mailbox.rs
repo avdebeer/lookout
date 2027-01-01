@@ -320,6 +320,10 @@ impl Nimbra {
     }
 
     fn switch_mailbox(&mut self, view: View, now: bool, cx: &mut Context<Self>) {
+        if self.lookout_filter.take().is_some() {
+            self.list_changed(cx);
+            cx.notify();
+        }
         if view.is_every() {
             self.leave_unconnected(cx);
         }

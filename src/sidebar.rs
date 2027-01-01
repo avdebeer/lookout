@@ -2512,6 +2512,7 @@ impl Nimbra {
                 ))
             })
             .children(split_hidden)
+            .when(!demo, |d| d.child(self.lookout_sidebar(t, cx)))
             // The first smart mailbox is made here; then they have a section, with its own +.
             .child(
                 div()

@@ -38,6 +38,8 @@ use message_window::MessageWindow;
 
 #[path = "cloud_bridge.rs"]
 mod cloud_bridge;
+#[path = "pop3.rs"]
+mod pop3;
 #[path = "raw_source.rs"]
 mod raw_source;
 
@@ -1369,6 +1371,7 @@ pub struct Nimbra {
     space_lists: HashMap<String, spaces::SpaceLists>,
     /// The sample mail shows Spaces (`NIMBRA_SPACES`, for screenshots of them).
     sample_spaces: bool,
+    lookout_filter: Option<String>,
     /// Where each sample Space not shown was left, by Space id (`spaces::SampleSpace`).
     sample_spaces_left: HashMap<String, spaces::SampleSpace>,
     /// The sample's mail arriving over time, with its Spaces only (`sample_spaces.rs`).
@@ -2773,7 +2776,14 @@ impl Nimbra {
         let (mail_views, mail_events) = crate::mail_views::MailViews::new();
         let (print_events, print_incoming) = futures::channel::mpsc::unbounded();
         let (wake_pictures, pictures_noted) = futures::channel::mpsc::unbounded();
-        let mut settings = crate::settings::load();
+        let (mut settings, existing) = crate::settings::load_checked();
+        if !existing
+            || (settings.accounts.is_empty()
+                && settings.keep_mail == nimbra_core::mailstore::Window::OneYear
+                && !cloud_bridge::retention_chosen())
+        {
+            settings.keep_mail = nimbra_core::mailstore::Window::Everything;
+        }
         // A switch to JMAP that a quit or crash cut short: the account it left behind goes.
         if !sample {
             add_account::finish_interrupted_switch(&settings);
@@ -2827,13 +2837,8 @@ impl Nimbra {
                 settings.switch_space(&id);
             }
         }
-        // Without Google's sign-in set up, an account with its own servers still opens: the
-        // sample mail is only for when there is nothing else to show.
-        let demo = sample
-            || (config.is_none()
-                && !settings
-                    .on_accounts()
-                    .any(|a| a.kind() != AccountKind::Gmail));
+        // Fixtures are opt-in, including when OAuth has not been configured.
+        let demo = sample || cfg!(test);
         // With its Spaces, each sample account has an inbox of its own.
         let mails = match (demo, sample_spaces) {
             (true, true) => crate::data::sample_accounts::inboxes(),
@@ -3234,6 +3239,7 @@ impl Nimbra {
             space_places: HashMap::new(),
             space_lists: HashMap::new(),
             sample_spaces,
+            lookout_filter: None,
             sample_spaces_left: HashMap::new(),
             sample_arrivals: None,
             space_rows_stale: false,
@@ -5655,6 +5661,12 @@ impl Nimbra {
     }
 
     fn shows(&self, i: usize, demo_query: &str) -> bool {
+        if self.mailbox.base() == View::Inbox
+            && let Some(filter) = &self.lookout_filter
+            && !self.lookout_matches(i, filter)
+        {
+            return false;
+        }
         // With its Spaces, each sample account's rows are its own.
         if self.is_demo() && !self.sample_listed_here(i) {
             return false;
@@ -6247,7 +6259,7 @@ impl Nimbra {
                 Status::SignedOut if first_gmail => (
                     t!("app-status-connect"),
                     t!("app-status-first-gmail"),
-                    Some(t!("app-status-add-gmail")),
+                    Some(t!("settings-account-add")),
                 ),
                 Status::SignedOut => (
                     t!("app-status-connect"),
@@ -6327,7 +6339,7 @@ impl Nimbra {
                             if matches!(this.status, Status::Failed(_)) {
                                 this.try_again(cx);
                             } else if first_gmail && this.status == Status::SignedOut {
-                                this.open_account_sheet_for_gmail(cx);
+                                this.open_account_sheet_for_address(cx);
                             } else {
                                 this.sign_in(cx);
                             }
@@ -6341,16 +6353,28 @@ impl Nimbra {
                         button(
                             t,
                             ButtonKind::Secondary,
-                            &t!("app-status-other-address"),
+                            &if first_gmail {
+                                t!("app-status-add-gmail")
+                            } else {
+                                t!("app-status-other-address")
+                            },
                             None,
                         )
                         .when(stacked, |d| d.justify_center())
                         .id("status-other")
-                        .a11y_button(t!("app-status-other-address"))
+                        .a11y_button(if first_gmail {
+                            t!("app-status-add-gmail")
+                        } else {
+                            t!("app-status-other-address")
+                        })
                         .press_soft()
-                        .on_click(
-                            cx.listener(|this, _, _, cx| this.open_account_sheet_for_address(cx)),
-                        ),
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            if first_gmail {
+                                this.open_account_sheet_for_gmail(cx)
+                            } else {
+                                this.open_account_sheet_for_address(cx)
+                            }
+                        })),
                     )
                 })
                 .into_any_element()

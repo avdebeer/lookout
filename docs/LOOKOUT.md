@@ -1,8 +1,27 @@
-# Lookout Mail 1.0.0 preview
+# Lookout Mail 1.1.0 preview
 
 ## First launch
 
 Use a test account while evaluating this build. Lookout Mail uses its own desktop folders and does not migrate Nimbra data. Do not point either app at the other's store. The shared mail engine still has upstream naming and credential handling, so use a separate operating system test profile for side-by-side testing with real accounts. The preview does not include private Google or Microsoft OAuth client credentials. Use a supported IMAP account for initial testing.
+
+## Accounts and Spaces
+
+Start with **Settings → Accounts → Add account**. Repeat for each mailbox. For a custom domain choose Another address and Manual setup. The protocol selector offers IMAP, JMAP and POP3. Enter the provider's actual incoming host, outgoing SMTP host and username. Confirm the security mode and port with the provider. POP3 defaults to TLS on 995 or STLS on 110. A temporary IMAP authentication failure means the server could not complete login. Lookout preserves the form and skips SMTP on an incoming error. Retry later and ask the administrator to check the server authentication logs if it recurs.
+
+Use **Settings → Spaces** to create groups and drag mail accounts between them. Under **Settings → Accounts → Nextcloud accounts & Spaces**, choose the destination Space, enter the HTTPS server root, select Sign in and approve in the browser. Repeat with the other accounts. To move an existing connection select the destination and use Move to selected Space. If a Space is deleted or you create your first named Space, reassign any unassigned Nextcloud connections here. Reopen workspaces after changing Spaces.
+
+**POP3 preview.** Use a test mailbox with UIDL support and password authentication. Mail downloads in batches of up to 50 on refresh and polling. Original messages remain on the server, including when deleted locally. Local flags, folders, drafts, labels and Sent copies do not synchronise through POP3. There is no server-side search. A POP3 response is limited to 128 MiB and a line to 1 MiB. This preview sends through authenticated SMTP using the account address. It does not support POP3 aliases, S/MIME or OpenPGP sending. Keep separate backups before removing an account or clearing its data.
+
+## Sidebar and local mail
+
+Ordinary startup uses an empty mailbox until connected. Test fixtures require an explicit developer preview or a test build. Inbox categories filter the current inbox list. Calendar uses invitation metadata, Newsletters uses list or promotion signals, Team matches the account domain and Other holds the remainder. Open a message and choose **Local labels · Manage** to apply or remove a tag. Add, rename or delete tags there. Select a tag in the sidebar to filter the inbox, then select it again to clear the filter. Local labels remain separate from server folders and provider labels.
+
+Windows installations normally use these locations. Paste a folder path into Win + R.
+
+- `%APPDATA%\Lookout Mail` holds settings, local label names and assignments, Nextcloud profile metadata and account stores.
+- `store-<account ID>\mail\mail.db` under this folder holds the SQLCipher mail database. Encrypted records beside it include the POP3 index and original messages. Windows holds encryption keys and credentials separately. Copying the database alone is not a backup.
+- `%LOCALAPPDATA%\Lookout Mail\Cache` holds replaceable data such as pictures.
+- Under **Settings → Privacy & Security**, Eternity sets no age limit for mail retention. New profiles and empty profiles with the previous default start there. Existing configured accounts retain their settings. Older mail still needs to download. The POP3 original-message store is independent of the database age window.
 
 ## Nextcloud
 
@@ -32,7 +51,7 @@ On macOS set the same variables before launching the binary inside the app bundl
 
 From a message choose **Nextcloud & AI**, or open the layers button in a draft. A workspace opens on the local loopback address in your default browser. Use only a trusted browser profile. Approve Login Flow v2 on the intended Nextcloud site, including any SSO step, then return to the workspace. The reverse proxy must advertise the same HTTPS host and installation path. Lookout does not follow service redirects.
 
-The desktop process holds one shared Nextcloud session across mailboxes. Disconnect before switching identities. The app password stays in process memory. Disconnect attempts to revoke it and clears the contact cache. Quitting discards the local password and may leave a server token behind. Remove unused authorisations in Nextcloud personal security settings. The local workspace expires after 30 minutes of inactivity. Close tabs containing mail after use. To reopen, launch from the message or draft again.
+The workspace lists Nextcloud accounts for the active Space. Confirm the displayed server and identity before uploading. Use account resets the workspace, so save edits first. Contact suggestions use the most recent address-book sync for the current Space while it remains in memory. App passwords use the operating system credential store. Disconnect attempts to revoke the selected authorisation and clears cached suggestions. Check Nextcloud personal security settings if revocation fails. The loopback workspace expires after 30 minutes of inactivity. Close browser tabs containing mail after use.
 
 ## Optional Nextcloud web app
 

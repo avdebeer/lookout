@@ -6,7 +6,7 @@ A desktop email client for Windows, Linux and macOS based on [Nimbra](https://gi
 
 ## Try the Nextcloud integration
 
-Open **Nextcloud & AI** on a message or use the layers button in a draft. Enter your HTTPS Nextcloud address and approve the connection in your browser. The optional [Nextcloud companion](nextcloud/lookout) runs inside Nextcloud with your existing session. The desktop connector works independently.
+Create your Spaces under **Settings → Spaces**. Add IMAP, JMAP and POP3 mailboxes under **Settings → Accounts**, then use **Nextcloud accounts & Spaces** there to connect each Nextcloud identity. Open **Nextcloud & AI** on a message or use the layers button in a draft. Enter your HTTPS Nextcloud address and approve the connection in your browser. The optional [Nextcloud companion](nextcloud/lookout) runs inside Nextcloud with your existing session. The desktop connector works independently.
 
 See [installation, AI configuration and limitations](docs/LOOKOUT.md) before testing. Start with non-sensitive mail and a private test folder. Hosted AI providers are disabled by default on desktop.
 

@@ -2,7 +2,7 @@
 name = "lookout-mail"
 # `src/bin/lookout-mail-mcp.rs` is the assistants' helper; `cargo run` runs the app.
 default-run = "lookout-mail"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 # GPUI 0.3 follows the latest stable Rust.
 rust-version = "1.100"
@@ -12,6 +12,8 @@ license = "GPL-3.0-or-later"
 
 [dependencies]
 tiny_http = "0.12"
+mail-builder = { version = "0.4.4", default-features = false }
+tempfile = "3.27"
 # The mail engine, shared with the iOS app (github.com/nimbra-mail/core), pinned to a
 # release tag. To build against a local checkout in ../core instead, run
 # `scripts/local-core.sh on` (a gitignored Cargo patch; see docs/development.md).

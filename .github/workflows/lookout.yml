@@ -96,7 +96,7 @@ jobs:
         run: scripts/gpui-patch.sh sync
       - name: Check connector and message links
         if: runner.os != 'Windows'
-        run: cargo test --locked --bin lookout-mail -- nextcloud::tests cloud_bridge::tests links::tests::own_scheme_round_trip
+        run: cargo test --locked --bin lookout-mail -- pop3::tests nextcloud::tests cloud_bridge::tests links::tests::own_scheme_round_trip
       # Git Bash places its Unix link utility ahead of the MSVC linker.
       # Keep both Cargo commands in the same Visual Studio developer shell.
       - name: Check connector and build Windows binaries
@@ -113,7 +113,7 @@ jobs:
           Write-Host "Using $linker"
           nasm.exe -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cargo test --locked --bin lookout-mail --features vendored-openssl -- nextcloud::tests cloud_bridge::tests links::tests::own_scheme_round_trip
+          cargo test --locked --bin lookout-mail --features vendored-openssl -- pop3::tests nextcloud::tests cloud_bridge::tests links::tests::own_scheme_round_trip
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:RUSTFLAGS = '-C target-feature=+crt-static'
           cargo build --release --locked --features vendored-openssl

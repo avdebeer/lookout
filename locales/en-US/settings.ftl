@@ -726,7 +726,7 @@ settings-keep-years =
         [one] { $n } year
        *[other] { $n } years
     }
-settings-keep-everything = Everything
+settings-keep-everything = Eternity
 settings-clear = Clear mail kept on this { -device }
 settings-clear-detail = Your mail stays on the server and downloads again as needed.
 settings-clear-detail-contacts = Your mail stays on the server and downloads again as needed. What Lookout Mail keeps from Apple Contacts is deleted too, and Apple Contacts is turned off.

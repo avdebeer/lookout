@@ -5816,7 +5816,10 @@ impl Nimbra {
             .flat_map(|mail| mail.cast.senders.iter().chain(&mail.cast.recipients));
         // Apple Contacts, while it is on: they count for more and give the name shown.
         let mut saved = crate::system_contacts::matches(token, crate::contacts::SHOWN * 4);
-        saved.extend(super::cloud_bridge::matches(token));
+        saved.extend(super::cloud_bridge::matches(
+            token,
+            self.settings.active_space_id(),
+        ));
         crate::contacts::rank_with(token, &from, saved, books, seen, &mine, present)
     }
 
