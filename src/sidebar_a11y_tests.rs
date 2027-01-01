@@ -46,7 +46,8 @@ fn the_sidebar_is_a_tree_of_its_sections_and_mailboxes() {
         mailbox.actions()
     );
     let sent = item(&tree, &t!("app-view-sent"));
-    assert_eq!(sent.level(), Some(2));
+    assert_eq!(sent.level(), Some(3));
+    assert_eq!(item(&tree, "me@example.com").level(), Some(1));
     assert_eq!(sent.selected(), Some(false));
 
     // The inbox is open, and says its unread.
@@ -83,7 +84,7 @@ fn a_folded_section_says_so_and_its_rows_go() {
         mailbox.actions()
     );
     assert!(
-        tree.find("TreeItem", &t!("app-view-sent")).is_none(),
+        tree.find("TreeItem", &t!("app-view-snoozed")).is_none(),
         "{}",
         tree.dump()
     );
@@ -100,8 +101,8 @@ fn nested_labels_are_a_level_in_and_fold_under_theirs() {
     let tree = A11yTree::of(cx);
     let work = item(&tree, "Work");
     let taxes = item(&tree, "Taxes");
-    assert_eq!(work.level(), Some(2), "{}", tree.dump());
-    assert_eq!(taxes.level(), Some(3));
+    assert_eq!(work.level(), Some(3), "{}", tree.dump());
+    assert_eq!(taxes.level(), Some(4));
     assert_eq!(work.expanded(), Some(true));
     assert_eq!(taxes.expanded(), None);
     // Its arrow is a button that says what it does, and whether they show.
@@ -133,9 +134,9 @@ fn a_title_docked_in_view_is_in_the_tree_once() {
     });
     redraw(cx);
     redraw(cx);
-    assert!(cx.debug_bounds("docked-mailbox").is_some(), "it is docked");
+    assert!(cx.debug_bounds("docked-labels").is_some(), "it is docked");
     let tree = A11yTree::of(cx);
-    let name = t!("sidebar-section-mailbox");
+    let name = "me@example.com";
     let rows = tree.expect("Tree", &t!("sidebar-tree-a11y"));
     let titles = tree.descendants(&rows);
     let titles = titles.iter().filter(|n| n.label() == Some(&*name)).count();
@@ -284,7 +285,7 @@ fn a_screen_reader_folds_a_section_and_opens_a_mailbox() {
     let tree = A11yTree::of(cx);
     // No conversation to go back or forward to yet: both say so.
     assert!(tree.expect("Button", &t!("sidebar-back")).disabled());
-    assert!(tree.expect("Button", &t!("sidebar-forward")).disabled());
+    assert!(tree.by_element_id("go-forward").unwrap().disabled());
 
     // Pressed, a mailbox opens.
     press(cx, &item(&tree, &t!("app-view-sent")));
@@ -295,14 +296,11 @@ fn a_screen_reader_folds_a_section_and_opens_a_mailbox() {
     assert_eq!(item(&tree, &t!("app-view-inbox")).selected(), Some(false));
 
     // Collapse folds its section away; the open mailbox stays.
-    let section = item(&tree, &t!("sidebar-section-mailbox"));
+    let section = item(&tree, &t!("app-view-inbox"));
     a11y_action(cx, &section, gpui::AccessibleAction::Collapse);
     past_the_fold(cx);
     let tree = A11yTree::of(cx);
-    assert_eq!(
-        item(&tree, &t!("sidebar-section-mailbox")).expanded(),
-        Some(false)
-    );
+    assert_eq!(item(&tree, &t!("app-view-inbox")).expanded(), Some(false));
     assert!(
         tree.find("TreeItem", &t!("app-view-trash")).is_none(),
         "{}",
@@ -311,14 +309,11 @@ fn a_screen_reader_folds_a_section_and_opens_a_mailbox() {
     item(&tree, &t!("app-view-sent"));
 
     // Expand brings it back.
-    let section = item(&tree, &t!("sidebar-section-mailbox"));
+    let section = item(&tree, &t!("app-view-inbox"));
     a11y_action(cx, &section, gpui::AccessibleAction::Expand);
     past_the_fold(cx);
     let tree = A11yTree::of(cx);
-    assert_eq!(
-        item(&tree, &t!("sidebar-section-mailbox")).expanded(),
-        Some(true)
-    );
+    assert_eq!(item(&tree, &t!("app-view-inbox")).expanded(), Some(true));
     item(&tree, &t!("app-view-trash"));
 }
 
@@ -369,4 +364,19 @@ fn a_muted_label_says_so_after_its_name() {
     });
     redraw(cx);
     assert!(says(cx), "{}", A11yTree::of(cx).dump());
+}
+
+#[test]
+fn account_name_heads_the_folder_tree_and_keeps_the_address() {
+    let mut app = gpui::TestAppContext::single();
+    let (_one, n, cx) = launched_accessible(&mut app);
+    n.update(cx, |n, cx| {
+        n.settings.accounts[0].set_nickname("Business");
+        assert_eq!(n.settings.accounts[0].email, "me@example.com");
+        cx.notify();
+    });
+    redraw(cx);
+    let tree = A11yTree::of(cx);
+    assert_eq!(item(&tree, "Business").level(), Some(1));
+    assert_eq!(item(&tree, &t!("app-view-inbox")).level(), Some(2));
 }

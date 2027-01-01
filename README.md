@@ -6,7 +6,7 @@
   <p><a href="https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail">Preview downloads</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md">Setup guide</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/avdebeer/lookout/tree/lookout-mail">Source code</a></p>
 </div>
 
-## Try Lookout Mail 1.1.1
+## Try Lookout Mail 1.1.2
 
 Lookout Mail is an independent fork of [Nimbra](https://github.com/nimbra-mail/desktop). You can use it as a standalone mail client or connect Nextcloud accounts to turn an email into a calendar event, save attachments to Files or share a discussion in Talk.
 
@@ -14,11 +14,11 @@ Lookout Mail is an independent fork of [Nimbra](https://github.com/nimbra-mail/d
 
 ### Download a test build
 
-Sign in to GitHub, select a successful 1.1.1 job in [preview builds](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
+Sign in to GitHub, select a successful 1.1.2 job in [preview builds](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
 
 | Package | What to do |
 | --- | --- |
-| Windows | Run `LookoutMail-Setup-1.1.1.exe` from the extracted folder. |
+| Windows | Run `LookoutMail-Setup-1.1.2.exe` from the extracted folder. |
 | Linux | Choose the package for your distribution. |
 | macOS | Check the build for `LookoutMail-macOS` after the macOS job succeeds. |
 | Nextcloud companion | Optional web app for Nextcloud administrators. The desktop connector works independently. |
@@ -30,7 +30,8 @@ Build artifacts expire. For newer packages, check [GitHub Actions](https://githu
 1. Choose **Settings → Accounts → Add account** for each mailbox. For your own domain, choose **Another address → Manual setup** and select IMAP, JMAP or POP3.
 2. Select **+** below the ribbon or open **Settings → Spaces**. Create a Space for each group and drag mailboxes into it. You can also choose **Settings → Accounts → a mailbox → Space**.
 3. Select **Settings → Accounts → Nextcloud Account**. Enter your HTTPS server address, choose a Space, select **Sign in** and approve access in your browser. Repeat for each account. To move a connection, click the destination Space under its name in Accounts. Switch Spaces with the tabs below the ribbon.
-4. Open a message and choose **Nextcloud & AI**, or use the layers button in a draft.
+4. Under **Settings → Accounts**, choose a mailbox and edit **Account Name**, or choose **Edit Account Name** on a Nextcloud connection. Select an individual mailbox in the sidebar to see its expandable Inbox folder tree above the shortcuts.
+5. Open a message and choose **Nextcloud & AI**, or use the layers button in a draft.
 
 ## What you can do
 

@@ -1,4 +1,4 @@
-# Lookout Mail 1.1.1 preview
+# Lookout Mail 1.1.2 preview
 
 [Development roadmap](ROADMAP.md)
 
@@ -21,7 +21,16 @@ Start with **Settings → Accounts → Add account**. Repeat for each mailbox. F
 
 **POP3 preview.** Use a test mailbox with UIDL support and password authentication. Mail downloads in batches of up to 50 on refresh and polling. Original messages remain on the server, including when deleted locally. Local flags, folders, drafts, labels and Sent copies do not synchronise through POP3. There is no server-side search. A POP3 response is limited to 128 MiB and a line to 1 MiB. This preview sends through authenticated SMTP using the account address. It does not support POP3 aliases, S/MIME or OpenPGP sending. Keep separate backups before removing an account or clearing its data.
 
+### Account names
+
+- For a mailbox, open **Settings → Accounts**, choose the address and edit **Account Name**. Lookout saves changes as you type. Clear the field to show the email address again.
+- For Nextcloud, enter **Account Name** when connecting, or select **Edit Account Name** under a saved connection and choose **Save**. Clear the field to use the Nextcloud user ID. Reopen an existing Nextcloud workspace to refresh its title.
+
+These names are local to Lookout. They do not change the sender name, address, sign-in details, server folders or Space assignment.
+
 ## Sidebar and local mail
+
+Select a mailbox to see its account name above **Inbox**. Use the arrow beside Inbox to show or hide standard folders and the folders supplied by the account. Expand a parent folder to see its subfolders. The current folder and its parents stay visible when you collapse a branch. Shortcuts such as Snoozed and Reminders follow the tree. **All inboxes** keeps its combined view. POP3 folders are local.
 
 Ordinary startup uses an empty mailbox until connected. Test fixtures require an explicit developer preview or a test build. Inbox categories filter the current inbox list. Calendar uses invitation metadata, Newsletters uses list or promotion signals, Team matches the account domain and Other holds the remainder. Open a message and choose **Local labels · Manage** to apply or remove a tag. Add, rename or delete tags there. Select a tag in the sidebar to filter the inbox, then select it again to clear the filter. Local labels remain separate from server folders and provider labels.
 
@@ -71,7 +80,7 @@ Extract the archive into your configured custom apps directory as `lookout/` and
 ```sh
 set -e
 docker exec nextcloud-aio-nextcloud test ! -e /var/www/html/custom_apps/lookout
-docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-1.1.1.tar.gz
+docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-1.1.2.tar.gz
 docker exec -u www-data nextcloud-aio-nextcloud php occ app:enable lookout
 ```
 

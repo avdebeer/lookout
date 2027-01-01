@@ -3,6 +3,8 @@ use std::sync::LazyLock;
 
 #[derive(Clone, Serialize, Deserialize)]
 pub(super) struct Profile {
+    #[serde(default)]
+    pub(super) name: String,
     pub(super) id: String,
     pub(super) space: String,
     pub(super) uid: String,

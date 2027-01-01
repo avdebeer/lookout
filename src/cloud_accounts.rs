@@ -91,9 +91,10 @@ pub(super) struct Approved {
     uid: String,
 }
 impl Approved {
-    pub(super) fn save(self, space: String) -> Result<()> {
+    pub(super) fn save(self, space: String, name: String) -> Result<()> {
         let id = format!("c10d{}", mail::new_account_id()?);
         let profile = Profile {
+            name: account_name(&name),
             id: id.clone(),
             space,
             uid: self.uid,
@@ -124,6 +125,23 @@ impl Registry {
 }
 pub(super) fn profiles_for_settings() -> Result<Vec<Profile>> {
     data(|d| d.profiles.clone())
+}
+fn account_name(name: &str) -> String {
+    name.trim()
+        .chars()
+        .filter(|c| !c.is_control())
+        .take(100)
+        .collect()
+}
+pub(super) fn rename_profile(id: &str, name: &str) -> Result<()> {
+    change(|d| {
+        d.profiles
+            .iter_mut()
+            .find(|p| p.id == id)
+            .context("Account removed")?
+            .name = account_name(name);
+        Ok(())
+    })
 }
 pub(super) fn assign_profile(id: &str, space: &str) -> Result<()> {
     change(|d| {
@@ -174,6 +192,19 @@ pub(super) fn disconnect(id: &str) -> Result<bool> {
 #[cfg(test)]
 mod native_tests {
     use super::*;
+    #[test]
+    fn existing_profiles_load_without_an_account_name() {
+        let mut p: Profile = serde_json::from_value(
+            json!({"id":"old","uid":"user","base":"https://cloud.example/","space":"work"}),
+        )
+        .unwrap();
+        assert!(p.name.is_empty());
+        p.name = account_name("  Work Cloud  ");
+        let saved: Profile = serde_json::from_slice(&serde_json::to_vec(&p).unwrap()).unwrap();
+        assert_eq!(saved.name, "Work Cloud");
+        assert_eq!(saved.uid, "user");
+        assert_eq!(saved.space, "work");
+    }
     #[test]
     fn login_rejects_foreign_endpoints() {
         let base = crate::nextcloud::server("https://cloud.example/sub").unwrap();
@@ -243,6 +274,7 @@ mod native_tests {
             ("a", "one", false),
         ] {
             let p = Profile {
+                name: String::new(),
                 id: host.into(),
                 space: "work".into(),
                 base: host.into(),

@@ -7,7 +7,7 @@ BASE='https://cloud.test/group/'
 card='BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Ada\r\nEMAIL:ada@example.org\r\nCATEGORIES:Team\r\nEND:VCARD'
 ical='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:{0}\r\nUID:test\r\nDTSTAMP:20261231T100000Z\r\nDTSTART:20270101T110000Z\r\nSUMMARY:Check in\r\nATTENDEE;PARTSTAT=NEEDS-ACTION:mailto:me@example.org\r\nEND:{0}\r\nEND:VCALENDAR'
 calls=[]
-profiles=[{'space':'work','id':'one','uid':'alice','base':BASE},{'space':'home','id':'two','uid':'bob','base':BASE}]
+profiles=[{'space':'work','id':'one','uid':'me','name':'Business Cloud','base':BASE},{'space':'home','id':'two','uid':'bob','base':BASE}]
 registry={'profiles':profiles,'labels':['Personal','Business','Meeting','Accounting'],'assigned':[]}
 mode=None
 def dav(rows):
@@ -33,7 +33,7 @@ def route(r):
   if args['action']=='toggle':registry['assigned'].append(args['name'])
   if args['action']=='delete':registry['labels'].remove(args['name'])
   return r.fulfill(json=registry)
- if path=='context':return r.fulfill(json={'subject':'Quarterly accounts','body':'Invoice data','email':'ada@example.org','from':'Ada','draft':True,'mid':'123','link':'lookout-mail://message/123','sources':['Mail.eml','Item.pdf','Invite.ics'],'uid':'me','base':BASE,'providers':['Ollama','Gemini']})
+ if path=='context':return r.fulfill(json={'id':'one','space':'work','spaces':[{'id':'work','name':'Work'}],'registry':registry,'subject':'Quarterly accounts','body':'Invoice data','email':'ada@example.org','from':'Ada','draft':True,'mid':'123','link':'lookout-mail://message/123','sources':['Mail.eml','Item.pdf','Invite.ics'],'uid':'me','base':BASE,'providers':['Ollama','Gemini']})
  if path=='source' and json.loads(data)['index']==2:return r.fulfill(body=ical.format('VEVENT').replace('VERSION:2.0','VERSION:2.0\r\nMETHOD:REQUEST').replace('UID:test','UID:test\r\nORGANIZER:mailto:ada@example.org'))
  if path=='source':return r.fulfill(body=b'example bytes')
  if path=='ai':return r.fulfill(json={'text':'Summarised locally'})
@@ -89,6 +89,8 @@ with sync_playwright() as pw:
  assert el('insert').is_visible() and el('copy').is_visible()
  click('customer')
  assert not errors,errors
+ assert 'Business Cloud · me' in el('user').inner_text()
+ assert 'Business Cloud · me' in el('accountList').inner_text()
  assert not page.locator('#lo-login, #lo-addCloud, #lo-logout').count()
  mode='labels'
  page.goto('about:blank');page.goto('http://127.0.0.1:8089/#example')

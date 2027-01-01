@@ -1,6 +1,7 @@
 // Included in settings_window.rs so Accounts shares the existing focus order and editor.
 #[derive(Default)]
 struct CloudForm {
+    renaming: Option<String>,
     target: Option<String>,
     status: String,
     approval: Option<String>,
@@ -11,10 +12,59 @@ struct CloudForm {
 }
 
 impl SettingsWindow {
+    fn edit_cloud_name(&mut self, id: Option<String>, name: String, cx: &mut Context<Self>) {
+        self.cloud.renaming = id;
+        self.cloud.confirm = None;
+        self.cloud.status.clear();
+        self.cloud_name.update(cx, |input, cx| {
+            input.set_label("Account Name");
+            input.set(name, usize::MAX, cx);
+        });
+        self.pending_focus = Some(self.cloud_name.read(cx).focus_handle(cx));
+        cx.notify();
+    }
+
+    fn save_cloud_name(&mut self, cx: &mut Context<Self>) {
+        let Some(id) = &self.cloud.renaming else {
+            return;
+        };
+        match cloud_bridge::rename_profile(id, &self.cloud_name.read(cx).text()) {
+            Ok(()) => self.cancel_cloud(cx),
+            Err(e) => {
+                self.cloud.status = e.to_string();
+                cx.notify();
+            }
+        }
+    }
+
+    fn cloud_name_field(&self, t: &Theme, cx: &mut Context<Self>) -> Div {
+        let focus = self.cloud_name.read(cx).focus_handle(cx);
+        div()
+            .flex()
+            .flex_col()
+            .gap(dp(5.))
+            .child("Account Name")
+            .child(
+                div()
+                    .relative()
+                    .flex()
+                    .items_center()
+                    .h(dp(36.))
+                    .px(dp(10.))
+                    .rounded(dp(7.))
+                    .bg(t.hover)
+                    .border_1()
+                    .border_color(t.border)
+                    .child(div().w_full().child(self.cloud_name.clone()))
+                    .child(self.stops.reveal_for(&focus, 9., t)),
+            )
+    }
+
     fn add_cloud_account(&mut self, cx: &mut Context<Self>) {
         if self.cloud.saving || self.cloud.waiting {
             return;
         }
+        self.edit_cloud_name(None, String::new(), cx);
         self.cloud.target = Some(self.owner.read(cx).settings.active_space_id().to_owned());
         self.cloud.status.clear();
         self.cloud.confirm = None;
@@ -50,6 +100,7 @@ impl SettingsWindow {
             cx.notify();
             return;
         };
+        let name = self.cloud_name.read(cx).text().to_string();
         self.cloud.generation += 1;
         let generation = self.cloud.generation;
         self.cloud.waiting = true;
@@ -113,7 +164,7 @@ impl SettingsWindow {
                         return Ok(());
                     }
                     return cx
-                        .background_spawn(async move { approved.save(space) })
+                        .background_spawn(async move { approved.save(space, name) })
                         .await;
                 }
                 anyhow::bail!("Sign-in expired. Select Sign in to try again.")
@@ -261,6 +312,7 @@ impl SettingsWindow {
                             .child(div().w_full().child(self.cloud_url.clone()))
                             .child(self.stops.reveal_for(&focus, 9., t)),
                     )
+                    .child(self.cloud_name_field(t, cx))
                     .child(self.cloud_spaces(t, None, &target, cx));
             } else {
                 top = top.child(self.cloud_url.read(cx).text())
@@ -312,7 +364,9 @@ impl SettingsWindow {
         if !self.cloud.status.is_empty() {
             top = top.child(div().text_color(t.text2).child(self.cloud.status.clone()))
         }
-        rows.push(top.into_any_element());
+        if self.cloud.renaming.is_none() {
+            rows.push(top.into_any_element());
+        }
         match cloud_bridge::profiles_for_settings() {
             Ok(profiles) => {
                 for (i, p) in profiles.into_iter().enumerate() {
@@ -327,11 +381,59 @@ impl SettingsWindow {
                         .flex_col()
                         .gap(dp(6.))
                         .p(dp(14.))
-                        .child(div().font_weight(FontWeight::MEDIUM).child(p.uid))
+                        .when(!p.name.is_empty(), |d| {
+                            d.child(
+                                div()
+                                    .font_weight(FontWeight::SEMIBOLD)
+                                    .truncate()
+                                    .child(p.name.clone()),
+                            )
+                        })
+                        .child(
+                            div()
+                                .font_weight(FontWeight::MEDIUM)
+                                .truncate()
+                                .child(p.uid),
+                        )
                         .child(div().text_color(t.text2).truncate().child(p.base))
                         .child(self.cloud_spaces(t, Some(&p.id), &p.space, cx));
                     let mut controls = div().flex().flex_wrap().gap(dp(6.));
-                    if !busy && self.cloud.target.is_none() {
+                    if self.cloud.renaming.as_ref() == Some(&p.id) {
+                        row = row
+                            .child(self.cloud_name_field(t, cx))
+                            .child(self.cloud.status.clone());
+                        controls = controls
+                            .child(
+                                button(t, ButtonKind::Primary, "Save", None)
+                                    .id("cloud-save-name")
+                                    .a11y_button("Save Account Name")
+                                    .stop(self.stops.get("cloud-save-name", cx), t)
+                                    .on_click(
+                                        cx.listener(|this, _, _, cx| this.save_cloud_name(cx)),
+                                    ),
+                            )
+                            .child(
+                                button(t, ButtonKind::Secondary, "Cancel", None)
+                                    .id("cloud-cancel-name")
+                                    .a11y_button("Cancel")
+                                    .stop(self.stops.get("cloud-cancel-name", cx), t)
+                                    .on_click(cx.listener(|this, _, _, cx| this.cancel_cloud(cx))),
+                            );
+                    } else if !busy && self.cloud.target.is_none() && self.cloud.renaming.is_none()
+                    {
+                        if !confirm {
+                            let account = p.id.clone();
+                            let old = p.name.clone();
+                            controls = controls.child(
+                                button(t, ButtonKind::Secondary, "Edit Account Name", None)
+                                    .id(("cloud-edit-name", i))
+                                    .a11y_button("Edit Account Name")
+                                    .stop(self.stops.get(("cloud-edit-name", i), cx), t)
+                                    .on_click(cx.listener(move |this, _, _, cx| {
+                                        this.edit_cloud_name(Some(account.clone()), old.clone(), cx)
+                                    })),
+                            );
+                        }
                         let id = p.id;
                         controls = controls.child(
                             button(t, ButtonKind::Secondary, name, None)

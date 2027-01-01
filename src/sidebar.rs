@@ -253,8 +253,18 @@ impl Nimbra {
                             self.sidebar_scroll.clone(),
                         ))
                         .child(
-                            overline(label, t.text3)
-                                .group_hover("section", move |s| s.text_color(bright)),
+                            if key == "labels" && self.sidebar_now().account_tree() {
+                                div()
+                                    .font_weight(FontWeight::SEMIBOLD)
+                                    .text_size(dp(13.))
+                                    .text_color(t.text)
+                                    .max_w(dp((self.side_w() - 76.).max(48.)))
+                                    .truncate()
+                                    .child(label)
+                            } else {
+                                overline(label, t.text3)
+                            }
+                            .group_hover("section", move |s| s.text_color(bright)),
                         )
                         .child(fold_chevron(
                             icon("down", 11., t.text3)
@@ -2042,11 +2052,19 @@ impl Nimbra {
                 self.fold_row("smart", open, 2000 + at, row.into_any_element())
             })
             .collect();
+        let account_tree = bar.account_tree();
+        let heading: SharedString = self
+            .account_ref(&self.account_id)
+            .map(|a| a.shown_name().to_string())
+            .unwrap_or_else(|| self.account_id.clone())
+            .into();
         let say_folder = self.shows_folders();
         let labels_toggle = self.section_toggle(
             t,
             "labels",
-            if say_folder {
+            if account_tree {
+                heading.clone()
+            } else if say_folder {
                 t!("sidebar-section-folders")
             } else {
                 t!("sidebar-section-labels")
@@ -2056,13 +2074,19 @@ impl Nimbra {
         );
         // Labels kept inside the inbox ("INBOX/Work"): under the Inbox row of this section,
         // or (with no Inbox row) first in the Labels, under a row of the inbox's own.
-        let holds = if demo { None } else { bar.inbox_holds() };
+        let holds = if account_tree {
+            Some("labels")
+        } else if demo {
+            None
+        } else {
+            bar.inbox_holds()
+        };
         let inbox_key = bar.inbox_fold_key();
         let inbox_folded = bar.inbox_folded();
         let (inbox_lines, label_lines): (Vec<LabelLine>, Vec<LabelLine>) = if demo {
             Default::default()
         } else {
-            self.label_lines(bar.label_rows())
+            self.label_lines(bar.navigation_labels())
                 .into_iter()
                 .partition(|(row, ..)| holds.is_some() && row.label.inbox)
         };
@@ -2095,7 +2119,8 @@ impl Nimbra {
             .titled("shared")
             .then(|| self.section_toggle(t, "shared", t!("sidebar-section-shared"), &cursor, cx));
         // An open label inside the inbox keeps the Inbox row with it in a folded section.
-        let inbox_kept = inbox_lines.iter().any(|(row, ..)| row.kept);
+        let inbox_kept = inbox_lines.iter().any(|(row, ..)| row.kept)
+            || (account_tree && keyboard::Sidebar::folder_view(self.mailbox));
         let inbox_head = (!demo && holds.is_none() && bar.inbox_has_labels()).then(|| {
             let key = inbox_key.clone();
             let kept = label_lines
@@ -2135,7 +2160,9 @@ impl Nimbra {
         });
         let mailbox = |view: View, icon_name: &'static str, count: Option<String>| {
             // A folded section still shows the mailbox that is open.
+            let in_tree = account_tree && keyboard::Sidebar::folder_view(view);
             let section: &'static str = match view.base() {
+                _ if in_tree => "labels",
                 View::Inbox if !demo && bar.split.is_empty() => "mailbox",
                 view if super::mailbox::in_split(view) => "split",
                 View::Label(_) => "labels",
@@ -2177,45 +2204,67 @@ impl Nimbra {
                 )
             });
             let said = count_said(count.as_deref(), unread);
-            let row = nav_in(t, icon_name, &title, count, selected, None, 0., arrow)
-                .when(unread, bold)
-                .id(("mailbox", view_key(view)))
-                .map(|d| tree_item(d, title.clone(), level(section), selected, said))
-                .map(|d| self.keyed_row(d, &cursor, &SidebarRow::Mailbox(view)))
-                // The inbox holding labels says whether they show.
-                .when(holding, |d| {
-                    let key = inbox_key.clone();
-                    fold_actions(
-                        d.aria_expanded(!inbox_folded),
-                        !inbox_folded,
-                        cx,
-                        move |this, cx| this.toggle_label_fold(&key, cx),
-                    )
-                })
-                .press(t)
-                // Shown only while its section shows what it hides.
-                .when(hidden, |d| d.opacity(0.5))
-                .on_click(cx.listener(move |this, _, _, cx| this.select_mailbox(view, cx)))
-                // Right-click (or Shift+F10 on it): hide it, move it, or put the section back
-                // as it was.
-                .map(|d| self.menu_row(d, view, &cursor, cx));
-            let row = draggable(
-                row,
-                DraggedView {
-                    section,
-                    row: view.into(),
-                    name: None,
-                    look,
-                    dark: t.dark,
-                },
-                // As in a tree of labels: the inbox moves with those under it, which a gap
-                // of one row would not show.
-                holds != Some(section),
+            let nested = in_tree && view != View::Inbox;
+            let row = nav_in(
+                t,
+                icon_name,
+                &title,
+                count,
+                selected,
                 None,
-                None,
-                hover,
-                cx,
-            );
+                if nested { LABEL_INDENT } else { 0. },
+                arrow,
+            )
+            .when(unread, bold)
+            .id(("mailbox", view_key(view)))
+            .map(|d| {
+                tree_item(
+                    d,
+                    title.clone(),
+                    level(section) + usize::from(nested),
+                    selected,
+                    said,
+                )
+            })
+            .map(|d| self.keyed_row(d, &cursor, &SidebarRow::Mailbox(view)))
+            // The inbox holding labels says whether they show.
+            .when(holding, |d| {
+                let key = inbox_key.clone();
+                fold_actions(
+                    d.aria_expanded(!inbox_folded),
+                    !inbox_folded,
+                    cx,
+                    move |this, cx| this.toggle_label_fold(&key, cx),
+                )
+            })
+            .press(t)
+            // Shown only while its section shows what it hides.
+            .when(hidden, |d| d.opacity(0.5))
+            .on_click(cx.listener(move |this, _, _, cx| this.select_mailbox(view, cx)))
+            // Right-click (or Shift+F10 on it): hide it, move it, or put the section back
+            // as it was.
+            .map(|d| self.menu_row(d, view, &cursor, cx));
+            let row = if in_tree {
+                row
+            } else {
+                draggable(
+                    row,
+                    DraggedView {
+                        section,
+                        row: view.into(),
+                        name: None,
+                        look,
+                        dark: t.dark,
+                    },
+                    // As in a tree of labels: the inbox moves with those under it, which a gap
+                    // of one row would not show.
+                    holds != Some(section),
+                    None,
+                    None,
+                    hover,
+                    cx,
+                )
+            };
             let row = self
                 .cursor_on(
                     row,
@@ -2331,6 +2380,9 @@ impl Nimbra {
                     rows.extend(subscriptions_row());
                     continue;
                 };
+                if account_tree && keyboard::Sidebar::folder_view(view) {
+                    continue;
+                }
                 let (icon_name, count) = look(view);
                 rows.extend(mailbox(view, icon_name, count));
                 // The labels inside the inbox, under it.
@@ -2396,6 +2448,16 @@ impl Nimbra {
         };
         let split_rows = section_rows("split");
         let mailbox_rows = section_rows("mailbox");
+        let mut folders = Vec::new();
+        if account_tree {
+            for view in bar.folder_views() {
+                let (glyph, count) = look(view);
+                folders.extend(mailbox(view, glyph, count));
+            }
+            folders.extend(inbox_lines.into_iter().filter_map(|line| {
+                self.label_in_view(t, line, false, true, &cursor, "labels", 2, cx)
+            }));
+        }
         let split_hidden = hidden_row("split", cx);
         let mailbox_hidden = hidden_row("mailbox", cx);
 
@@ -2415,6 +2477,25 @@ impl Nimbra {
 
         // For a screen reader, the rows under the search field are a tree: each section's
         // title at the top, folding its rows (a level in) away, labels nested in theirs.
+        let mut labels_header = Some(
+            div()
+                .flex()
+                .items_center()
+                .child(labels_toggle.flex_1())
+                .when(!demo && self.connection.is_some(), |d| {
+                    d.child(self.new_label_button(
+                        t,
+                        "new-label-sidebar",
+                        if say_folder {
+                            t!("sidebar-new-folder")
+                        } else {
+                            t!("sidebar-new-label")
+                        },
+                        |this, cx| this.open_label_sheet(LabelSheet::New { apply: false }, cx),
+                        cx,
+                    ))
+                }),
+        );
         let tree = div()
             .id("sidebar-tree")
             .role(gpui::Role::Tree)
@@ -2423,6 +2504,9 @@ impl Nimbra {
             .flex()
             .flex_col()
             .flex_none()
+            .when(account_tree, |d| {
+                d.children(labels_header.take()).children(folders)
+            })
             .when(many, |d| {
                 d.child(
                     nav(
@@ -2535,25 +2619,7 @@ impl Nimbra {
                 )
             })
             .children(smart_rows)
-            .child(
-                div()
-                    .flex()
-                    .items_center()
-                    .child(labels_toggle.flex_1())
-                    .when(!demo && self.connection.is_some(), |d| {
-                        d.child(self.new_label_button(
-                            t,
-                            "new-label-sidebar",
-                            if say_folder {
-                                t!("sidebar-new-folder")
-                            } else {
-                                t!("sidebar-new-label")
-                            },
-                            |this, cx| this.open_label_sheet(LabelSheet::New { apply: false }, cx),
-                            cx,
-                        ))
-                    }),
-            )
+            .children(labels_header)
             .when(demo, |d| {
                 d.children(demo_row(
                     920,
@@ -2677,6 +2743,7 @@ impl Nimbra {
                 let title = match key {
                     "accounts" => t!("sidebar-section-accounts"),
                     "split" => t!("sidebar-section-split"),
+                    "labels" if account_tree => heading.clone(),
                     "labels" if say_folder => t!("sidebar-section-folders"),
                     "tags" if !proton => t!("sidebar-section-tags"),
                     "labels" | "tags" => t!("sidebar-section-labels"),

@@ -133,6 +133,7 @@ fn the_labels_in_view_are_drawn_as_when_every_one_is_made() {
         assert!(end > px(1000.), "more labels than fit: {end:?}");
         for y in [px(0.), px(333.3), end / 2., end - px(7.), end] {
             scroll_to(&nimbra, cx, y);
+            frames(cx, 2);
             let (some, view) = (made(cx, N), scroll.bounds());
             let shown = painted(cx, view);
             make_every_row(&nimbra, cx, true);
@@ -176,6 +177,8 @@ fn a_wheel_brings_labels_into_view_ready_to_open() {
             delta: ScrollDelta::Pixels(point(px(0.), px(-113.))),
             ..Default::default()
         });
+        frames(cx, 2);
+        let open = nimbra.read_with(cx, |n, _| n.undocked_view());
         // Each step's own frame has its rows, one under the other with no gap.
         let mut rows = made(cx, N);
         rows.sort_by_key(|(_, row)| f32::from(row.top()) as i32);
@@ -183,8 +186,12 @@ fn a_wheel_brings_labels_into_view_ready_to_open() {
             assert_eq!(pair[0].1.bottom(), pair[1].1.top());
         }
         let last = rows.last().expect("labels in view").1;
-        assert!(last.bottom() >= view.bottom(), "down to the bottom");
+        assert!(
+            last.bottom() >= open.bottom(),
+            "folders reach the last visible pixel before the docked shortcuts: {last:?} {open:?}"
+        );
     }
+    let view = nimbra.read_with(cx, |n, _| n.undocked_view());
     let (label, row) = made(cx, N)
         .into_iter()
         .find(|(_, row)| row.contains(&view.center()))
@@ -338,7 +345,7 @@ fn a_tag_dropped_on_one_that_was_out_of_view_takes_its_place() {
     let (_one, nimbra, cx) = with_labels(&mut app, tags.collect());
     let scroll = nimbra.read_with(cx, |nimbra, _| nimbra.sidebar_scroll.clone());
     let (view, none) = (scroll.bounds(), Modifiers::none());
-    scroll_to(&nimbra, cx, scroll.max_offset().y / 3.);
+    scroll_to(&nimbra, cx, scroll.max_offset().y * 0.55);
     assert_eq!(
         row_of(cx, View::Label(N - 1)),
         None,
@@ -408,8 +415,7 @@ fn a_folded_section_keeps_only_the_open_label() {
         nimbra.toggle_fold("labels", cx);
     });
     fold_started(&nimbra, cx, FOLD * 2, false);
-    let scroll = nimbra.read_with(cx, |nimbra, _| nimbra.sidebar_scroll.clone());
-    scroll_to(&nimbra, cx, scroll.max_offset().y);
+    scroll_to(&nimbra, cx, px(0.));
     let rows: Vec<usize> = made(cx, N).into_iter().map(|(i, _)| i).collect();
     assert_eq!(rows, [20]);
 }
@@ -492,25 +498,26 @@ fn go_to(nimbra: &Entity<Nimbra>, cx: &mut VisualTestContext, key: &str) {
 #[gpui::test]
 fn a_docked_title_scrolls_to_its_section_and_back(app: &mut gpui::TestAppContext) {
     let (_one, nimbra, cx) = with_labels(app, labels_and_a_tag());
+    // Leave room for docked headings below the ribbon and workspace tabs.
+    cx.simulate_resize(gpui::size(px(1200.), px(850.)));
+    frames(cx, 3);
     frames(cx, 3);
     let tag = View::Label(60);
     let view = nimbra.read_with(cx, |nimbra, _| nimbra.sidebar_scroll.bounds());
     // The tags are far below: their title is at the bottom, and no label shows under it.
     let title = docked(cx, "tags").expect("the tags' title is docked");
     assert!((title.bottom() - view.bottom()).abs() < px(1.));
-    assert_eq!(docked(cx, "mailbox"), None);
+    assert!(docked(cx, "mailbox").is_some());
 
     go_to(&nimbra, cx, "tags");
     assert_eq!(docked(cx, "tags"), None);
     let row = row_of(cx, tag).expect("the tag is drawn");
     assert!(row.top() >= view.top() && row.bottom() <= view.bottom());
-    // What is above is at the top now, in order.
-    let (mailbox, labels) = (docked(cx, "mailbox"), docked(cx, "labels"));
-    let (mailbox, labels) = (mailbox.expect("docked"), labels.expect("docked"));
-    assert_eq!(mailbox.bottom(), labels.top());
-
-    go_to(&nimbra, cx, "mailbox");
-    assert_eq!(docked(cx, "mailbox"), None);
+    // The account header is now first, with shortcuts after the tree.
+    assert!(docked(cx, "labels").is_some());
+    go_to(&nimbra, cx, "labels");
+    assert_eq!(docked(cx, "labels"), None);
+    assert!(docked(cx, "mailbox").is_some());
     assert!(docked(cx, "tags").is_some());
 }
 
@@ -521,7 +528,7 @@ fn each_account_docks_its_tags_after_all_inboxes_too(app: &mut gpui::TestAppCont
         server_with("me@home.example", "h1"),
     ];
     let (_one, ids, nimbra, cx) = launched_with(app, &servers);
-    cx.simulate_resize(gpui::size(px(1200.), px(640.)));
+    cx.simulate_resize(gpui::size(px(1200.), px(940.)));
     let go = |row: SidebarRow, cx: &mut VisualTestContext| {
         nimbra.update(cx, |nimbra, cx| {
             nimbra.go_to_row(row, cx);
@@ -559,6 +566,9 @@ fn each_account_docks_its_tags_after_all_inboxes_too(app: &mut gpui::TestAppCont
 #[gpui::test]
 fn no_title_docks_with_the_setting_off(app: &mut gpui::TestAppContext) {
     let (_one, nimbra, cx) = with_labels(app, labels_and_a_tag());
+    // Leave room for docked headings below the ribbon and workspace tabs.
+    cx.simulate_resize(gpui::size(px(1200.), px(850.)));
+    frames(cx, 3);
     let set = |on: bool, cx: &mut VisualTestContext| {
         nimbra.update(cx, |nimbra, cx| {
             let mut prefs = nimbra.sidebar_prefs;
@@ -586,6 +596,9 @@ fn no_title_docks_with_the_setting_off(app: &mut gpui::TestAppContext) {
 #[gpui::test]
 fn a_docked_title_unfolds_its_section(app: &mut gpui::TestAppContext) {
     let (_one, nimbra, cx) = with_labels(app, labels_and_a_tag());
+    // Leave room for docked headings below the ribbon and workspace tabs.
+    cx.simulate_resize(gpui::size(px(1200.), px(850.)));
+    frames(cx, 3);
     nimbra.update(cx, |nimbra, cx| {
         nimbra.settings.collapsed.push("tags".into());
         cx.notify();
@@ -604,6 +617,9 @@ fn the_wheel_scrolls_the_rows_over_a_docked_title_and_stops_its_glide(
     app: &mut gpui::TestAppContext,
 ) {
     let (_one, nimbra, cx) = with_labels(app, labels_and_a_tag());
+    // Leave room for docked headings below the ribbon and workspace tabs.
+    cx.simulate_resize(gpui::size(px(1200.), px(850.)));
+    frames(cx, 3);
     frames(cx, 3);
     let title = docked(cx, "tags").expect("docked");
     cx.simulate_click(title.center(), Modifiers::default());
@@ -649,7 +665,7 @@ fn wheel_past(nimbra: &Entity<Nimbra>, cx: &mut VisualTestContext, up: bool) {
 #[gpui::test]
 fn no_title_docks_when_the_wheel_turns_over_a_sidebar_that_fits(app: &mut gpui::TestAppContext) {
     let (_one, nimbra, cx) = with_labels(app, a_tree_of(3));
-    cx.simulate_resize(gpui::size(px(1200.), px(900.)));
+    cx.simulate_resize(gpui::size(px(1200.), px(1400.)));
     frames(cx, 3);
     let end = nimbra.read_with(cx, |nimbra, _| nimbra.sidebar_scroll.max_offset().y);
     assert_eq!(end, px(0.), "everything fits");
@@ -662,6 +678,9 @@ fn no_title_docks_when_the_wheel_turns_over_a_sidebar_that_fits(app: &mut gpui::
 #[gpui::test]
 fn the_wheel_past_an_end_docks_no_other_title(app: &mut gpui::TestAppContext) {
     let (_one, nimbra, cx) = with_labels(app, labels_and_a_tag());
+    // Leave room for docked headings below the ribbon and workspace tabs.
+    cx.simulate_resize(gpui::size(px(1200.), px(850.)));
+    frames(cx, 3);
     frames(cx, 3);
     wheel_past(&nimbra, cx, true);
     let end = nimbra.read_with(cx, |nimbra, _| nimbra.sidebar_scroll.max_offset().y);
@@ -674,10 +693,13 @@ fn the_wheel_past_an_end_docks_no_other_title(app: &mut gpui::TestAppContext) {
 fn a_row_held_at_the_docked_titles_scrolls_the_rows_beside_them(app: &mut gpui::TestAppContext) {
     use gpui::MouseButton;
     let (_one, nimbra, cx) = with_labels(app, labels_and_a_tag());
+    // Leave room for docked headings below the ribbon and workspace tabs.
+    cx.simulate_resize(gpui::size(px(1200.), px(850.)));
+    frames(cx, 3);
     let none = Modifiers::none();
     scroll_to(&nimbra, cx, px(700.));
     frames(cx, 2);
-    let (labels, tags) = (docked(cx, "labels"), docked(cx, "tags"));
+    let (labels, tags) = (docked(cx, "labels"), docked(cx, "mailbox"));
     let (labels, tags) = (labels.expect("docked"), tags.expect("docked"));
     let middle = labels.bottom() + (tags.top() - labels.bottom()) / 2.;
     let from = point(labels.center().x, middle);
@@ -708,6 +730,9 @@ fn a_row_held_at_the_docked_titles_scrolls_the_rows_beside_them(app: &mut gpui::
 #[gpui::test]
 fn the_keys_keep_their_row_clear_of_the_docked_titles(app: &mut gpui::TestAppContext) {
     let (_one, nimbra, cx) = with_labels(app, labels_and_a_tag());
+    // Leave room for docked headings below the ribbon and workspace tabs.
+    cx.simulate_resize(gpui::size(px(1200.), px(850.)));
+    frames(cx, 3);
     frames(cx, 3);
     nimbra.update(cx, |nimbra, cx| nimbra.focus_sidebar(cx));
     let rows = nimbra.read_with(cx, |nimbra, _| nimbra.sidebar_now().rows());

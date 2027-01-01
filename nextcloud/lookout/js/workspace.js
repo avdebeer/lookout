@@ -173,7 +173,9 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       clear('accountList')
       for (const p of registry.profiles) {
         const active = p.id === ctx.id
-        const item = row('accountList', p.uid + ' · ' + p.base + ' · ' + spaceName(p.space))
+        const identity = (p.name ? p.name + ' · ' : '') + p.uid
+        if (active) $('user').textContent = identity + ' · ' + new URL(p.base).host
+        const item = row('accountList', identity + ' · ' + p.base + ' · ' + spaceName(p.space))
         if (!active) item.append(button('Use account', async () => {
           if (!confirm('Switch accounts and reset this workspace? Unsaved edits will be lost.')) return
           await api('select',{id:p.id})

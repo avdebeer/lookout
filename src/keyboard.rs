@@ -397,14 +397,64 @@ impl Sidebar<'_> {
         }
     }
 
+    /// Keep the server's names and parent relationships intact for moves and renames.
+    /// The extra Inbox level exists only in the navigation tree.
+    pub fn account_tree(&self) -> bool {
+        !self.demo
+            && !self.every
+            && self.accounts.iter().any(|id| id == self.shown)
+            && ["split", "mailbox"]
+                .iter()
+                .any(|key| self.section(key).contains(&View::Inbox))
+    }
+
+    pub fn folder_view(view: View) -> bool {
+        matches!(
+            view,
+            View::Inbox | View::Drafts | View::Sent | View::AllMail | View::Spam | View::Trash
+        )
+    }
+
+    pub fn folder_views(&self) -> Vec<View> {
+        let mut views = vec![View::Inbox];
+        views.extend(self.section("mailbox").into_iter().filter(|v| {
+            *v != View::Inbox
+                && Self::folder_view(*v)
+                && (!self.inbox_folded() || *v == self.mailbox)
+        }));
+        views
+    }
+
+    pub fn navigation_labels(&self) -> Vec<LabelRow> {
+        if !self.account_tree() {
+            return self.label_rows();
+        }
+        let mut tree = self.label_tree();
+        for label in &mut tree {
+            if !label.tag && !label.inbox {
+                label.above.insert(0, self.inbox_fold_key());
+                label.depth += 1;
+                label.inbox = true;
+            }
+        }
+        self.rows_of(tree)
+    }
+
     /// The sections with a title, in the order they are drawn.
     pub fn titles(&self) -> Vec<&'static str> {
-        [
-            "accounts", "split", "mailbox", "smart", "labels", "tags", "shared",
-        ]
-        .into_iter()
-        .filter(|section| self.titled(section))
-        .collect()
+        let order = if self.account_tree() {
+            [
+                "labels", "accounts", "split", "mailbox", "smart", "tags", "shared",
+            ]
+        } else {
+            [
+                "accounts", "split", "mailbox", "smart", "labels", "tags", "shared",
+            ]
+        };
+        order
+            .into_iter()
+            .filter(|section| self.titled(section))
+            .collect()
     }
 
     /// The section's mailboxes in their default order. Under All inboxes, every account's,
@@ -971,6 +1021,33 @@ impl Sidebar<'_> {
     pub fn rows(&self) -> Vec<Row> {
         let open = |key: &str| !self.collapsed.iter().any(|k| k == key);
         let mut rows = vec![Row::Search];
+        // The tree's labels, those folded away left out; in a folded section, the open one
+        // and those it is under.
+        let shown: Vec<LabelRow> = self
+            .navigation_labels()
+            .into_iter()
+            .filter(|row| row.hidden_by.is_empty())
+            .collect();
+        let tree = self.account_tree();
+        let holds = if tree { None } else { self.inbox_holds() };
+        if tree {
+            rows.push(Row::Section("labels"));
+            let open_tree = open("labels");
+            let child_selected =
+                Self::folder_view(self.mailbox) || shown.iter().any(|r| !r.label.tag && r.kept);
+            for view in self.folder_views() {
+                if open_tree || view == self.mailbox || (view == View::Inbox && child_selected) {
+                    rows.push(Row::Mailbox(view));
+                }
+            }
+            rows.extend(
+                shown
+                    .iter()
+                    .filter(|r| !r.label.tag && (open_tree || r.kept))
+                    .map(|r| Row::Mailbox(r.label.view)),
+            );
+        }
+
         if self.several() {
             rows.push(Row::AllInboxes);
             if self.titled("accounts") {
@@ -982,14 +1059,6 @@ impl Sidebar<'_> {
                 }
             }
         }
-        // The tree's labels, those folded away left out; in a folded section, the open one
-        // and those it is under.
-        let shown: Vec<LabelRow> = self
-            .label_rows()
-            .into_iter()
-            .filter(|row| row.hidden_by.is_empty())
-            .collect();
-        let holds = self.inbox_holds();
         // Under the Inbox row, those inside the inbox; under Labels, the rest (and with no
         // such row, those too); Proton Mail Bridge's labels in a section of their own.
         let labels = |inbox: bool, tag: bool| -> Vec<(View, bool)> {
@@ -1002,6 +1071,9 @@ impl Sidebar<'_> {
         };
         let inbox_kept = holds.is_some() && self.inbox_kept();
         for key in ["split", "mailbox", "smart", "labels", "tags"] {
+            if tree && key == "labels" {
+                continue;
+            }
             if self.titled(key) {
                 rows.push(Row::Section(key));
             }
@@ -1021,6 +1093,9 @@ impl Sidebar<'_> {
                         listed.push((row.row(), self.subscriptions_open));
                         continue;
                     };
+                    if tree && Self::folder_view(view) {
+                        continue;
+                    }
                     let kept = view == self.mailbox || (view == View::Inbox && inbox_kept);
                     listed.push(of((view, kept)));
                     if view == View::Inbox && holds == Some(key) {
@@ -1460,10 +1535,10 @@ mod tests {
         let hidden = ["files".to_string()];
         assert_eq!(around(&bar(&one, &none, &hidden)).0, done);
         // Dragged, it stays there.
-        let moved = named(&["sent", SUBSCRIPTIONS, "drafts"]);
+        let moved = named(&["starred", SUBSCRIPTIONS, "snoozed"]);
         assert_eq!(
             around(&bar(&one, &moved, &[])),
-            (Row::Mailbox(View::Sent), Row::Mailbox(View::Drafts))
+            (Row::Mailbox(View::Starred), Row::Mailbox(View::Snoozed))
         );
     }
 
@@ -1809,6 +1884,47 @@ mod tests {
     ];
 
     #[test]
+    fn account_tree_keeps_nested_folders_above_shortcuts() {
+        let accounts = ids(1);
+        let names = ["Projects", "Projects/Budget", "INBOX/Notes"];
+        let mut bar = inbox_sidebar(&accounts, &names, &[], View::Inbox);
+        bar.shown = &accounts[0];
+        bar.subscriptions = true;
+        let rows = bar.rows();
+        assert_eq!(rows[1], Row::Section("labels"));
+        assert_eq!(rows[2], Row::Mailbox(View::Inbox));
+        let pos = |r| rows.iter().position(|v| *v == r).unwrap();
+        for view in [
+            View::Drafts,
+            View::Sent,
+            View::Trash,
+            View::Spam,
+            View::AllMail,
+            View::Label(0),
+            View::Label(1),
+            View::Label(2),
+        ] {
+            let row = Row::Mailbox(view);
+            assert_eq!(rows.iter().filter(|v| **v == row).count(), 1);
+            assert!(pos(row.clone()) < pos(Row::Mailbox(View::Starred)));
+            assert!(pos(row) < pos(Row::Subscriptions));
+        }
+        let labels = bar.navigation_labels();
+        assert_eq!(
+            labels
+                .iter()
+                .map(|l| (l.label.name.as_str(), l.label.depth))
+                .collect::<Vec<_>>(),
+            [("Notes", 1), ("Projects", 1), ("Budget", 2)]
+        );
+        let folded = [bar.inbox_fold_key()];
+        bar.collapsed = &folded;
+        assert!(!bar.rows().contains(&Row::Mailbox(View::Label(0))));
+        assert!(!bar.rows().contains(&Row::Mailbox(View::Sent)));
+        assert!(bar.rows().contains(&Row::Mailbox(View::Snoozed)));
+    }
+
+    #[test]
     fn labels_inside_the_inbox_sit_under_it_by_their_own_names() {
         let accounts = ids(1);
         let bar = inbox_sidebar(&accounts, &IN_INBOX, &[], View::Inbox);
@@ -1833,15 +1949,15 @@ mod tests {
         assert_eq!(bar.inbox_fold_key(), "inbox:labels:");
         assert_eq!(tree[1].above, ["inbox:labels:", "fold:labels::INBOX/Work"]);
         assert!(tree[3].above.is_empty());
-        // An IMAP account's inbox heads MAILBOX: they are under its row, the rest in Labels.
+        // Navigation adds standard folders before the custom branches.
         assert_eq!(bar.inbox_holds(), Some("mailbox"));
         let rows = bar.rows();
         let at = |view: View| rows.iter().position(|r| *r == Row::Mailbox(view)).unwrap();
         assert_eq!(
-            [View::Inbox, View::Label(0), View::Label(4), View::Label(2)].map(at),
-            [1, 2, 3, 4].map(|n| at(View::Inbox) + n - 1)
+            [View::Trash, View::Label(0), View::Label(4), View::Label(2)].map(at),
+            [0, 1, 2, 3].map(|n| at(View::Trash) + n)
         );
-        assert_eq!(at(View::Label(2)) + 1, at(View::Starred));
+        assert!(at(View::Label(3)) < at(View::Starred));
         assert!(at(View::Label(1)) > at(View::Trash));
         assert!(at(View::Label(3)) > at(View::Trash));
     }
@@ -2153,8 +2269,8 @@ mod tests {
         for view in [View::Label(0), View::Label(2), View::Label(4)] {
             assert!(!rows.contains(&Row::Mailbox(view)), "{view:?}");
         }
-        assert!(rows.contains(&Row::Mailbox(View::Label(1))));
-        assert!(rows.contains(&Row::Mailbox(View::Label(3))));
+        assert!(!rows.contains(&Row::Mailbox(View::Label(1))));
+        assert!(!rows.contains(&Row::Mailbox(View::Label(3))));
         // Clients open: it shows with Work, under the Inbox row.
         let bar = inbox_sidebar(&accounts, &IN_INBOX, &folded, View::Label(4));
         let rows = bar.rows();
@@ -2171,8 +2287,8 @@ mod tests {
             ]
         );
         assert!(!rows.contains(&Row::Mailbox(View::Label(2))));
-        // A folded MAILBOX keeps the Inbox row with the open label inside it.
-        let folded = vec!["mailbox".to_string()];
+        // A folded account keeps the Inbox row with the open label inside it.
+        let folded = vec!["mailbox".to_string(), "labels".to_string()];
         let bar = inbox_sidebar(&accounts, &IN_INBOX, &folded, View::Label(2));
         assert!(bar.inbox_kept());
         let rows = bar.rows();
@@ -2347,11 +2463,12 @@ mod tests {
         let rows = sidebar(&accounts, &[], View::Inbox).rows();
         assert_eq!(rows.first(), Some(&Row::Search));
         // Each section's title first, then its rows.
-        assert_eq!(rows[1], Row::Section("split"));
+        assert_eq!(rows[1], Row::Section("labels"));
         assert_eq!(rows[2], Row::Mailbox(View::Inbox));
         assert!(!rows.contains(&Row::AllInboxes));
         assert!(!rows.contains(&Row::Section("accounts")));
-        assert_eq!(rows[rows.len() - 2], Row::Mailbox(View::Label(2)));
+        assert_eq!(rows[10], Row::Mailbox(View::Label(2)));
+        assert_eq!(rows[11], Row::Section("split"));
         assert_eq!(rows.last(), Some(&Row::Settings));
         // Mailbox has 11 rows: Files under Done.
         assert_eq!(rows.len(), 1 + 1 + 4 + 1 + 11 + 1 + 3 + 1);
@@ -2364,8 +2481,9 @@ mod tests {
         let rows = sidebar(&accounts, &collapsed, View::Inbox).rows();
         let title = rows.iter().position(|r| *r == Row::Section("mailbox"));
         let labels = rows.iter().position(|r| *r == Row::Section("labels"));
-        // Folded: its title, and right after it the next section's.
-        assert_eq!(title.map(|at| at + 1), labels);
+        // The folded shortcuts section follows the tree and precedes Settings.
+        assert_eq!(labels, Some(1));
+        assert_eq!(title.map(|at| at + 1), Some(rows.len() - 1));
         // Under All inboxes Split Inbox has no title; neither has it with folders.
         let every = sidebar(&ids(2), &[], View::ALL_INBOXES);
         assert!(!every.rows().contains(&Row::Section("split")));
@@ -2378,11 +2496,11 @@ mod tests {
     }
 
     #[test]
-    fn several_accounts_come_first_after_search() {
+    fn several_accounts_follow_the_selected_tree() {
         let accounts = ids(3);
         let rows = sidebar(&accounts, &[], View::Inbox).rows();
         assert_eq!(
-            rows[1..6],
+            rows[11..16],
             [
                 Row::AllInboxes,
                 Row::Section("accounts"),

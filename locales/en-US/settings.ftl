@@ -837,7 +837,7 @@ settings-signature-image-alt = Image: { $alt }
 # Settings › Accounts › an account's page (its pencil button).
 settings-account-edit = Edit account
 # What the user calls the account, shown in the sidebar instead of its address.
-settings-account-nickname = Name
+settings-account-nickname = Account Name
 settings-account-nickname-detail = Shown in the sidebar instead of the address. Never sent.
 settings-account-picture = Picture
 # A button on an account's page: takes the icon of the company's website as the account's picture.

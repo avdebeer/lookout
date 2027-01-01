@@ -323,6 +323,7 @@ include!("nextcloud_settings.rs");
 
 pub(super) struct SettingsWindow {
     cloud_url: Entity<TextInput>,
+    cloud_name: Entity<TextInput>,
     cloud: CloudForm,
     owner: Entity<Nimbra>,
     /// Settings › Accounts › Check for JMAP, by account id: asked only when the user
@@ -786,6 +787,7 @@ impl SettingsWindow {
         openpgp_passphrase.update(cx, |input, _| input.set_secret(true));
         let alias_address = field(cx, || "name@domain".into());
         let alias_name = field(cx, || t!("settings-alias-name-placeholder"));
+        let cloud_name = field(cx, || "Account Name (optional)".into());
         let cloud_url = field(cx, || "https://cloud.example.com".into());
         let shared_address = field(cx, || "support@example.com".into());
         let custom_hex = field(cx, || "#6e5cf6".into());
@@ -881,6 +883,17 @@ impl SettingsWindow {
         subscriptions.push(cx.subscribe(&openpgp_passphrase, |this, _, event, cx| {
             this.openpgp_passphrase_event(event, cx)
         }));
+        subscriptions.push(
+            cx.subscribe(&cloud_name, |this, _, event: &InputEvent, cx| {
+                if matches!(event, InputEvent::Enter) {
+                    if this.cloud.renaming.is_some() {
+                        this.save_cloud_name(cx);
+                    } else {
+                        this.start_cloud_login(cx);
+                    }
+                }
+            }),
+        );
         subscriptions.push(cx.subscribe(&cloud_url, |this, _, event: &InputEvent, cx| {
             if matches!(event, InputEvent::Enter) {
                 this.start_cloud_login(cx);
@@ -1015,6 +1028,7 @@ impl SettingsWindow {
             alias_placeholder_for: None,
             alias_error: None,
             alias_anchor: Default::default(),
+            cloud_name,
             cloud_url,
             cloud: CloudForm::default(),
             shared_address,
@@ -7746,7 +7760,7 @@ impl SettingsWindow {
             "account-nickname",
             "settings-account-nickname",
             "settings-account-nickname-detail",
-            keywords = ["nickname"],
+            keywords = ["nickname", "account name"],
             target_id = edit_account_target,
             available = has_account
         )
