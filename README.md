@@ -6,13 +6,15 @@
   <p><a href="https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail">Preview downloads</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md">Setup guide</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/avdebeer/lookout/tree/lookout-mail">Source code</a></p>
 </div>
 
-## Try Lookout Mail 1.1.3
+## Try Lookout Mail 1.1.4
 
 Lookout Mail is an independent fork of [Nimbra](https://github.com/nimbra-mail/desktop). You can use it as a standalone mail client or connect Nextcloud accounts to turn an email into a calendar event, save attachments to Files or share a discussion in Talk.
 
 > **Development preview.** The Lookout Mail application is on the [`lookout-mail` branch](https://github.com/avdebeer/lookout/tree/lookout-mail), pending [pull request #1](https://github.com/avdebeer/lookout/pull/1). The application code on `main` still reflects the upstream version. Use a test mailbox and back up important data before trying the preview.
 
-### What changed in 1.1.3
+### What changed in 1.1.4
+
+Use **+** beside **Inbox Categories** to create, edit or remove local inbox filters.
 
 Open **Settings → Sidebar** to choose whether Inbox Categories, Mailbox and Tags appear. Use the arrows to collapse sections. **About** links to [Bear Metal Software](https://www.BearMetalSoftware.com), GitHub releases and the Nimbra contributors.
 
@@ -20,11 +22,11 @@ Windows setup offers an optional local AI download. Read the [installation and p
 
 ### Download a test build
 
-Sign in to GitHub, select a successful 1.1.3 job in [preview builds](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
+Sign in to GitHub, select a successful 1.1.4 job in [preview builds](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
 
 | Package | What to do |
 | --- | --- |
-| Windows | Run `LookoutMail-Setup-1.1.3.exe` from the extracted folder. |
+| Windows | Run `LookoutMail-Setup-1.1.4.exe` from the extracted folder. |
 | Linux | Choose the package for your distribution. |
 | macOS | Check the build for `LookoutMail-macOS` after the macOS job succeeds. |
 | Nextcloud companion | Optional web app for Nextcloud administrators. The desktop connector works independently. |

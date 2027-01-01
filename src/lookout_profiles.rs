@@ -13,6 +13,8 @@ pub(super) struct Profile {
 #[derive(Clone, Serialize, Deserialize)]
 struct Registry {
     profiles: Vec<Profile>,
+    #[serde(default = "default_rules")]
+    categories: Vec<InboxRule>,
     labels: Vec<String>,
     assignments: HashMap<String, Vec<String>>,
 }
@@ -20,6 +22,7 @@ impl Default for Registry {
     fn default() -> Self {
         Self {
             profiles: vec![],
+            categories: default_rules(),
             labels: ["Personal", "Business", "Meeting", "Accounting"]
                 .map(String::from)
                 .to_vec(),
@@ -119,7 +122,21 @@ impl Nimbra {
             .iter()
             .find(|a| a.id == self.account_of(m))
             .map_or("", |a| a.email.as_str());
-        category(m, email) == filter
+        let Some(name) = filter.strip_prefix("category:") else {
+            return false;
+        };
+        let rule = data(|d| d.categories.iter().find(|r| r.name == name).cloned())
+            .ok()
+            .flatten();
+        rule.is_some_and(|r| {
+            r.matches(&InboxFields {
+                sender: &m.sender_address,
+                subject: &m.subject,
+                preview: &m.snippet,
+                attachment: !m.header.attachments.is_empty(),
+                original: category(m, email),
+            })
+        })
     }
     pub(in crate::app) fn lookout_sidebar(&self, t: &Theme, cx: &mut Context<Self>) -> AnyElement {
         let mut group = div()
@@ -152,8 +169,15 @@ impl Nimbra {
                 continue;
             }
             if key == "lookout-categories" {
-                for name in ["Team", "Calendar", "Newsletters", "Other"] {
-                    names.push((name.to_string(), Some(name.to_string()), key));
+                for name in data(|d| {
+                    d.categories
+                        .iter()
+                        .map(|r| r.name.clone())
+                        .collect::<Vec<_>>()
+                })
+                .unwrap_or_default()
+                {
+                    names.push((name.clone(), Some(format!("category:{name}")), key));
                 }
             } else {
                 for name in data(|d| d.labels.clone()).unwrap_or_default() {
@@ -163,32 +187,52 @@ impl Nimbra {
         }
         for (i, (name, filter, key)) in names.into_iter().enumerate() {
             let active = filter.is_some() && self.lookout_filter == filter;
-            group = group.child(
-                div()
-                    .id(("lookout-row", i))
-                    .role(gpui::Role::Button)
-                    .aria_label(SharedString::from(name.clone()))
-                    .cursor_pointer()
-                    .rounded(dp(5.))
-                    .px(dp(8.))
-                    .py(dp(4.))
-                    .when(active, |d| d.bg(t.hover))
-                    .hover(|d| d.bg(t.hover))
-                    .child(if active { format!("✓ {name}") } else { name })
-                    .on_click(cx.listener(move |this, _, _, cx| {
-                        if filter.is_none() {
-                            this.toggle_fold(key, cx);
-                            return;
-                        }
-                        let next = filter
-                            .clone()
-                            .filter(|k| Some(k) != this.lookout_filter.as_ref());
-                        this.go_to(View::Inbox, cx);
-                        this.lookout_filter = next;
-                        this.list_changed(cx);
-                        cx.notify()
-                    })),
-            );
+            let manager = filter.is_none() && key == "lookout-categories";
+            let row = div()
+                .flex_1()
+                .id(("lookout-row", i))
+                .role(gpui::Role::Button)
+                .aria_label(SharedString::from(name.clone()))
+                .cursor_pointer()
+                .rounded(dp(5.))
+                .px(dp(8.))
+                .py(dp(4.))
+                .when(active, |d| d.bg(t.hover))
+                .hover(|d| d.bg(t.hover))
+                .child(if active { format!("✓ {name}") } else { name })
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    if filter.is_none() {
+                        this.toggle_fold(key, cx);
+                        return;
+                    }
+                    let next = filter
+                        .clone()
+                        .filter(|k| Some(k) != this.lookout_filter.as_ref());
+                    this.go_to(View::Inbox, cx);
+                    this.lookout_filter = next;
+                    this.list_changed(cx);
+                    cx.notify()
+                }));
+            let line = div().flex().items_center().child(row);
+            group = group.child(if manager {
+                line.child(
+                    div()
+                        .id("manage-categories")
+                        .role(gpui::Role::Button)
+                        .aria_label("Add or manage inbox categories")
+                        .cursor_pointer()
+                        .rounded(dp(5.))
+                        .px(dp(8.))
+                        .py(dp(4.))
+                        .hover(|d| d.bg(t.hover))
+                        .child("+")
+                        .on_click(
+                            cx.listener(|this, _, _, cx| this.manage_lookout("categories", cx)),
+                        ),
+                )
+            } else {
+                line
+            });
         }
         group.into_any_element()
     }
@@ -200,7 +244,20 @@ impl WindowData {
     fn management(&self) -> bool {
         self.meta["manage"].is_string()
     }
+    fn category_update(&self, v: V) -> Result<Reply> {
+        ensure!(
+            self.meta["manage"] == "categories",
+            "Open the category manager first"
+        );
+        change(|d| edit_rules(&mut d.categories, &v))?;
+        let (tx, _) = oneshot::channel();
+        let _ = self.tx.unbounded_send(("refresh".into(), vec![], tx));
+        ok(self.profiles()?)
+    }
     fn profiles(&self) -> Result<V> {
+        if self.meta["manage"] == "categories" {
+            return data(|d| json!({"categories":d.categories}));
+        }
         data(
             |d| json!({"profiles":d.profiles.iter().filter(|p|!self.management() && p.space==self.space()).collect::<Vec<_>>(),"labels":d.labels,"assigned":d.assignments.get(self.meta["thread"].as_str().unwrap_or(""))}),
         )

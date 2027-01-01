@@ -10,6 +10,7 @@ calls=[]
 profiles=[{'space':'work','id':'one','uid':'me','name':'Business Cloud','base':BASE},{'space':'home','id':'two','uid':'bob','base':BASE}]
 registry={'profiles':profiles,'labels':['Personal','Business','Meeting','Accounting'],'assigned':[]}
 mode=None
+rules=[]
 def dav(rows):
  return '<d:multistatus xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav" xmlns:a="urn:ietf:params:xml:ns:carddav">'+''.join('<d:response><d:href>/group/remote.php/dav/'+p+'</d:href><d:propstat><d:prop><d:getetag>"v1"</d:getetag>'+s+'</d:prop></d:propstat></d:response>' for p,s in rows)+'</d:multistatus>'
 def route(r):
@@ -25,6 +26,14 @@ def route(r):
   assert q.headers['x-lookout']=='example'
   path=q.headers.get('x-path',f);method=q.headers.get('x-method',q.method)
  calls.append((method,path,data,q.headers))
+ if path=='context' and mode=='categories':
+  return r.fulfill(json={'manage':mode,'registry':{'categories':rules}})
+ if path=='categories':
+  a=json.loads(data)
+  if a['action']=='add':rules.append(a['rule'])
+  if a['action']=='edit':rules[rules.index(a['old'])]=a['rule']
+  if a['action']=='delete':rules.remove(a['old'])
+  return r.fulfill(json={'categories':rules})
  if path=='context' and mode:
   return r.fulfill(json={'manage':mode,'thread':'thread1','subject':'Example','space':'work','spaces':[{'id':'work','name':'Work'},{'id':'home','name':'Home'}],'registry':registry,'sources':[]})
  if path=='labels':
@@ -104,6 +113,16 @@ with sync_playwright() as pw:
  page.goto('about:blank');page.goto('http://127.0.0.1:8089/#example')
  el('newTag').fill('House');click('addTag');action('tagList','Apply');action('tagList','Delete')
  assert registry['assigned']==['Personal'] and 'Personal' not in registry['labels'] and 'House' in registry['labels']
+ mode='categories'
+ page.goto('about:blank');page.goto('http://127.0.0.1:8089/#example')
+ el('ruleName').fill('Accounts <test>');el('ruleValue').fill('Invoice');click('saveRule')
+ assert rules==[{'name':'Accounts <test>','kind':'subject','value':'Invoice'}]
+ assert 'Accounts <test>' in el('ruleList').inner_text() and not el('connect').is_visible()
+ action('ruleList','Edit');el('ruleKind').select_option('domain');el('ruleValue').fill('example.org');click('saveRule')
+ assert rules[0]['kind']=='domain' and rules[0]['value']=='example.org'
+ action('ruleList','Edit');el('ruleKind').select_option('calendar');assert not el('ruleValue').is_visible()
+ click('cancelRule');assert rules[0]['kind']=='domain'
+ action('ruleList','Delete');assert not rules and not errors
  print(len(calls),'desktop requests checked')
  page.route(BASE+'app',lambda r:r.fulfill(content_type='text/html',body='<div id="lookout" data-uid="me" data-base="'+BASE+'"></div>'))
  page.goto(BASE+'app');page.add_script_tag(path=str(APP/'js/ical.js'));page.add_script_tag(path=str(APP/'js/workspace.js'))

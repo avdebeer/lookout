@@ -20,6 +20,7 @@ const MAX: usize = 128 * 1024 * 1024;
 const IDLE: Duration = Duration::from_secs(1800);
 type Action = (String, Vec<u8>, oneshot::Sender<bool>);
 type Book = Vec<nimbra_core::system_contacts::Match>;
+include!("lookout_categories.rs");
 include!("lookout_profiles.rs");
 include!("cloud_accounts.rs");
 static CONTACTS: RwLock<Option<(String, String, Book)>> = RwLock::new(None);
@@ -173,6 +174,13 @@ impl WindowData {
     }
     fn api(&mut self, r: &mut Request) -> Result<Reply> {
         let mut buf = vec![];
+        if self.meta["manage"] == "categories" {
+            ensure!(
+                matches!(r.url(), "/context" | "/categories")
+                    && r.body_length().is_some_and(|n| n <= 8192),
+                "Invalid category manager request"
+            );
+        }
         ensure!(
             r.body_length().is_some_and(|n| n <= MAX),
             "Request exceeds 128 MiB"
@@ -183,6 +191,9 @@ impl WindowData {
         let input = || serde_json::from_slice::<V>(&buf);
         match route {
             "/context" => {
+                if self.meta["manage"] == "categories" {
+                    return ok(json!({"manage":"categories","registry":self.profiles()?}));
+                }
                 let mut v = self.meta.clone();
                 v.as_object_mut().unwrap().remove("key");
                 v["providers"] = json!(providers());
@@ -235,6 +246,7 @@ impl WindowData {
         }
         match route {
             "/select" => return ok(self.bind(field(&input()?, "id")?)?),
+            "/categories" => return self.category_update(input()?),
             "/labels" => return self.label_update(input()?),
             _ => {}
         }

@@ -1,4 +1,4 @@
-# Lookout Mail 1.1.3 preview
+# Lookout Mail 1.1.4 preview
 
 [Development roadmap](ROADMAP.md)
 
@@ -29,6 +29,8 @@ Start with **Settings → Accounts → Add account**. Repeat for each mailbox. F
 These names are local to Lookout. They do not change the sender name, address, sign-in details, server folders or Space assignment.
 
 ## Sidebar and local mail
+
+Use **+** next to **Inbox Categories** to edit the four defaults or add filters for sender, exact sender domain, subject, message preview or attachments. Text matches ignore case. Categories can overlap. Other retains its original meaning of messages outside Team, Calendar and Newsletters. Rules are stored locally across Spaces in lookout-profiles.json. Avoid sensitive filter terms. Deleting a category leaves all messages intact.
 
 **Settings → Sidebar** contains section visibility and mailbox controls. Expand or collapse Inbox Categories and Tags independently. The local label manager remains available from File. Hiding a section preserves its data.
 
@@ -82,7 +84,7 @@ Extract the archive into your configured custom apps directory as `lookout/` and
 ```sh
 set -e
 docker exec nextcloud-aio-nextcloud test ! -e /var/www/html/custom_apps/lookout
-docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-1.1.3.tar.gz
+docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-1.1.4.tar.gz
 docker exec -u www-data nextcloud-aio-nextcloud php occ app:enable lookout
 ```
 

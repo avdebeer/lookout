@@ -4491,7 +4491,7 @@ dependencies = [
 
 [[package]]
 name = "lookout-mail"
-version = "1.1.3"
+version = "1.1.4"
 dependencies = [
  "accesskit_unix",
  "anyhow",

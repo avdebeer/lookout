@@ -41,6 +41,15 @@
 <div id="lo-status" class="lo-status" role="status">Opening workspace…</div>
 <div class="lo-grid"><nav aria-label="Nextcloud applications">${Object.entries(tabs).map(([k,v])=>btn('tab-'+k,v)).join('')}</nav><div>
 <article hidden id="lo-profiles"><h2>Nextcloud accounts</h2><p id="lo-spaceNote"></p><div id="lo-accountList"></div></article>
+<article hidden id="lo-categories">
+<h2>Inbox Categories</h2>
+<p>These local filters apply across Spaces. A message can match several categories. Removing a category leaves your mail intact.</p>
+<div id="lo-ruleList"></div>
+<h3 id="lo-ruleHeading">New category</h3>
+${line(field('ruleName','Category name'),select('ruleKind','Filter by'),field('ruleValue','Contains'))}
+<p id="lo-ruleHint"></p>
+${line(btn('saveRule','Add category',true),btn('cancelRule','Cancel'))}
+</article>
 <article hidden id="lo-tags"><h2>Local labels</h2><p id="lo-which"></p><div id="lo-tagList"></div>${line(field('newTag','New label'),btn('addTag','Add label'))}</article>
 <article id="lo-connect" hidden><h2>No active Nextcloud account</h2><p>In Lookout Mail, choose Settings → Accounts → Nextcloud Account, sign in and assign this Space. Then reopen this workspace.</p></article>
 <details id="lo-context"><summary id="lo-summary">Message details</summary>
@@ -165,6 +174,70 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       $('user').textContent = uid ? uid + ' · ' + new URL(base).host : 'Nextcloud workspace'
     }
     session(ctx)
+    if (native && ctx.manage === 'categories') {
+      document.title = 'Inbox Categories · Lookout Mail'
+      $('user').textContent = 'Lookout Mail · This device'
+      root.querySelector('nav').hidden = true
+      root.querySelector('.lo-grid').style.gridTemplateColumns = '1fr'
+      $('connect').hidden = $('context').hidden = true
+      $('categories').hidden = false
+      const kinds = {
+        subject:'Subject contains', sender:'Sender address contains',
+        domain:'Exact sender domain', preview:'Message preview contains',
+        attachment:'Has an attachment', team:'Same account domain',
+        calendar:'Calendar invitations or .ics files', newsletters:'Mailing lists and newsletters',
+        other:'Outside the original Team, Calendar and Newsletters groups'
+      }
+      options('ruleKind', Object.entries(kinds))
+      $('ruleName').maxLength = 48
+      $('ruleValue').maxLength = 160
+      const needsValue = () => ['sender','subject','domain','preview'].includes(val('ruleKind'))
+      function hint() {
+        $('ruleValue').parentElement.hidden = !needsValue()
+        $('ruleHint').textContent = val('ruleKind') === 'domain' ? 'Enter a domain like example.org without @. Subdomains are excluded.' :
+          needsValue() ? 'Text matching ignores case. Filter terms are stored on this computer.' :
+          'Calendar invitations take priority over newsletters, then same-domain mail.'
+      }
+      $('ruleKind').onchange = hint
+      let editing = null
+      function edit(rule) {
+        editing = rule
+        set('ruleName', rule?.name || '')
+        set('ruleKind', rule?.kind || 'subject')
+        set('ruleValue', rule?.value || '')
+        $('ruleHeading').textContent = rule ? 'Edit category' : 'New category'
+        $('saveRule').textContent = rule ? 'Save changes' : 'Add category'
+        $('cancelRule').hidden = !rule
+        hint()
+      }
+      function render(data) {
+        clear('ruleList')
+        for (const r of data.categories) {
+          row('ruleList', r.name + ' · ' + kinds[r.kind] + (r.value ? ' · ' + r.value : ''),
+            button('Edit', () => { edit(r); $('ruleName').focus() }),
+            button('Delete', async () => {
+              if (!confirm('Remove category “' + r.name + '”? Your messages will be kept.')) return
+              const next = await api('categories', {action:'delete',old:r})
+              if (editing?.name === r.name) edit(null)
+              render(next)
+              return 'Category removed.'
+            }))
+        }
+      }
+      on('cancelRule', () => edit(null))
+      on('saveRule', async () => {
+        const rule = {name:val('ruleName').trim(), kind:val('ruleKind'), value:needsValue() ? val('ruleValue').trim() : ''}
+        requireValue(rule.name, 'Enter a category name.')
+        requireValue(!needsValue() || rule.value, 'Enter a filter value.')
+        render(await api('categories', {action:editing ? 'edit' : 'add', old:editing, rule}))
+        edit(null)
+        return 'Category saved. Return to Lookout Mail to filter your inbox.'
+      })
+      render(ctx.registry)
+      edit(null)
+      status('Manage your local inbox filters.')
+      return
+    }
     function draw(registry) {
       if (!native || !registry) return
       $('profiles').hidden = ctx.manage === 'labels'
