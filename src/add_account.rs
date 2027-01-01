@@ -1651,8 +1651,22 @@ impl Nimbra {
             (&sheet.password, password_label.clone()),
             (&sheet.jmap_url, t!("accounts-jmap-server")),
             (&sheet.username, t!("accounts-user-name")),
-            (&sheet.imap_host, t!("accounts-incoming")),
-            (&sheet.imap_port, t!("accounts-incoming-port-a11y")),
+            (
+                &sheet.imap_host,
+                if sheet.pop3 {
+                    "Incoming (POP3)".into()
+                } else {
+                    t!("accounts-incoming")
+                },
+            ),
+            (
+                &sheet.imap_port,
+                if sheet.pop3 {
+                    "Incoming POP3 port".into()
+                } else {
+                    t!("accounts-incoming-port-a11y")
+                },
+            ),
             (&sheet.smtp_host, t!("accounts-outgoing")),
             (&sheet.smtp_port, t!("accounts-outgoing-port-a11y")),
             (&sheet.smtp_username, t!("accounts-outgoing-user-name-a11y")),
@@ -2203,8 +2217,20 @@ impl Nimbra {
             .child(stops.reveal_for(focus, 10., t));
         div()
             .key_context("AccountProtocol")
-            .on_action(cx.listener(|this, _: &ProtocolImap, _, cx| this.set_protocol(false, cx)))
-            .on_action(cx.listener(|this, _: &ProtocolJmap, _, cx| this.set_protocol(true, cx)))
+            .on_action(cx.listener(|this, _: &ProtocolImap, _, cx| {
+                this.set_protocol(this.account_sheet.as_ref().is_some_and(|s| s.pop3), cx)
+            }))
+            .on_action(cx.listener(|this, _: &ProtocolJmap, _, cx| {
+                if this
+                    .account_sheet
+                    .as_ref()
+                    .is_some_and(|s| s.jmap || s.pop3)
+                {
+                    this.set_pop(cx)
+                } else {
+                    this.set_protocol(true, cx)
+                }
+            }))
             .flex()
             .flex_wrap()
             .items_center()
@@ -5888,9 +5914,32 @@ mod a11y_tests {
         assert_eq!(jmap_opt.toggled(), Some("False"));
         assert_eq!(
             (jmap_opt.position_in_set(), jmap_opt.size_of_set()),
-            (Some(2), Some(2))
+            (Some(2), Some(3))
         );
-
+        let pop = options
+            .iter()
+            .find(|o| o.label() == Some("POP3"))
+            .expect("POP3 option");
+        assert_eq!(
+            (pop.position_in_set(), pop.size_of_set()),
+            (Some(3), Some(3))
+        );
+        press(cx, pop);
+        redraw(cx);
+        let tree = A11yTree::of(cx);
+        assert_eq!(
+            tree.expect("RadioGroup", &t!("accounts-protocol")).value(),
+            Some("POP3")
+        );
+        tree.expect("TextInput", "Incoming (POP3)");
+        nimbra.read_with(cx, |n, cx| {
+            assert_eq!(
+                n.account_sheet.as_ref().unwrap().imap_port.read(cx).text(),
+                "995"
+            )
+        });
+        let options = tree.children(&tree.expect("RadioGroup", &t!("accounts-protocol")));
+        let jmap_opt = options.iter().find(|o| o.label() == Some("JMAP")).unwrap();
         press(cx, jmap_opt);
         redraw(cx);
         let tree = A11yTree::of(cx);

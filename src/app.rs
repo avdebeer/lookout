@@ -2838,7 +2838,7 @@ impl Nimbra {
             }
         }
         // Fixtures are opt-in, including when OAuth has not been configured.
-        let demo = sample || cfg!(test);
+        let demo = sample || (cfg!(test) && settings.accounts.is_empty());
         // With its Spaces, each sample account has an inbox of its own.
         let mails = match (demo, sample_spaces) {
             (true, true) => crate::data::sample_accounts::inboxes(),
