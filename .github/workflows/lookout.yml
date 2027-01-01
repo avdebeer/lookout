@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2025, macos-26]
+        os: [ubuntu-24.04, windows-2025, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     steps:
@@ -47,10 +47,20 @@ jobs:
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
         with:
           toolchain: stable
-      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+      - name: Select Xcode 26 for Icon Composer
+        if: runner.os == 'macOS'
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_26.3.app/Contents/Developer
+          xcodebuild -version
+      - name: Prepare Windows assembler
         if: runner.os == 'Windows'
-      - uses: ilammy/setup-nasm@72793074d3c8cdda771dba85f6deafe00623038b
-        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command nasm.exe -ErrorAction SilentlyContinue)) {
+            choco install nasm --no-progress -y
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            "$env:ProgramFiles\\NASM" >> $env:GITHUB_PATH
+          }
       - name: Install the build dependencies
         if: runner.os == 'Linux'
         run: |
@@ -85,16 +95,28 @@ jobs:
         shell: bash
         run: scripts/gpui-patch.sh sync
       - name: Check connector and message links
-        shell: bash
-        run: |
-          flags=()
-          if [[ "$RUNNER_OS" == Windows ]]; then flags+=(--features vendored-openssl); fi
-          cargo test --locked --bin lookout-mail "${flags[@]}" -- nextcloud::tests cloud_bridge::tests links::tests::own_scheme_round_trip
-      - name: Windows binaries
+        if: runner.os != 'Windows'
+        run: cargo test --locked --bin lookout-mail -- nextcloud::tests cloud_bridge::tests links::tests::own_scheme_round_trip
+      # Git Bash places its Unix link utility ahead of the MSVC linker.
+      # Keep both Cargo commands in the same Visual Studio developer shell.
+      - name: Check connector and build Windows binaries
         if: runner.os == 'Windows'
-        run: cargo build --release --locked --features vendored-openssl
-        env:
-          RUSTFLAGS: -C target-feature=+crt-static
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\Installer\\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'Visual Studio C++ tools missing' }
+          & "$vs\\Common7\\Tools\\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          $linker = Join-Path $env:VCToolsInstallDir 'bin\\Hostx64\\x64\\link.exe'
+          if (!(Test-Path $linker)) { throw "Missing MSVC linker $linker" }
+          $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = $linker
+          Write-Host "Using $linker"
+          nasm.exe -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked --bin lookout-mail --features vendored-openssl -- nextcloud::tests cloud_bridge::tests links::tests::own_scheme_round_trip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:RUSTFLAGS = '-C target-feature=+crt-static'
+          cargo build --release --locked --features vendored-openssl
       - name: Get the WebView2 setup
         if: runner.os == 'Windows'
         run: |
