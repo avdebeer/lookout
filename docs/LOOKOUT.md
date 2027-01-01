@@ -1,10 +1,10 @@
-# Lookout Mail 1.1.0 preview
+# Lookout Mail 1.1.1 preview
 
 [Development roadmap](ROADMAP.md)
 
 ## Function menu and ribbon
 
-Choose **File** for mail accounts, Spaces, Nextcloud connections, labels and settings. **Home** groups message commands, the Nextcloud workspace and AI. **View** controls the layout, search and appearance. **Help** opens commands, shortcuts, diagnostics and app information. Use the arrows to page through commands in a smaller window. The upper chevron collapses the ribbon. Select any tab to expand it.
+Choose **File → Accounts** to manage mail and Nextcloud. File also provides Spaces, labels and settings. **Home** groups message commands, the Nextcloud workspace and AI. **View** controls the layout, search and appearance. **Help** opens commands, shortcuts, diagnostics and app information. Use the arrows to page through commands in a smaller window. The upper chevron collapses the ribbon. Select any tab to expand it.
 
 ## First launch
 
@@ -14,7 +14,10 @@ Use a test account while evaluating this build. Lookout Mail uses its own deskto
 
 Start with **Settings → Accounts → Add account**. Repeat for each mailbox. For a custom domain choose Another address and Manual setup. The protocol selector offers IMAP, JMAP and POP3. Enter the provider's actual incoming host, outgoing SMTP host and username. Confirm the security mode and port with the provider. POP3 defaults to TLS on 995 or STLS on 110. A temporary IMAP authentication failure means the server could not complete login. Lookout preserves the form and skips SMTP on an incoming error. Retry later and ask the administrator to check the server authentication logs if it recurs.
 
-Use **Settings → Spaces** to create groups and drag mail accounts between them. Under **Settings → Accounts → Nextcloud accounts & Spaces**, choose the destination Space, enter the HTTPS server root, select Sign in and approve in the browser. Repeat with the other accounts. To move an existing connection select the destination and use Move to selected Space. If a Space is deleted or you create your first named Space, reassign any unassigned Nextcloud connections here. Reopen workspaces after changing Spaces.
+1. Click **+** below the ribbon or open **Settings → Spaces**. Create named Spaces such as Personal and Business. Drag each mailbox into its Space, or choose **Settings → Accounts**, open a mailbox and use the **Space** dropdown. This dropdown appears once you have created Spaces.
+2. Open **Settings → Accounts → Nextcloud Account**. Enter the HTTPS server root, including any installation subfolder. Choose the destination Space and click **Sign in**. Approve access in your browser and return to Lookout. Repeat for each account.
+3. To move a Nextcloud account, open **Settings → Accounts** and click the destination Space under the account. A tick marks the current selection. If an account shows **Unassigned** after creating your first Space or deleting a Space, choose its destination here.
+4. Switch Spaces with the tabs below the ribbon, even when the ribbon is collapsed. Save your work and reopen the Nextcloud workspace after switching Spaces or moving a connection.
 
 **POP3 preview.** Use a test mailbox with UIDL support and password authentication. Mail downloads in batches of up to 50 on refresh and polling. Original messages remain on the server, including when deleted locally. Local flags, folders, drafts, labels and Sent copies do not synchronise through POP3. There is no server-side search. A POP3 response is limited to 128 MiB and a line to 1 MiB. This preview sends through authenticated SMTP using the account address. It does not support POP3 aliases, S/MIME or OpenPGP sending. Keep separate backups before removing an account or clearing its data.
 
@@ -57,7 +60,7 @@ On macOS set the same variables before launching the binary inside the app bundl
 
 From a message choose **Nextcloud & AI**, or open the layers button in a draft. A workspace opens on the local loopback address in your default browser. Use only a trusted browser profile. Approve Login Flow v2 on the intended Nextcloud site, including any SSO step, then return to the workspace. The reverse proxy must advertise the same HTTPS host and installation path. Lookout does not follow service redirects.
 
-The workspace lists Nextcloud accounts for the active Space. Confirm the displayed server and identity before uploading. Use account resets the workspace, so save edits first. Contact suggestions use the most recent address-book sync for the current Space while it remains in memory. App passwords use the operating system credential store. Disconnect attempts to revoke the selected authorisation and clears cached suggestions. Check Nextcloud personal security settings if revocation fails. The loopback workspace expires after 30 minutes of inactivity. Close browser tabs containing mail after use.
+The workspace lists Nextcloud accounts for the active Space. Confirm the displayed server and identity before uploading. Use account resets the workspace, so save edits first. Contact suggestions use the most recent address-book sync for the current Space while it remains in memory. App passwords use the operating system credential store. **Disconnect** in **Settings → Accounts** attempts to revoke the selected authorisation and clears cached suggestions. Check Nextcloud personal security settings if revocation fails. The loopback workspace expires after 30 minutes of inactivity. Close browser tabs containing mail after use.
 
 ## Optional Nextcloud web app
 
@@ -68,7 +71,7 @@ Extract the archive into your configured custom apps directory as `lookout/` and
 ```sh
 set -e
 docker exec nextcloud-aio-nextcloud test ! -e /var/www/html/custom_apps/lookout
-docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-1.1.0.tar.gz
+docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-1.1.1.tar.gz
 docker exec -u www-data nextcloud-aio-nextcloud php occ app:enable lookout
 ```
 

@@ -319,7 +319,11 @@ struct Question {
     on_confirm: fn(&mut SettingsWindow, &mut Context<SettingsWindow>),
 }
 
+include!("nextcloud_settings.rs");
+
 pub(super) struct SettingsWindow {
+    cloud_url: Entity<TextInput>,
+    cloud: CloudForm,
     owner: Entity<Nimbra>,
     /// Settings › Accounts › Check for JMAP, by account id: asked only when the user
     /// presses it, never on opening the tab.
@@ -782,6 +786,7 @@ impl SettingsWindow {
         openpgp_passphrase.update(cx, |input, _| input.set_secret(true));
         let alias_address = field(cx, || "name@domain".into());
         let alias_name = field(cx, || t!("settings-alias-name-placeholder"));
+        let cloud_url = field(cx, || "https://cloud.example.com".into());
         let shared_address = field(cx, || "support@example.com".into());
         let custom_hex = field(cx, || "#6e5cf6".into());
         let ai_base = field(cx, || crate::ai::settings::OLLAMA.into());
@@ -875,6 +880,11 @@ impl SettingsWindow {
         }));
         subscriptions.push(cx.subscribe(&openpgp_passphrase, |this, _, event, cx| {
             this.openpgp_passphrase_event(event, cx)
+        }));
+        subscriptions.push(cx.subscribe(&cloud_url, |this, _, event: &InputEvent, cx| {
+            if matches!(event, InputEvent::Enter) {
+                this.start_cloud_login(cx);
+            }
         }));
         subscriptions.push(cx.subscribe(&sig_name, |this, _, event: &InputEvent, cx| {
             if matches!(event, InputEvent::Changed) {
@@ -1005,6 +1015,8 @@ impl SettingsWindow {
             alias_placeholder_for: None,
             alias_error: None,
             alias_anchor: Default::default(),
+            cloud_url,
+            cloud: CloudForm::default(),
             shared_address,
             shared_for: None,
             shared_error: None,
@@ -4704,25 +4716,7 @@ impl SettingsWindow {
             Accounts,
             "add-account",
             "settings-account-add",
-            keywords = ["gmail", "imap", "jmap", "sign in"]
-        );
-        rows.insert(
-            0,
-            button(
-                t,
-                ButtonKind::Secondary,
-                "Nextcloud accounts & Spaces",
-                None,
-            )
-            .id("cloud-accounts")
-            .a11y_button("Nextcloud accounts & Spaces")
-            .stop(self.stops.get("cloud-accounts", cx), t)
-            .press_soft()
-            .on_click(cx.listener(|this, _, _, cx| {
-                this.owner
-                    .update(cx, |n, cx| n.manage_lookout("accounts", cx))
-            }))
-            .into_any_element(),
+            keywords = ["gmail", "imap", "jmap", "pop3", "nextcloud", "sign in"]
         );
         let actions = div().flex().gap(dp(8.)).when(can_add, |d| {
             d.child(
@@ -4816,6 +4810,7 @@ impl SettingsWindow {
             })
             .collect();
         let mut out = vec![
+            self.cloud_accounts(t, cx),
             group_divided(t, None, rows),
             div()
                 .flex()

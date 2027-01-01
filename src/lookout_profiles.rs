@@ -2,11 +2,11 @@ use serde::{Deserialize, Serialize};
 use std::sync::LazyLock;
 
 #[derive(Clone, Serialize, Deserialize)]
-struct Profile {
-    id: String,
-    space: String,
-    uid: String,
-    base: String,
+pub(super) struct Profile {
+    pub(super) id: String,
+    pub(super) space: String,
+    pub(super) uid: String,
+    pub(super) base: String,
 }
 #[derive(Clone, Serialize, Deserialize)]
 struct Registry {
@@ -172,24 +172,19 @@ impl WindowData {
     fn space(&self) -> &str {
         self.meta["space"].as_str().unwrap_or("")
     }
-    fn valid_space(&self, id: &str) -> bool {
-        self.meta["spaces"]
-            .as_array()
-            .is_some_and(|a| a.iter().any(|s| s["id"] == id))
-    }
     fn management(&self) -> bool {
         self.meta["manage"].is_string()
     }
     fn profiles(&self) -> Result<V> {
         data(
-            |d| json!({"profiles":d.profiles.iter().filter(|p|self.management()||p.space==self.space()).collect::<Vec<_>>(),"labels":d.labels,"assigned":d.assignments.get(self.meta["thread"].as_str().unwrap_or(""))}),
+            |d| json!({"profiles":d.profiles.iter().filter(|p|!self.management() && p.space==self.space()).collect::<Vec<_>>(),"labels":d.labels,"assigned":d.assignments.get(self.meta["thread"].as_str().unwrap_or(""))}),
         )
     }
     fn bind(&mut self, id: &str) -> Result<V> {
         let p = data(|d| d.profiles.iter().find(|p| p.id == id).cloned())?
             .context("Account was removed")?;
         ensure!(
-            self.meta["manage"] == "accounts" || p.space == self.space(),
+            !self.management() && p.space == self.space(),
             "Account belongs to another Space"
         );
         ensure!(

@@ -3,10 +3,10 @@
   <h1>Lookout Mail</h1>
   <p><strong>Desktop email for Windows, Linux and macOS</strong><br>
   Multiple mailboxes, optional Nextcloud integration and AI-assisted drafts.</p>
-  <p><a href="https://github.com/avdebeer/lookout/actions/runs/53129516529">Preview downloads</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md">Setup guide</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/avdebeer/lookout/tree/lookout-mail">Source code</a></p>
+  <p><a href="https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail">Preview downloads</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md">Setup guide</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/avdebeer/lookout/tree/lookout-mail">Source code</a></p>
 </div>
 
-## Try Lookout Mail 1.1.0
+## Try Lookout Mail 1.1.1
 
 Lookout Mail is an independent fork of [Nimbra](https://github.com/nimbra-mail/desktop). You can use it as a standalone mail client or connect Nextcloud accounts to turn an email into a calendar event, save attachments to Files or share a discussion in Talk.
 
@@ -14,22 +14,22 @@ Lookout Mail is an independent fork of [Nimbra](https://github.com/nimbra-mail/d
 
 ### Download a test build
 
-Sign in to GitHub, open the [1.1.0 build](https://github.com/avdebeer/lookout/actions/runs/53129516529) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
+Sign in to GitHub, select a successful 1.1.1 job in [preview builds](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
 
 | Package | What to do |
 | --- | --- |
-| [Windows](https://github.com/avdebeer/lookout/actions/runs/53129516529/artifacts/18400571317) | Run `LookoutMail-Setup-1.1.0.exe` from the extracted folder. |
-| [Linux](https://github.com/avdebeer/lookout/actions/runs/53129516529/artifacts/18398104356) | Choose the package for your distribution. |
+| Windows | Run `LookoutMail-Setup-1.1.1.exe` from the extracted folder. |
+| Linux | Choose the package for your distribution. |
 | macOS | Check the build for `LookoutMail-macOS` after the macOS job succeeds. |
-| [Nextcloud companion](https://github.com/avdebeer/lookout/actions/runs/53129516529/artifacts/18397592525) | Optional web app for Nextcloud administrators. The desktop connector works independently. |
+| Nextcloud companion | Optional web app for Nextcloud administrators. The desktop connector works independently. |
 
 Build artifacts expire. For newer packages, check [GitHub Actions](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and select a run with a successful job for your platform.
 
 ## Set up your workspace
 
 1. Choose **Settings → Accounts → Add account** for each mailbox. For your own domain, choose **Another address → Manual setup** and select IMAP, JMAP or POP3.
-2. Open **Settings → Spaces** to group mailboxes by company, project or personal use. Drag each account into its Space.
-3. To connect Nextcloud, open **Settings → Accounts → Nextcloud accounts & Spaces**. Choose a Space, enter your HTTPS server address and approve the sign-in in your browser. Repeat for additional accounts.
+2. Select **+** below the ribbon or open **Settings → Spaces**. Create a Space for each group and drag mailboxes into it. You can also choose **Settings → Accounts → a mailbox → Space**.
+3. Select **Settings → Accounts → Nextcloud Account**. Enter your HTTPS server address, choose a Space, select **Sign in** and approve access in your browser. Repeat for each account. To move a connection, click the destination Space under its name in Accounts. Switch Spaces with the tabs below the ribbon.
 4. Open a message and choose **Nextcloud & AI**, or use the layers button in a draft.
 
 ## What you can do

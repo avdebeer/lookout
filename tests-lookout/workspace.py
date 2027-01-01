@@ -27,10 +27,6 @@ def route(r):
  calls.append((method,path,data,q.headers))
  if path=='context' and mode:
   return r.fulfill(json={'manage':mode,'thread':'thread1','subject':'Example','space':'work','spaces':[{'id':'work','name':'Work'},{'id':'home','name':'Home'}],'registry':registry,'sources':[]})
- if path=='move':
-  args=json.loads(data)
-  next(p for p in profiles if p['id']==args['id'])['space']=args['space']
-  return r.fulfill(json=registry)
  if path=='labels':
   args=json.loads(data)
   if args['action']=='add': registry['labels'].append(args['name'])
@@ -93,11 +89,7 @@ with sync_playwright() as pw:
  assert el('insert').is_visible() and el('copy').is_visible()
  click('customer')
  assert not errors,errors
- mode='accounts'
- page.goto('about:blank');page.goto('http://127.0.0.1:8089/#example')
- el('space').select_option('home')
- action('accountList','Move to selected Space')
- assert profiles[0]['space']=='home'
+ assert not page.locator('#lo-login, #lo-addCloud, #lo-logout').count()
  mode='labels'
  page.goto('about:blank');page.goto('http://127.0.0.1:8089/#example')
  el('newTag').fill('House');click('addTag');action('tagList','Apply');action('tagList','Delete')

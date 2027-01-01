@@ -21,6 +21,7 @@ const IDLE: Duration = Duration::from_secs(1800);
 type Action = (String, Vec<u8>, oneshot::Sender<bool>);
 type Book = Vec<nimbra_core::system_contacts::Match>;
 include!("lookout_profiles.rs");
+include!("cloud_accounts.rs");
 static CONTACTS: RwLock<Option<(String, String, Book)>> = RwLock::new(None);
 pub(super) fn matches(q: &str, space: &str) -> Book {
     let q = q.to_lowercase();
@@ -48,9 +49,7 @@ struct WindowData {
     attachments: Vec<mail::Attachment>,
     local: Vec<std::path::PathBuf>,
     tx: mpsc::UnboundedSender<Action>,
-    pending: Option<(Url, String, String)>,
     bound: Option<Session>,
-    login_space: String,
 }
 #[derive(Clone)]
 struct Session {
@@ -186,7 +185,6 @@ impl WindowData {
             "/context" => {
                 let mut v = self.meta.clone();
                 v.as_object_mut().unwrap().remove("key");
-                v["default"] = json!(std::env::var("LOOKOUT_NEXTCLOUD_URL").unwrap_or_default());
                 v["providers"] = json!(providers());
                 v["registry"] = self.profiles()?;
                 if !self.management()
@@ -204,108 +202,6 @@ impl WindowData {
                     }
                 }
                 return ok(v);
-            }
-            "/start" => {
-                let v = input()?;
-                let base = crate::nextcloud::server(field(&v, "base")?)
-                    .context("Enter an HTTPS Nextcloud address")?;
-                self.login_space = v["space"].as_str().unwrap_or(self.space()).to_string();
-                ensure!(
-                    self.valid_space(&self.login_space)
-                        && (self.meta["manage"] == "accounts" || self.login_space == self.space()),
-                    "Invalid Space"
-                );
-                let spec = require_json(remote(
-                    "POST",
-                    base.join("index.php/login/v2")?.as_str(),
-                    &[("Accept", "application/json")],
-                    &[],
-                )?)?;
-                let poll = Url::parse(field(&spec["poll"], "endpoint")?)?;
-                let login = Url::parse(field(&spec, "login")?)?;
-                ensure!(
-                    poll.origin() == base.origin()
-                        && login.origin() == base.origin()
-                        && poll.path().starts_with(base.path()),
-                    "Nextcloud returned a different origin"
-                );
-                self.pending = Some((base, poll.into(), field(&spec["poll"], "token")?.into()));
-                return ok(json!({"login":login.as_str()}));
-            }
-            "/poll" => {
-                let (base, poll, token) = self.pending.as_ref().context("Start login again")?;
-                let form = url::form_urlencoded::Serializer::new(String::new())
-                    .append_pair("token", token)
-                    .finish();
-                let response = remote(
-                    "POST",
-                    poll,
-                    &[("Content-Type", "application/x-www-form-urlencoded")],
-                    form.as_bytes(),
-                )?;
-                if response.0 == 404 {
-                    return ok(json!({"waiting":true}));
-                }
-                let v = require_json(response)?;
-                ensure!(
-                    crate::nextcloud::server(field(&v, "server")?).as_ref() == Some(base),
-                    "Server path differs from the configured address"
-                );
-                let auth = format!(
-                    "Basic {}",
-                    STANDARD.encode(format!(
-                        "{}:{}",
-                        field(&v, "loginName")?,
-                        field(&v, "appPassword")?
-                    ))
-                );
-                let profile = require_json(remote(
-                    "GET",
-                    base.join("ocs/v2.php/cloud/user?format=json")?.as_str(),
-                    &[
-                        ("Authorization", &auth),
-                        ("OCS-APIRequest", "true"),
-                        ("Accept", "application/json"),
-                    ],
-                    &[],
-                )?)?;
-                let uid = field(&profile["ocs"]["data"], "id")?.to_owned();
-                let id = format!("c10d{}", mail::new_account_id()?);
-                let space = self.login_space.clone();
-                let profile = Profile {
-                    id: id.clone(),
-                    space: space.clone(),
-                    base: base.to_string(),
-                    uid: uid.clone(),
-                };
-                crate::servers::store_password(
-                    &id,
-                    &json!({"uid":uid,"base":base.as_str(),"auth":auth}).to_string(),
-                )?;
-                if let Err(e) = change(|d| {
-                    ensure!(
-                        !d.profiles
-                            .iter()
-                            .any(|p| p.base == profile.base && p.uid == uid),
-                        "Already connected. Select the existing account."
-                    );
-                    d.profiles.push(profile);
-                    Ok(())
-                }) {
-                    crate::servers::forget_password(&id);
-                    return Err(e);
-                }
-                self.bound = Some(Session {
-                    id: id.clone(),
-                    space,
-                    uid: uid.clone(),
-                    base: base.clone(),
-                    auth,
-                });
-                let result =
-                    ok(json!({"uid":uid,"base":base.as_str(),"id":id,"registry":self.profiles()?}));
-                self.pending = None;
-                return result;
             }
             "/source" => {
                 let bytes =
@@ -340,23 +236,6 @@ impl WindowData {
         match route {
             "/select" => return ok(self.bind(field(&input()?, "id")?)?),
             "/labels" => return self.label_update(input()?),
-            "/move" if self.meta["manage"] == "accounts" => {
-                let v = input()?;
-                let id = field(&v, "id")?;
-                let space = field(&v, "space")?;
-                ensure!(self.valid_space(space), "Invalid Space");
-                change(|d| {
-                    d.profiles
-                        .iter_mut()
-                        .find(|p| p.id == id)
-                        .context("Account removed")?
-                        .space = space.into();
-                    Ok(())
-                })?;
-                *CONTACTS.write().unwrap() = None;
-                self.bound = None;
-                return ok(self.profiles()?);
-            }
             _ => {}
         }
         let s = self.bound.clone().context("Choose a Nextcloud account")?;
@@ -368,24 +247,6 @@ impl WindowData {
             "Account changed. Reopen this workspace."
         );
         match route {
-            "/logout" => {
-                let code = remote(
-                    "DELETE",
-                    s.base.join("ocs/v2.php/core/apppassword")?.as_str(),
-                    &[("Authorization", &s.auth), ("OCS-APIRequest", "true")],
-                    &[],
-                )
-                .map(|r| r.0)
-                .unwrap_or(0);
-                change(|d| {
-                    d.profiles.retain(|p| p.id != s.id);
-                    Ok(())
-                })?;
-                crate::servers::forget_password(&s.id);
-                self.bound = None;
-                *CONTACTS.write().unwrap() = None;
-                return ok(json!({"revoked":(200..300).contains(&code)}));
-            }
             "/contacts" => {
                 let rows = input()?;
                 let mut book = vec![];
@@ -707,9 +568,7 @@ impl Nimbra {
             attachments,
             local,
             tx,
-            pending: None,
             bound: None,
-            login_space: String::new(),
         };
         std::thread::Builder::new()
             .name("lookout-workspace".into())

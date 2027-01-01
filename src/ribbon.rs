@@ -26,7 +26,6 @@ enum Command {
     Snooze,
     Print,
     Undo,
-    Accounts,
     Workspace,
     Sidebar,
     List,
@@ -55,7 +54,6 @@ impl Nimbra {
             Snooze => self.open_snooze(None, w, cx),
             Print => self.print_selected(crate::print::Scope::Conversation, cx),
             Undo => self.undo(cx),
-            Accounts => self.manage_lookout("accounts", cx),
             Workspace => self.cloud_workspace(self.menu_state().open.then_some(0), vec![], cx),
             Sidebar => self.toggle_sidebar(cx),
             List => self.toggle_list(cx),
@@ -63,13 +61,131 @@ impl Nimbra {
         }
     }
 
+    fn workspace_tabs(&self, t: &Theme, width: f32, cx: &mut Context<Self>) -> AnyElement {
+        let mut strip = div()
+            .flex()
+            .flex_none()
+            .items_center()
+            .h(dp(34.))
+            .w_full()
+            .px(dp(6.))
+            .bg(t.sidebar)
+            .border_b_1()
+            .border_color(t.border);
+        let spaces = &self.settings.spaces;
+        let active = self.settings.active_space_id();
+        let selected = spaces.iter().position(|s| s.id == active).unwrap_or(0);
+        let overflow = spaces.len() > (((width - 52.) / 124.).floor().max(1.) as usize);
+        let available = width - if overflow { 112. } else { 52. };
+        let count = ((available / 124.).floor().max(1.) as usize).min(spaces.len().max(1));
+        let first = selected
+            .saturating_sub(count / 2)
+            .min(spaces.len().saturating_sub(count));
+        let cell = (available / count as f32).min(186.);
+        if overflow {
+            strip = strip.child(
+                div()
+                    .id("space-tabs-prev")
+                    .role(gpui::Role::Button)
+                    .aria_label("Previous Space")
+                    .cursor_pointer()
+                    .p(dp(6.))
+                    .rounded(dp(4.))
+                    .hover(|d| d.bg(t.hover))
+                    .child(icon("back", 16., t.text2))
+                    .on_click(cx.listener(|n, _, _, cx| n.step_space(-1, cx))),
+            );
+        }
+        if spaces.is_empty() {
+            strip = strip.child(
+                div()
+                    .flex()
+                    .items_center()
+                    .px(dp(10.))
+                    .gap(dp(6.))
+                    .h_full()
+                    .bg(t.surface)
+                    .border_b_2()
+                    .border_color(t.accent_text)
+                    .child(icon("house", 15., t.accent_text))
+                    .child("Default"),
+            );
+        }
+        for (i, space) in spaces.iter().enumerate().skip(first).take(count) {
+            let id = space.id.clone();
+            let on = id == active;
+            let color = space
+                .color
+                .as_deref()
+                .and_then(crate::theme::hex_color)
+                .unwrap_or(t.accent_text);
+            strip = strip.child(
+                div()
+                    .id(("space-tab", i))
+                    .debug_selector(move || format!("space-tab-{i}").into())
+                    .role(gpui::Role::Button)
+                    .aria_label(format!(
+                        "{}{}",
+                        space.name,
+                        if on { " (active Space)" } else { "" }
+                    ))
+                    .cursor_pointer()
+                    .flex()
+                    .items_center()
+                    .h_full()
+                    .w(dp(cell))
+                    .px(dp(10.))
+                    .gap(dp(7.))
+                    .hover(|d| d.bg(t.hover))
+                    .when(on, |d| d.bg(t.surface).border_b_2().border_color(color))
+                    .child(div().flex_none().size(dp(8.)).rounded_full().bg(color))
+                    .child(div().min_w(dp(0.)).truncate().child(space.name.clone()))
+                    .on_click(cx.listener(move |n, _, _, cx| {
+                        if !n.window_covered() {
+                            n.switch_space(&id, cx)
+                        }
+                    })),
+            );
+        }
+        if overflow {
+            strip = strip.child(
+                div()
+                    .id("space-tabs-next")
+                    .role(gpui::Role::Button)
+                    .aria_label("Next Space")
+                    .cursor_pointer()
+                    .p(dp(6.))
+                    .rounded(dp(4.))
+                    .hover(|d| d.bg(t.hover))
+                    .child(icon("next", 16., t.text2))
+                    .on_click(cx.listener(|n, _, _, cx| n.step_space(1, cx))),
+            );
+        }
+        strip
+            .child(
+                div()
+                    .id("workspace-settings")
+                    .role(gpui::Role::Button)
+                    .aria_label("Add or manage Spaces")
+                    .cursor_pointer()
+                    .p(dp(7.))
+                    .rounded(dp(4.))
+                    .hover(|d| d.bg(t.hover))
+                    .child(icon("plus", 16., t.text2))
+                    .on_click(
+                        cx.listener(|n, _, _, cx| n.open_settings_on(Some(Tab::Spaces), None, cx)),
+                    ),
+            )
+            .into_any_element()
+    }
+
     pub(super) fn ribbon_height(&self, size: (f32, f32)) -> f32 {
         if size.0 < 240. || size.1 < 320. {
             0.
         } else if self.ribbon.collapsed {
-            32.
+            66.
         } else {
-            110.
+            144.
         }
     }
 
@@ -174,7 +290,9 @@ impl Nimbra {
             ),
         );
         if folded {
-            return root.into_any_element();
+            return root
+                .child(self.workspace_tabs(t, size.0, cx))
+                .into_any_element();
         }
         let m = self.menu_state();
         let answer = m.answer && !self.in_scheduled();
@@ -182,7 +300,6 @@ impl Nimbra {
             1 => vec![
                 ("Mail", "Accounts", "users", Settings(Tab::Accounts), true),
                 ("Mail", "Spaces", "layers", Settings(Tab::Spaces), true),
-                ("Cloud", "Nextcloud", "link", Accounts, true),
                 ("Organize", "Labels", "tag", Labels, true),
                 (
                     "Organize",
@@ -410,13 +527,32 @@ impl Nimbra {
                 );
             }
         }
-        root.child(bar).into_any_element()
+        root.child(bar)
+            .child(self.workspace_tabs(t, size.0, cx))
+            .into_any_element()
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn workspace_tab_switches_active_space() {
+        let mut app = gpui::TestAppContext::single();
+        let (_guard, _, n, cx, work, home) =
+            super::super::spaces_tests::launched_in_spaces(&mut app);
+        cx.simulate_resize(gpui::size(px(800.), px(720.)));
+        for (i, expected) in [(0, home), (1, work)] {
+            super::super::app_tests::frames(cx, 3);
+            let tab = cx
+                .debug_bounds(if i == 0 { "space-tab-0" } else { "space-tab-1" })
+                .expect("workspace tab");
+            cx.simulate_click(tab.center(), gpui::Modifiers::none());
+            n.read_with(cx, |n, _| {
+                assert_eq!(n.settings.active_space_id(), expected)
+            });
+        }
+    }
     #[test]
     fn ribbon_navigation() {
         let mut app = gpui::TestAppContext::single();

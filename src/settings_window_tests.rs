@@ -4139,3 +4139,28 @@ fn every_setting_a_preset_sets_is_changed_with_the_keyboard() {
     press(settings, cx, "mailbox-names", "left");
     assert_eq!(look(cx).names, MailboxNames::AppleMail);
 }
+
+#[test]
+fn nextcloud_account_form_stays_in_settings() {
+    let mut app = gpui::TestAppContext::single();
+    let (_one, _, n, cx, work, _) = crate::app::spaces_tests::launched_in_spaces(&mut app);
+    n.update(cx, |n, cx| {
+        n.open_settings_on(Some(Tab::Accounts), None, cx)
+    });
+    cx.run_until_parked();
+    let settings = n.read_with(cx, |n, _| n.settings_window.unwrap());
+    press(settings, cx, "cloud-accounts", "enter");
+    settings
+        .update(cx, |s, _, cx| {
+            assert_eq!(s.cloud.target.as_deref(), Some(work.as_str()));
+            s.cloud_url.update(cx, |input, cx| {
+                input.set("http://example.test".into(), 0, cx)
+            });
+            s.start_cloud_login(cx);
+            assert!(s.cloud.status.contains("HTTPS"));
+            assert!(!s.cloud.waiting);
+            s.cancel_cloud(cx);
+            assert!(s.cloud.target.is_none());
+        })
+        .unwrap();
+}
