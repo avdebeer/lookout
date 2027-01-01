@@ -1,30 +1,73 @@
-<p align="center"><img src="assets/LookoutMail.png" alt="Lookout Mail lighthouse" width="120"></p>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/avdebeer/lookout/29636dbaae224f92efc6cd41986caf945247f769/assets/LookoutMail.png" width="128" height="128" alt="Lookout Mail lighthouse and envelope">
+  <h1>Lookout Mail</h1>
+  <p><strong>Desktop email for Windows, Linux and macOS</strong><br>
+  Multiple mailboxes, optional Nextcloud integration and AI-assisted drafts.</p>
+  <p><a href="https://github.com/avdebeer/lookout/actions/runs/53129516529">Preview downloads</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md">Setup guide</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/avdebeer/lookout/tree/lookout-mail">Source code</a></p>
+</div>
 
-# Lookout Mail
+## Try Lookout Mail 1.1.0
 
-A desktop email client for Windows, Linux and macOS based on [Nimbra](https://github.com/nimbra-mail/desktop). This development preview connects messages and drafts to Nextcloud Files, Contacts, Calendar, Tasks, Talk, Deck and optional AI providers.
+Lookout Mail is an independent fork of [Nimbra](https://github.com/nimbra-mail/desktop). You can use it as a standalone mail client or connect Nextcloud accounts to turn an email into a calendar event, save attachments to Files or share a discussion in Talk.
 
-See the [development roadmap](docs/ROADMAP.md) for current priorities, Thunderbird migration and validation milestones.
+> **Development preview.** The Lookout Mail application is on the [`lookout-mail` branch](https://github.com/avdebeer/lookout/tree/lookout-mail), pending [pull request #1](https://github.com/avdebeer/lookout/pull/1). The application code on `main` still reflects the upstream version. Use a test mailbox and back up important data before trying the preview.
 
-## Try the Nextcloud integration
+### Download a test build
 
-Create your Spaces under **Settings → Spaces**. Add IMAP, JMAP and POP3 mailboxes under **Settings → Accounts**, then use **Nextcloud accounts & Spaces** there to connect each Nextcloud identity. Open **Nextcloud & AI** on a message or use the layers button in a draft. Enter your HTTPS Nextcloud address and approve the connection in your browser. The optional [Nextcloud companion](nextcloud/lookout) runs inside Nextcloud with your existing session. The desktop connector works independently.
+Sign in to GitHub, open the [1.1.0 build](https://github.com/avdebeer/lookout/actions/runs/53129516529) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
 
-See [installation, AI configuration and limitations](docs/LOOKOUT.md) before testing. Start with non-sensitive mail and a private test folder. Hosted AI providers are disabled by default on desktop.
+| Package | What to do |
+| --- | --- |
+| [Windows](https://github.com/avdebeer/lookout/actions/runs/53129516529/artifacts/18400571317) | Run `LookoutMail-Setup-1.1.0.exe` from the extracted folder. |
+| [Linux](https://github.com/avdebeer/lookout/actions/runs/53129516529/artifacts/18398104356) | Choose the package for your distribution. |
+| macOS | Check the build for `LookoutMail-macOS` after the macOS job succeeds. |
+| [Nextcloud companion](https://github.com/avdebeer/lookout/actions/runs/53129516529/artifacts/18397592525) | Optional web app for Nextcloud administrators. The desktop connector works independently. |
 
-## Build the preview
+Build artifacts expire. For newer packages, check [GitHub Actions](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and select a run with a successful job for your platform.
 
-Start from a Git checkout and install stable Rust 1.100 or later. Use the [desktop workflow](.github/workflows/lookout.yml) for platform dependencies. From Git Bash or a Unix shell run the following.
+## Set up your workspace
+
+1. Choose **Settings → Accounts → Add account** for each mailbox. For your own domain, choose **Another address → Manual setup** and select IMAP, JMAP or POP3.
+2. Open **Settings → Spaces** to group mailboxes by company, project or personal use. Drag each account into its Space.
+3. To connect Nextcloud, open **Settings → Accounts → Nextcloud accounts & Spaces**. Choose a Space, enter your HTTPS server address and approve the sign-in in your browser. Repeat for additional accounts.
+4. Open a message and choose **Nextcloud & AI**, or use the layers button in a draft.
+
+## What you can do
+
+| Area | Features |
+| --- | --- |
+| Mail | Compose, reply, forward, archive, snooze and print from the collapsible File, Home, View and Help ribbon. |
+| Organisation | Filter the loaded inbox by Team, Calendar, Newsletters or Other. Create, rename, apply and delete local labels. |
+| Files | Save attachments, archive messages as EML, attach cloud files or insert a sharing link. |
+| Contacts and calendars | Look up CardDAV contacts, create CalDAV events and tasks, and add Talk meeting links. |
+| Collaboration | Share selected correspondence in Talk or create a Deck card from a message. |
+| Optional AI | Summarise messages and prepare replies or support drafts for review. Hosted desktop providers are disabled by default. |
+
+### Before using a real mailbox
+
+- **POP3** requires UIDL support. Downloaded messages remain on the server. Local deletions, folders and flags stay on this device.
+- **Retention** defaults to **Eternity** for new profiles. This removes the age limit. Older messages still need to download.
+- **Windows storage** normally lives under `%APPDATA%\Lookout Mail`. The encrypted mail database alone is insufficient for recovery. Lookout does not automatically migrate Nimbra profiles.
+- **Nextcloud** loads contacts and calendars on demand. See the [setup and privacy guide](https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md) for authentication, transfer limits, local storage and AI configuration.
+
+## Build from source
+
+Install stable Rust 1.100 or later and the platform dependencies listed in the [desktop workflow](https://github.com/avdebeer/lookout/blob/lookout-mail/.github/workflows/lookout.yml). Clone the preview branch explicitly.
 
 ```sh
+git clone --branch lookout-mail https://github.com/avdebeer/lookout.git
+cd lookout
 scripts/gpui-patch.sh sync
-cargo run --locked
 ```
 
-On Windows use an MSVC development shell with NASM and Perl, run the patch script in Git Bash, then run `cargo run --locked --features vendored-openssl`. For Linux use `scripts/bundle-linux.sh` and for macOS use `scripts/bundle-macos.sh`. Windows packaging uses Inno Setup 6. Workflow artifacts are previews for testing. This project does not publish them automatically.
+On Linux or macOS run `cargo run --locked`. On Windows apply the patch in Git Bash, then run `cargo run --locked --features vendored-openssl` in an MSVC development shell with NASM and Perl installed.
 
-## Attribution
+For packaging, use `scripts/bundle-linux.sh`, `scripts/bundle-macos.sh` or Inno Setup 6 on Windows. The [optional Nextcloud app](https://github.com/avdebeer/lookout/tree/lookout-mail/nextcloud/lookout) is packaged separately.
 
-Forked from Nimbra 0.1.94 at [ea36866](https://github.com/nimbra-mail/desktop/commit/ea36866496da708d722e8dd3066c5eaa02efed17). Original work © Luan Gjokaj and contributors. This independent fork retains the upstream [GPL v3 or later licence](LICENSE), [app store permission](APP_STORE_EXCEPTION.md) and licence history. Source changes made on 31 December 2026 include desktop branding, packaging, update handling and the initial Nextcloud integration. The original mail engine remains pinned to nimbra-core v0.1.148.
+## Attribution and licence
 
-The archived [upstream README](docs/NIMBRA-UPSTREAM.md) and earlier documentation describe Nimbra. Follow the Lookout Mail workflow for this fork. Please avoid publishing private mail, account details or diagnostics in public issues.
+Based on Nimbra 0.1.94 at [ea36866](https://github.com/nimbra-mail/desktop/commit/ea36866496da708d722e8dd3066c5eaa02efed17). Original work © Luan Gjokaj and contributors. Lookout Mail retains the [GNU GPL v3 or later](LICENSE), [app store permission](APP_STORE_EXCEPTION.md) and [earlier MIT licence history](docs/license-history/MIT-LICENSE.txt).
+
+Lookout Mail changes began on 31 December 2026 and include desktop branding, packaging, update handling, Nextcloud integration, native POP3 and the ribbon. The preview uses nimbra-core v0.1.148. The [original README](https://github.com/avdebeer/lookout/blob/lookout-mail/docs/NIMBRA-UPSTREAM.md) and upstream translations describe Nimbra.
+
+Please keep private correspondence, account details and sensitive diagnostic information out of public issues.
