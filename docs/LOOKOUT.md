@@ -1,4 +1,4 @@
-# Lookout Mail 1.1.2 preview
+# Lookout Mail 1.1.3 preview
 
 [Development roadmap](ROADMAP.md)
 
@@ -29,6 +29,8 @@ Start with **Settings → Accounts → Add account**. Repeat for each mailbox. F
 These names are local to Lookout. They do not change the sender name, address, sign-in details, server folders or Space assignment.
 
 ## Sidebar and local mail
+
+**Settings → Sidebar** contains section visibility and mailbox controls. Expand or collapse Inbox Categories and Tags independently. The local label manager remains available from File. Hiding a section preserves its data.
 
 Select a mailbox to see its account name above **Inbox**. Use the arrow beside Inbox to show or hide standard folders and the folders supplied by the account. Expand a parent folder to see its subfolders. The current folder and its parents stay visible when you collapse a branch. Shortcuts such as Snoozed and Reminders follow the tree. **All inboxes** keeps its combined view. POP3 folders are local.
 
@@ -80,7 +82,7 @@ Extract the archive into your configured custom apps directory as `lookout/` and
 ```sh
 set -e
 docker exec nextcloud-aio-nextcloud test ! -e /var/www/html/custom_apps/lookout
-docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-1.1.2.tar.gz
+docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-1.1.3.tar.gz
 docker exec -u www-data nextcloud-aio-nextcloud php occ app:enable lookout
 ```
 
@@ -94,9 +96,15 @@ Open Lookout Mail in the app menu. Disable with `php occ app:disable lookout` in
 - **Talk and Deck** use Nextcloud user IDs. Review quoted correspondence before sharing it. Public meetings are accessible by link. Create a card before adding an attachment. Message references resolve on a desktop with a registered Lookout handler and access to the original mail.
 - **Billing** is optional. Set `LOOKOUT_FOSSBILLING_URL` to the HTTPS installation root and `LOOKOUT_FOSSBILLING_KEY` to a dedicated API key. A confirmed sender lookup can add the customer reference to a task or Deck draft. It does not modify billing records.
 
+<a id="privacy"></a>
+
 ## AI and privacy
 
-Desktop defaults to Ollama on 127.0.0.1 port 11434 with model llama3.2. Install a local model separately and enter its exact ID. LocalAI uses port 8080. Verify who operates these endpoints and whether they forward data. Nextcloud Assistant requires a configured core:text2text provider. It is the only AI option in the web app. Ask the administrator where requests are processed.
+Windows setup offers an unchecked **Local AI** task. It uses Windows Package Manager to install Ollama for the current user when missing, then downloads qwen2.5:1.5b (about 1 GB plus the engine). Review any prompts. Silent upgrades skip setup. The helper checks the local listener and the model ID prefix. It sets OLLAMA_NO_CLOUD only for processes it starts. Existing Ollama services retain their own configuration. No account data is required for setup.
+
+If Windows blocks scripts, keep the system policy intact. Install the runtime separately from its official source or continue with AI off. Test with synthetic text while disconnected before handling mail. Enable writing assistance separately under Settings → AI, choose Local and select the installed model. The desktop Nextcloud workspace suggests qwen2.5:1.5b on Ollama port 11434. LocalAI uses port 8080 and LM Studio uses port 1234.
+
+External services show a red warning and an information control. Nextcloud Assistant may delegate requests to a third party. A loopback endpoint can also proxy external requests. The application cannot verify the full route. Verify who operates these endpoints and whether they forward data. Nextcloud Assistant requires a configured core:text2text provider. It is the only AI option in the web app. Ask the administrator where requests are processed.
 
 For hosted desktop models, set `LOOKOUT_AI_ALLOW` to a comma-separated subset of `OpenAI,Gemini,Claude,Mistral,Groq,NVIDIA`. Supply each selected key through the process environment as `LOOKOUT_OPENAI_KEY`, `LOOKOUT_GEMINI_KEY`, `LOOKOUT_CLAUDE_KEY`, `LOOKOUT_MISTRAL_KEY`, `LOOKOUT_GROQ_KEY` or `LOOKOUT_NVIDIA_KEY`. Restart and enter a model ID supported by that account. Use managed secrets. This is local configuration, not a centrally enforced policy. Never commit credentials.
 

@@ -82,8 +82,16 @@ with sync_playwright() as pw:
  click('tab-talk');click('rooms');click('meet');click('send');click('sendFile')
  click('tab-deck');click('boards');el('member').fill('ada');click('newCard');click('cardFile')
  assert any(p.endswith('/attachments') and b'example bytes' in d for m,p,d,h in calls)
- click('tab-ai');click('generate');assert el('output').input_value()=='Summarised locally';click('insert')
- el('provider').select_option('Nextcloud Assistant');click('generate');assert el('output').input_value()=='Assistant response'
+ click('tab-ai')
+ assert el('aiInfo').is_hidden()
+ el('model').fill('example:cloud')
+ assert el('aiInfo').is_visible()
+ el('provider').select_option('Gemini')
+ assert el('aiInfo').is_visible()
+ el('provider').select_option('Ollama')
+ assert el('aiInfo').is_hidden()
+ click('generate');assert el('output').input_value()=='Summarised locally';click('insert')
+ el('provider').select_option('Nextcloud Assistant');assert el('aiInfo').is_visible();click('generate');assert el('output').input_value()=='Assistant response'
  el('job').select_option('Support request');click('generate')
  assert all(el(k).is_hidden() for k in ['toDeck','toTask','fileAI'])
  assert el('insert').is_visible() and el('copy').is_visible()

@@ -130,15 +130,38 @@ impl Nimbra {
             .py(dp(5.))
             .text_size(dp(13.))
             .text_color(t.text2);
-        let mut names = vec![("Inbox categories".to_owned(), None)];
-        for name in ["Team", "Calendar", "Newsletters", "Other"] {
-            names.push((name.to_string(), Some(name.to_string())))
+        let mut names = Vec::new();
+        for (key, title, visible) in [
+            (
+                "lookout-categories",
+                "Inbox Categories",
+                self.sidebar_prefs.categories,
+            ),
+            ("lookout-tags", "Tags", self.sidebar_prefs.tags),
+        ] {
+            if !visible {
+                continue;
+            }
+            let open = !self.settings.collapsed.iter().any(|s| s == key);
+            names.push((
+                format!("{} {title}", if open { "▾" } else { "▸" }),
+                None,
+                key,
+            ));
+            if !open {
+                continue;
+            }
+            if key == "lookout-categories" {
+                for name in ["Team", "Calendar", "Newsletters", "Other"] {
+                    names.push((name.to_string(), Some(name.to_string()), key));
+                }
+            } else {
+                for name in data(|d| d.labels.clone()).unwrap_or_default() {
+                    names.push((name.clone(), Some(format!("label:{name}")), key));
+                }
+            }
         }
-        names.push(("Local labels  ·  Manage".into(), None));
-        for name in data(|d| d.labels.clone()).unwrap_or_default() {
-            names.push((name.clone(), Some(format!("label:{name}"))))
-        }
-        for (i, (name, filter)) in names.into_iter().enumerate() {
+        for (i, (name, filter, key)) in names.into_iter().enumerate() {
             let active = filter.is_some() && self.lookout_filter == filter;
             group = group.child(
                 div()
@@ -153,8 +176,8 @@ impl Nimbra {
                     .hover(|d| d.bg(t.hover))
                     .child(if active { format!("✓ {name}") } else { name })
                     .on_click(cx.listener(move |this, _, _, cx| {
-                        if i == 5 {
-                            this.manage_lookout("labels", cx);
+                        if filter.is_none() {
+                            this.toggle_fold(key, cx);
                             return;
                         }
                         let next = filter

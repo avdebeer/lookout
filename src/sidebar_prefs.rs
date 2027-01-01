@@ -6,6 +6,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct SidebarPrefs {
+    pub categories: bool,
+    pub mailbox: bool,
+    pub tags: bool,
     /// A section with hidden mailboxes ends with a row saying how many ("4 hidden"), to
     /// show them for now. Off, they come back from Settings › Appearance › Sidebar, or a
     /// right-click on the row while it is there.
@@ -22,6 +25,9 @@ pub struct SidebarPrefs {
 impl Default for SidebarPrefs {
     fn default() -> Self {
         SidebarPrefs {
+            categories: true,
+            mailbox: true,
+            tags: true,
             hidden_row: true,
             show_space_switcher: true,
             titles_in_view: true,
@@ -90,4 +96,10 @@ mod tests {
         assert!(parse(br#"{"hidden_row":false}"#).show_space_switcher);
         assert!(!parse(br#"{"show_space_switcher":false}"#).show_space_switcher);
     }
+}
+
+#[test]
+fn older_sidebar_settings_show_all_sections() {
+    let prefs = parse(br#"{"hidden_row":false}"#);
+    assert!(prefs.categories && prefs.mailbox && prefs.tags && !prefs.hidden_row);
 }

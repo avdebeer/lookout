@@ -20,8 +20,8 @@ AppId={{9F71D53F-14FE-4F21-9577-98AA92696820}
 AppName=Lookout Mail
 AppVersion={#AppVersion}
 AppVerName=Lookout Mail {#AppVersion}
-AppPublisher=Lookout Mail
-AppPublisherURL=https://github.com/avdebeer/lookout
+AppPublisher=Bear Metal Software
+AppPublisherURL=https://www.BearMetalSoftware.com
 AppSupportURL=https://github.com/avdebeer/lookout
 VersionInfoVersion={#AppVersion}
 VersionInfoProductName=Lookout Mail
@@ -53,9 +53,11 @@ ChangesAssociations=yes
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
+Name: "localai"; Description: "Install Ollama and download Qwen 2.5 1.5B for local AI (optional, model ~1 GB)"; GroupDescription: "Local AI"; Flags: unchecked checkedonce
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
+Source: "setup-local-ai.ps1"; DestDir: "{tmp}"; Tasks: localai; Flags: deleteafterinstall
 Source: "{#SourceDir}\lookout-mail.exe"; DestDir: "{app}"; Flags: ignoreversion
 ; The assistants' helper (src/bin/lookout-mail-mcp.rs), started by assistants from here.
 Source: "{#SourceDir}\lookout-mail-mcp.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -99,6 +101,7 @@ Root: HKCU; Subkey: "Software\Classes\LookoutMail.eml\shell\open\command"; Value
 Root: HKCU; Subkey: "Software\Classes\.eml\OpenWithProgids"; ValueType: none; ValueName: "LookoutMail.eml"; Flags: uninsdeletevalue
 
 [Run]
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -File ""{tmp}\setup-local-ai.ps1"""; Tasks: localai; StatusMsg: "Setting up optional local AI..."; Flags: skipifsilent waituntilterminated runasoriginaluser
 Filename: "{tmp}\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing Microsoft Edge WebView2..."; Check: NeedsWebView2; Flags: waituntilterminated
 Filename: "{app}\lookout-mail.exe"; Description: "Open Lookout Mail"; Flags: nowait postinstall skipifsilent
 ; An update Lookout Mail runs quietly once it has quit (src/update_windows.rs): /RELAUNCH=1 when

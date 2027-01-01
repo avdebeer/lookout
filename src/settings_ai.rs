@@ -166,7 +166,7 @@ impl SettingsWindow {
         } else {
             (
                 t!("settings-ai-sends-to", provider = where_to(&settings)),
-                t.amber,
+                t.rose,
             )
         };
         let title = t!("settings-ai-provider");
@@ -175,6 +175,9 @@ impl SettingsWindow {
             .id("ai-provider-group")
             .role(Role::Group)
             .aria_label(t!("settings-ai-provider-label"))
+            .when(!settings.stays_local(), |d| {
+                d.border_1().border_color(t.rose).rounded(dp(8.))
+            })
             .child(choice)
             .into_any_element();
         out.push(group(
@@ -213,6 +216,15 @@ impl SettingsWindow {
                             .role(Role::Label)
                             .aria_label(where_text),
                     )
+                    .when(!settings.stays_local(), |d| d.child(
+                        button(t,ButtonKind::Secondary,"ⓘ External service",None)
+                        .id("ai-external-info").a11y_button("External processing information")
+                        .stop(self.stops.get("ai-external-info",cx),t)
+                        .on_click(|_,window,cx|{
+                            let _ = window.prompt(gpui::PromptLevel::Warning,"External AI processing",
+                                Some("Message content, addresses, prompts and selected context may leave this computer. The provider may retain data or process it in another country. Check your organisation’s policy and the provider’s terms before sharing. Remove confidential details or switch to a verified offline model."),&["Close"],cx);
+                        })
+                    ))
                     .into_any_element(),
             ],
         ));

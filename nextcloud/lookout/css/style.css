@@ -35,3 +35,12 @@ body:has(>main#lookout){margin:0;background:#edf1f6}
 #lookout header a{color:white}
 #lookout :focus-visible{outline:3px solid #d89612;outline-offset:2px}
 @media(max-width:760px){#lookout .lo-grid{grid-template-columns:1fr}#lookout nav{flex-direction:row;overflow:auto}#lookout .lo-page{padding:10px}#lookout article,#lookout details{padding:15px}}
+
+#lo-provider.lo-external, #lo-aiNote.lo-external, #lo-aiInfo {
+  color: #a21225;
+  background: #fff1f2;
+  border: 1px solid #bb2035;
+  border-radius: 6px;
+  padding: .5rem;
+}
+#lo-aiInfo[hidden] { display: none; }

@@ -72,6 +72,8 @@ impl Listed {
 
 /// What the sidebar draws, as `Nimbra::sidebar` draws it.
 pub struct Sidebar<'a> {
+    pub show_mailbox: bool,
+    pub show_tags: bool,
     /// The accounts' ids, in the sidebar's order.
     pub accounts: Vec<String>,
     /// The account shown.
@@ -389,9 +391,13 @@ impl Sidebar<'_> {
         match section {
             "accounts" => self.several(),
             "split" => (self.demo || !self.split.is_empty()) && !self.every,
-            "mailbox" | "labels" => true,
+            "mailbox" => self.show_mailbox,
+            "labels" => true,
             "smart" => !self.smart.is_empty(),
-            "tags" => self.proton() || (!self.demo && (self.has_tags() || self.keeps_tags)),
+            "tags" => {
+                self.show_tags
+                    && (self.proton() || (!self.demo && (self.has_tags() || self.keeps_tags)))
+            }
             "shared" => !self.demo && !self.shared_groups().is_empty(),
             _ => false,
         }
@@ -1071,6 +1077,9 @@ impl Sidebar<'_> {
         };
         let inbox_kept = holds.is_some() && self.inbox_kept();
         for key in ["split", "mailbox", "smart", "labels", "tags"] {
+            if (key == "mailbox" && !self.show_mailbox) || (key == "tags" && !self.show_tags) {
+                continue;
+            }
             if tree && key == "labels" {
                 continue;
             }
@@ -1418,6 +1427,8 @@ mod tests {
 
     fn sidebar<'a>(accounts: &[String], collapsed: &'a [String], mailbox: View) -> Sidebar<'a> {
         Sidebar {
+            show_mailbox: true,
+            show_tags: true,
             accounts: accounts.to_vec(),
             shown: "",
             mailbox,
@@ -1882,6 +1893,21 @@ mod tests {
         "Work",
         "INBOX/Work/Clients",
     ];
+
+    #[test]
+    fn hidden_shortcuts_keep_the_account_tree() {
+        let ids = ids(1);
+        let mut bar = inbox_sidebar(&ids, &["Work", "Tag"], &[], View::Inbox);
+        bar.label_tags = vec![false, true];
+        bar.show_tags = false;
+        bar.show_mailbox = false;
+        let rows = bar.rows();
+        assert!(!rows.contains(&Row::Section("mailbox")));
+        assert!(!rows.contains(&Row::Mailbox(View::Starred)));
+        assert!(!rows.contains(&Row::Mailbox(View::Label(1))));
+        assert!(rows.contains(&Row::Mailbox(View::Label(0))));
+        assert!(rows.contains(&Row::Mailbox(View::Inbox)));
+    }
 
     #[test]
     fn account_tree_keeps_nested_folders_above_shortcuts() {

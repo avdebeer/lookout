@@ -298,9 +298,12 @@ impl Settings {
     /// Whether requests stay on this machine.
     pub fn stays_local(&self) -> bool {
         match self.provider {
-            Provider::Local => true,
+            Provider::Local => {
+                http::endpoint(&self.local_base).is_ok_and(|u| http::is_local(&u))
+                    && !cloud_model(&self.local_model)
+            }
             Provider::Custom => http::endpoint(&self.custom_base)
-                .map(|u| http::is_local(&u))
+                .map(|u| http::is_local(&u) && !cloud_model(&self.custom_model))
                 .unwrap_or(false),
             _ => false,
         }
@@ -1029,4 +1032,18 @@ mod tests {
         let json = serde_json::to_string(&Settings::default()).unwrap();
         assert!(!json.contains("key\""));
     }
+}
+
+pub(crate) fn cloud_model(model: &str) -> bool {
+    let name = model.trim().to_ascii_lowercase();
+    name.ends_with(":cloud") || name.ends_with("-cloud") || name.starts_with("cloud/")
+}
+#[test]
+fn cloud_model_via_localhost_needs_warning() {
+    let s = Settings {
+        local_model: "example:cloud".into(),
+        ..Default::default()
+    };
+    assert!(!s.stays_local());
+    assert!(s.needs_notice());
 }

@@ -421,6 +421,8 @@ impl Nimbra {
     pub(super) fn sidebar_now(&self) -> keyboard::Sidebar<'_> {
         let every = self.every_mode();
         keyboard::Sidebar {
+            show_mailbox: self.sidebar_prefs.mailbox,
+            show_tags: self.sidebar_prefs.tags,
             // The Space shown's: its rows, and ⌘1 to ⌘9.
             accounts: self
                 .settings
@@ -2598,17 +2600,19 @@ impl Nimbra {
             .children(split_hidden)
             .when(!demo, |d| d.child(self.lookout_sidebar(t, cx)))
             // The first smart mailbox is made here; then they have a section, with its own +.
-            .child(
-                div()
-                    .flex()
-                    .items_center()
-                    .child(mailbox_toggle.flex_1())
-                    .when(bar.smart.is_empty(), |d| {
-                        d.child(new_smart("new-smart-first", cx))
-                    }),
-            )
-            .children(mailbox_rows)
-            .children(mailbox_hidden)
+            .when(bar.show_mailbox, |d| {
+                d.child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .child(mailbox_toggle.flex_1())
+                        .when(bar.smart.is_empty(), |d| {
+                            d.child(new_smart("new-smart-first", cx))
+                        }),
+                )
+                .children(mailbox_rows)
+                .children(mailbox_hidden)
+            })
             .when(!bar.smart.is_empty(), |d| {
                 d.child(
                     div()

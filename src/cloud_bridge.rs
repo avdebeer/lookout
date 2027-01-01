@@ -306,9 +306,10 @@ impl WindowData {
     }
 }
 
-const MODELS: [(&str, &str); 8] = [
+const MODELS: [(&str, &str); 9] = [
     ("Ollama", "http://127.0.0.1:11434/v1/chat/completions"),
     ("LocalAI", "http://127.0.0.1:8080/v1/chat/completions"),
+    ("LM Studio", "http://127.0.0.1:1234/v1/chat/completions"),
     ("OpenAI", "https://api.openai.com/v1/chat/completions"),
     (
         "Gemini",
@@ -330,7 +331,7 @@ fn providers() -> Vec<&'static str> {
     MODELS
         .iter()
         .filter(|(name, _)| {
-            matches!(*name, "Ollama" | "LocalAI")
+            matches!(*name, "Ollama" | "LocalAI" | "LM Studio")
                 || allowed.split(',').any(|s| {
                     s.trim().eq_ignore_ascii_case(name)
                         && !var(&format!("{}_KEY", name.to_uppercase())).is_empty()
@@ -348,6 +349,10 @@ fn ai(v: V) -> Result<Reply> {
     ensure!(
         !model.is_empty() && model.len() < 200 && prompt.len() <= 100000,
         "Specify a model and use less than 100 KB of text"
+    );
+    ensure!(
+        !crate::ai::settings::cloud_model(model) || v["externalConsent"] == true,
+        "Confirm external processing first"
     );
     let key = var(&format!("{}_KEY", name.to_uppercase()));
     let auth = format!("Bearer {key}");

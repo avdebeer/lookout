@@ -206,10 +206,11 @@ pub(super) enum Tab {
     Diagnostics,
     Filters,
     SmartMailboxes,
+    Sidebar,
 }
 
 impl Tab {
-    const ALL: [Tab; 15] = [
+    const ALL: [Tab; 16] = [
         Tab::General,
         Tab::Accounts,
         Tab::Appearance,
@@ -225,14 +226,16 @@ impl Tab {
         Tab::Diagnostics,
         Tab::Filters,
         Tab::SmartMailboxes,
+        Tab::Sidebar,
     ];
 
     /// The order the sections are drawn (and ↑ ↓ and the page keys go) in: Spaces after
     /// Accounts. ⌘1 to ⌘9 go by `ALL`, so they keep the sections they had.
-    const DRAWN: [Tab; 15] = [
+    const DRAWN: [Tab; 16] = [
         Tab::General,
         Tab::Accounts,
         Tab::Spaces,
+        Tab::Sidebar,
         Tab::Appearance,
         Tab::Reading,
         Tab::Composing,
@@ -256,6 +259,7 @@ impl Tab {
         match self {
             Tab::General => "settings-tab-general",
             Tab::Accounts => "settings-tab-accounts",
+            Tab::Sidebar => "settings-sidebar",
             Tab::Appearance => "settings-tab-appearance",
             Tab::Reading => "settings-tab-reading",
             Tab::Composing => "settings-tab-composing",
@@ -276,6 +280,7 @@ impl Tab {
         match self {
             Tab::General => "zap",
             Tab::Accounts => "users",
+            Tab::Sidebar => "sidebar",
             Tab::Appearance => "sun",
             Tab::Reading => "mail",
             Tab::Composing => "draft",
@@ -1923,6 +1928,7 @@ impl Render for SettingsWindow {
             Tab::Accounts => self.accounts(&t, cx),
             Tab::Appearance if self.on_color_rules() => self.color_rules_page(&t, cx),
             Tab::Appearance => self.appearance(&t, cx),
+            Tab::Sidebar => self.sidebar_groups(&t, cx),
             Tab::Reading => self.reading(&t, cx),
             Tab::Composing => match self.edited_template(cx) {
                 Some(template) => self.template_page(&t, &template, cx),
@@ -5730,7 +5736,6 @@ impl SettingsWindow {
                 cx,
             ),
         ])
-        .chain(self.sidebar_groups(t, cx))
         .collect()
     }
 
@@ -5818,7 +5823,7 @@ impl SettingsWindow {
         let row_switch = self.toggle(
             t,
             setting!(
-                Appearance,
+                Sidebar,
                 "sidebar-hidden-row",
                 "settings-sidebar-hidden-row",
                 "settings-sidebar-hidden-row-detail"
@@ -5834,7 +5839,7 @@ impl SettingsWindow {
         );
         let names = self.owner.read(cx).look.names;
         let names_setting = setting!(
-            Appearance,
+            Sidebar,
             "mailbox-names",
             "settings-mailbox-names",
             "settings-mailbox-names-detail",
@@ -5863,7 +5868,7 @@ impl SettingsWindow {
         let titles_switch = self.toggle(
             t,
             setting!(
-                Appearance,
+                Sidebar,
                 "sidebar-titles",
                 "settings-sidebar-titles",
                 "settings-sidebar-titles-detail",
@@ -5878,11 +5883,42 @@ impl SettingsWindow {
                 crate::sidebar_prefs::save(prefs);
             },
         );
+        let prefs = self.owner.read(cx).sidebar_prefs;
+        let mut sections = Vec::new();
+        for (id, title, on) in [
+            ("show-categories", "Inbox Categories", prefs.categories),
+            ("show-mailbox", "Mailbox", prefs.mailbox),
+            ("show-tags", "Tags", prefs.tags),
+        ] {
+            let control = self
+                .toggle_control(t, id, on, cx, move |n| {
+                    let mut next = n.sidebar_prefs;
+                    match id {
+                        "show-categories" => next.categories = !next.categories,
+                        "show-mailbox" => next.mailbox = !next.mailbox,
+                        _ => next.tags = !next.tags,
+                    }
+                    if n.lookout_filter.as_deref().is_some_and(|k| {
+                        if k.starts_with("label:") {
+                            !next.tags
+                        } else {
+                            !next.categories
+                        }
+                    }) {
+                        n.lookout_filter = None;
+                    }
+                    n.sidebar_prefs = next;
+                    crate::sidebar_prefs::save(next);
+                })
+                .aria_label(title);
+            sections.push(row(t, title, "", control));
+        }
         vec![
+            group(t, Some("Visible sections"), sections),
             self.setting_group(
                 t,
                 setting!(
-                    Appearance,
+                    Sidebar,
                     "sidebar-mailboxes",
                     "settings-sidebar",
                     keywords = ["mailboxes", "folders", "hide", "show", "split inbox"]
@@ -12567,7 +12603,13 @@ impl SettingsWindow {
                             .size_full(),
                         ),
                 )
-                .child(crate::ui::wordmark(t.text))
+                .child(
+                    div()
+                        .text_size(dp(24.))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .child("Lookout Mail"),
+                )
+                .child(meta("Bear Metal Software · Bear Metal Office", t.text2))
                 .child({
                     // The version, and what the last check for a new one found (said as it
                     // changes).
@@ -12772,7 +12814,23 @@ impl SettingsWindow {
                                 .on_click(cx.listener(|this, _, _, cx| {
                                     this.show(Tab::Diagnostics, None, cx)
                                 }))
-                        }),
+                        })
+                        .child("·")
+                        .child(about_link(
+                            t,
+                            "about-source",
+                            "GitHub".into(),
+                            "https://github.com/avdebeer/lookout",
+                            self.stops.get("about-source", cx),
+                        ))
+                        .child("·")
+                        .child(about_link(
+                            t,
+                            "about-nimbra",
+                            "Built on Nimbra".into(),
+                            "https://github.com/nimbra-mail/desktop",
+                            self.stops.get("about-nimbra", cx),
+                        )),
                 )
                 .into_any_element(),
         ]
@@ -12984,8 +13042,9 @@ fn alias_refused(refused: crate::settings::AliasRefused) -> SharedString {
 }
 
 /// Nimbra's site and its policies, linked from About.
-const HOMEPAGE: &str = "https://github.com/avdebeer/lookout";
-const PRIVACY: &str = "https://github.com/avdebeer/lookout/blob/main/docs/LOOKOUT.md#privacy";
+const HOMEPAGE: &str = "https://www.BearMetalSoftware.com";
+const PRIVACY: &str =
+    "https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md#privacy";
 const TERMS: &str = "https://github.com/avdebeer/lookout/blob/main/LICENSE";
 
 /// A small text link that opens `url` in the browser.

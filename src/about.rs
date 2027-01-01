@@ -6,12 +6,12 @@
 /// Where the links in the panel go.
 const SOURCE: &str = "https://github.com/avdebeer/lookout";
 const LICENSE: &str = "https://github.com/avdebeer/lookout/blob/main/LICENSE";
-const CHANGELOG: &str = "https://github.com/avdebeer/lookout/blob/main/CHANGELOG.md";
+const CHANGELOG: &str = "https://github.com/avdebeer/lookout/releases";
 
 /// The paragraph under the version, and the links after it (label, address).
 fn credits() -> (String, Vec<(gpui::SharedString, &'static str)>) {
     let text = format!(
-        "{} · Based on Nimbra (nimbra-mail/desktop)",
+        "{} · Bear Metal Software · Thanks to the Nimbra team and contributors",
         t!("system-about-credits")
     );
     (
@@ -19,7 +19,12 @@ fn credits() -> (String, Vec<(gpui::SharedString, &'static str)>) {
         vec![
             (t!("system-about-source-code"), SOURCE),
             (t!("system-about-license"), LICENSE),
-            (t!("system-about-changelog"), CHANGELOG),
+            ("GitHub Releases".into(), CHANGELOG),
+            ("Website".into(), "https://www.BearMetalSoftware.com"),
+            (
+                "Built on Nimbra".into(),
+                "https://github.com/nimbra-mail/desktop",
+            ),
         ],
     )
 }
@@ -144,7 +149,16 @@ mod tests {
             .iter()
             .map(|(start, length, _)| String::from_utf16(&units[*start..start + length]).unwrap())
             .collect();
-        assert_eq!(labels, ["Source code", "License", "Changelog"]);
+        assert_eq!(
+            labels,
+            [
+                "Source code",
+                "License",
+                "GitHub Releases",
+                "Website",
+                "Built on Nimbra"
+            ]
+        );
         assert!(text.starts_with("© 2026 Luan Gjokaj."));
     }
 }

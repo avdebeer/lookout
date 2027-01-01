@@ -26,7 +26,7 @@ settings-ai-missing-program = The program isn't installed where Lookout Mail loo
 settings-ai-missing-address = This address can't be used: it needs https, or plain http to localhost. Until it's fixed, writing help stays hidden in your mail.
 settings-ai-provider = Where requests go
 settings-ai-provider-label = Provider
-settings-ai-stays-local = Stays on this { -device }: your mail isn't sent anywhere.
+settings-ai-stays-local = Local endpoint. Check that the model runs offline and does not forward requests.
 # { $provider }: a company ("Anthropic") or a service's address.
 settings-ai-sends-to = Sends the mail you ask about, and the emails Lookout Mail finds to answer your questions, to { $provider }, under its terms.
 settings-ai-voice = Write like me
