@@ -6,22 +6,22 @@ app-notice-view = Visa
 app-cancel = Avbryt
 app-settings-window = Inställningar
 
-## Where Nimbra keeps sign-ins and mail on this computer.
+## Where Lookout Mail keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra kunde inte läsa din inloggning från { -secrets }. Inget har raderats och du är fortfarande inloggad. Försök igen och tillåt åtkomst om { $os ->
+app-keychain-refused = Lookout Mail kunde inte läsa din inloggning från { -secrets }. Inget har raderats och du är fortfarande inloggad. Försök igen och tillåt åtkomst om { $os ->
         [linux] skrivbordet
        *[other] { -os }
     } frågar.
 app-keychain-waiting = { $os ->
         [linux] Skrivbordet
        *[other] { -os }
-    } kanske ber om ditt lösenord eller din tillåtelse, kanske bakom ett annat fönster. Nimbra fortsätter så fort det finns ett svar.
-app-store-unavailable = Nimbra kunde inte öppna det som sparas på din { -device }. Inget har raderats. Tillåt åtkomst till { $os ->
+    } kanske ber om ditt lösenord eller din tillåtelse, kanske bakom ett annat fönster. Lookout Mail fortsätter så fort det finns ett svar.
+app-store-unavailable = Lookout Mail kunde inte öppna det som sparas på din { -device }. Inget har raderats. Tillåt åtkomst till { $os ->
         [macos] nyckelringen
         [windows] Autentiseringshanteraren
        *[linux] nyckelringen
-    } och öppna Nimbra igen.
-app-keyring-unavailable = Nimbra kan inte spara eller läsa din inloggning: nyckelringen startade inte. Installera eller starta en som erbjuder Secret Service, till exempel GNOME Keyring, KWallet eller KeePassXC, och försök igen.
+    } och öppna Lookout Mail igen.
+app-keyring-unavailable = Lookout Mail kan inte spara eller läsa din inloggning: nyckelringen startade inte. Installera eller starta en som erbjuder Secret Service, till exempel GNOME Keyring, KWallet eller KeePassXC, och försök igen.
 
 ## Mailbox names, as titles.
 
@@ -70,7 +70,7 @@ app-list-changed = Listan ändrades under tiden, så inget gjordes.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Inloggningen för { $whose } har gått ut. Byt till kontot för att ansluta igen.
 app-another-sign-in-expired = Inloggningen för ett annat konto har gått ut. Byt till det för att ansluta igen.
-app-portable-unguarded = Nimbra kunde inte göra sina mappar på den här enheten privata. Andra som använder den här datorn kan öppna och ändra dem.
+app-portable-unguarded = Lookout Mail kunde inte göra sina mappar på den här enheten privata. Andra som använder den här datorn kan öppna och ändra dem.
 app-microsoft-expired = Din Microsoft-inloggning har gått ut. Logga in igen för att fortsätta.
 app-password-refused = Servern tar inte längre emot kontots lösenord. Logga in igen för att fortsätta.
 app-token-refused = Servern tar inte längre emot kontots API-token. Logga in igen för att fortsätta.
@@ -85,9 +85,9 @@ app-delete-forever-title = { $n ->
     }
 app-delete-forever-body = De raderas från servern för gott. Det går inte att ångra.
 app-delete-forever = Radera för alltid
-# An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
+# An assistant (Claude, Cursor…) connects to Lookout Mail for the first time. { $name } is the app.
 app-allow-assistant-title = Tillåt { $name }?
-app-allow-assistant-body = { $name } vill använda Nimbras assistentverktyg. Den når bara de konton du slår på i Inställningar › MCP-assistenter, och Nimbra frågar dig innan något skickas. E-post som den läser går till assistentens leverantör.
+app-allow-assistant-body = { $name } vill använda Lookout Mails assistentverktyg. Den når bara de konton du slår på i Inställningar › MCP-assistenter, och Lookout Mail frågar dig innan något skickas. E-post som den läser går till assistentens leverantör.
 app-allow-assistant = Tillåt
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Skicka åt { $name }?
@@ -106,8 +106,8 @@ app-assistant-send-unknown = Du har aldrig skrivit till { $people }.
 app-assistant-send-in = Skickas om { $n } s
 app-assistant-sending = Skickar åt { $name }…
 app-assistant-unsent = Inte skickat. Utkastet finns kvar i Utkast.
-# Edit was pressed on an assistant's message while another one is being written in Nimbra.
-app-assistant-edit-busy = Avsluta eller stäng först det som är öppet i Nimbra och redigera sedan det här meddelandet.
+# Edit was pressed on an assistant's message while another one is being written in Lookout Mail.
+app-assistant-edit-busy = Avsluta eller stäng först det som är öppet i Lookout Mail och redigera sedan det här meddelandet.
 # Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
 app-assistant-edit-changed = Det här utkastet har ändrats under tiden. Här är det som det ser ut nu, utan ändringarna du gjorde i konversationen.
 # In the command palette, while an assistant's question waits in its own window: goes to it.
@@ -140,7 +140,7 @@ app-assistant-setting-then = Ändras till
 app-assistant-setting-on = På
 app-assistant-setting-off = Av
 app-assistant-suggest-title = Får { $name } föreslå ändringar i det här utkastet?
-app-assistant-suggest-body = { $name } vill föreslå ändringar i ”{ $subject }” i { $account }. Du godkänner eller avvisar dem i meddelandet. Tills du avslutar Nimbra kan den läsa det du skriver i det här utkastet och föreslå igen.
+app-assistant-suggest-body = { $name } vill föreslå ändringar i ”{ $subject }” i { $account }. Du godkänner eller avvisar dem i meddelandet. Tills du avslutar Lookout Mail kan den läsa det du skriver i det här utkastet och föreslå igen.
 app-assistant-settings-title = { $n ->
         [1] Får { $name } ändra en inställning?
        *[other] Får { $name } ändra { $n } inställningar?
@@ -158,7 +158,7 @@ app-assistant-settings-shortcut = Kortkommando: { $action }
 app-assistant-settings-hide-sidebar = Göm sidofältet
 app-assistant-settings-hidden-mailboxes = Dolda brevlådor
 app-full-access-title = En behörighet till
-app-full-access-body = Att radera permanent kräver full åtkomst till din e-post hos Google, något Nimbra inte ber om förrän det behövs. Google öppnas i webbläsaren så att du kan tillåta det; inget raderas förrän du gör det.
+app-full-access-body = Att radera permanent kräver full åtkomst till din e-post hos Google, något Lookout Mail inte ber om förrän det behövs. Google öppnas i webbläsaren så att du kan tillåta det; inget raderas förrän du gör det.
 app-full-access-continue = Fortsätt i webbläsaren
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -203,7 +203,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Logga in igen
 app-status-sign-in = Logga in
-app-status-microsoft-ended = Microsoft avslutade kontots inloggning. Nimbra öppnar Microsoft i webbläsaren så att du kan logga in igen.
+app-status-microsoft-ended = Microsoft avslutade kontots inloggning. Lookout Mail öppnar Microsoft i webbläsaren så att du kan logga in igen.
 app-status-waiting-microsoft = Väntar på Microsoft
 app-status-waiting-google = Väntar på Google
 app-status-finish-in-browser = Slutför inloggningen i webbläsaren och kom sedan tillbaka hit.
@@ -214,7 +214,7 @@ app-status-own-servers = E-postservern tar inte längre emot kontots lösenord. 
 app-status-connect = Anslut din inkorg
 app-status-first-gmail = Lägg till Gmail med ett applösenord från ditt Google-konto, eller valfri annan adress. Din e-post stannar på din { -device }, krypterad.
 app-status-add-gmail = Lägg till Gmail
-app-status-google = Nimbra öppnar Google i webbläsaren för inloggning. Appen kan läsa och arkivera din e-post och skicka det du skriver. Att radera e-post för alltid kräver först din tillåtelse hos Google.
+app-status-google = Lookout Mail öppnar Google i webbläsaren för inloggning. Appen kan läsa och arkivera din e-post och skicka det du skriver. Att radera e-post för alltid kräver först din tillåtelse hos Google.
 app-status-connect-gmail = Anslut Gmail
 app-status-failed = Något gick fel
 app-status-try-again = Försök igen
@@ -225,7 +225,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Hämtar din inkorg
 app-status-few-seconds = Det tar några sekunder.
-app-welcome-private = Nimbra loggar in hos din leverantör. Din e-post stannar på din { -device }, krypterad.
+app-welcome-private = Lookout Mail loggar in hos din leverantör. Din e-post stannar på din { -device }, krypterad.
 app-status-other-address = Använd en annan adress
 app-google-before = Har du loggat in med Google förut?
 app-use-google-sign-in = Använd Google-inloggning
@@ -247,7 +247,7 @@ app-mailbox-back-from-snooze = Tillbaka från snooze
 # An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }: senast uppdaterat { $time }
-# The same, when it has not answered since Nimbra started.
+# The same, when it has not answered since Lookout Mail started.
 app-mailbox-not-checked = { $account }: kunde inte kontrolleras för ny e-post
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = Utkastet raderades inte: { $error }
@@ -267,8 +267,8 @@ app-diagnostics-body =
 
 app-contacts-about = Föreslår adresser, hittar personer i sökningen och visar deras bilder, från kontakterna på den här Macen. Inget skickas någonstans.
 app-contacts-restricted = Apple Kontakter är inte tillgängligt på den här Macen.
-app-contacts-denied = Nimbra får inte läsa dina kontakter. Du kan tillåta det i Systeminställningar.
-app-contacts-not-asked = Nimbra behöver din tillåtelse för att läsa dina kontakter.
+app-contacts-denied = Lookout Mail får inte läsa dina kontakter. Du kan tillåta det i Systeminställningar.
+app-contacts-not-asked = Lookout Mail behöver din tillåtelse för att läsa dina kontakter.
 app-contacts-waiting = Väntar på att macOS ska be dig om åtkomst.
 app-contacts-not-read = Dina kontakter kunde inte läsas.
 app-contacts-reading = Läser dina kontakter.
@@ -316,8 +316,8 @@ app-downloads = Hämtade filer
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = E-postservern tar tid på sig att svara: en stor brevlåda kan ta några minuter första gången. Nimbra fortsätter försöka själv; du behöver inte göra något.
-app-loading-rate-limited = E-posttjänsten bad Nimbra att sakta ner en stund. Appen fortsätter försöka själv; du behöver inte göra något.
+app-loading-slow = E-postservern tar tid på sig att svara: en stor brevlåda kan ta några minuter första gången. Lookout Mail fortsätter försöka själv; du behöver inte göra något.
+app-loading-rate-limited = E-posttjänsten bad Lookout Mail att sakta ner en stund. Appen fortsätter försöka själv; du behöver inte göra något.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
@@ -329,7 +329,7 @@ app-cooldown-left = Försöker igen om { $time }
 app-cooldown-now = Försöker igen…
 # The card's title, and the notification when that starts.
 app-cooldown-title = Synkronisering pausad
-app-cooldown-body = { $account } har nått sin e-posttjänsts gräns. Nimbra försöker igen själv om { $time }.
+app-cooldown-body = { $account } har nått sin e-posttjänsts gräns. Lookout Mail försöker igen själv om { $time }.
 
 ## For screen readers: the main window's panes.
 

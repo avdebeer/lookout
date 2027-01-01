@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = Показанный ящик
 subscriptions-picked = Выбрано: { $n }
 subscriptions-pick-none = Снять все отметки
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails =
     { $n ->
         [one] { $n } письмо
@@ -72,8 +72,8 @@ subscriptions-watch = Отправитель, который пишет вам �
 subscriptions-why-page = Отписка только на сайте
 subscriptions-why-email = Отписка только по почте
 subscriptions-why-refused = Автоматический запрос отклонён
-subscriptions-why-unreached = Nimbra не удалось связаться
-subscriptions-why-unsure = Nimbra закрылась до ответа
+subscriptions-why-unreached = Lookout Mail не удалось связаться
+subscriptions-why-unsure = Lookout Mail закрылась до ответа
 subscriptions-why-still-writes = Всё ещё пишет вам после отписки
 subscriptions-opened-page = Вы открыли страницу. Готово?
 subscriptions-opened-email = Вы подготовили письмо. Оно отправлено?

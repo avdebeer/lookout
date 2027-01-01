@@ -65,6 +65,7 @@ pub(super) enum MessageAction {
     ForwardAsAttachment,
     /// The raw RFC 5322 message (.eml), shown in the source viewer (`raw_source.rs`).
     ViewSource,
+    Nextcloud,
     /// The link to it (`message_links`), by its Message-ID.
     CopyLink,
     Print,
@@ -83,7 +84,7 @@ impl MessageAction {
             Self::Answer(_) => 0,
             Self::EditDraft | Self::MarkUnreadFromHere | Self::ForwardAsAttachment => 1,
             Self::AiSummarize | Self::AiTranslate | Self::TextSize | Self::ToggleLight => 2,
-            Self::Print | Self::SaveAll | Self::CopyLink | Self::ViewSource => 3,
+            Self::Print | Self::SaveAll | Self::CopyLink | Self::ViewSource | Self::Nextcloud => 3,
             Self::Person
             | Self::Category
             | Self::Filter
@@ -4777,7 +4778,7 @@ impl Nimbra {
             ));
         }
         if !draft {
-            if nimbra_core::links::message_link(&header.message_id).is_some() {
+            if crate::links::message_link(&header.message_id).is_some() {
                 items.push((
                     MessageAction::CopyLink,
                     "link",
@@ -4785,6 +4786,7 @@ impl Nimbra {
                 ));
             }
             if !demo && !header.key.is_empty() {
+                items.push((MessageAction::Nextcloud, "layers", "Nextcloud & AI".into()));
                 items.push((
                     MessageAction::ViewSource,
                     "file-code",
@@ -5413,6 +5415,7 @@ impl Nimbra {
                 Some(MessageAction::ForwardAsAttachment) => {
                     self.forward_message_as_attachment(at, cx)
                 }
+                Some(MessageAction::Nextcloud) => self.cloud_workspace(Some(at), vec![], cx),
                 Some(MessageAction::ViewSource) => {
                     let host = self
                         .more_from

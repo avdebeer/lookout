@@ -29,10 +29,10 @@ ai-source-local = { $os ->
 
 settings-tab-ai = AI
 settings-ai-on = Pomoc s psaním
-settings-ai-on-detail = Shrnutí, překlady a úpravy od modelu, který si vybereš. Nimbra nemá žádný vlastní server: požadavky jdou jen tam, kam určíš.
+settings-ai-on-detail = Shrnutí, překlady a úpravy od modelu, který si vybereš. Lookout Mail nemá žádný vlastní server: požadavky jdou jen tam, kam určíš.
 settings-ai-missing-model = Níže vyberte model. Do té doby zůstane Pomoc s psaním v poště skrytá.
 settings-ai-missing-key = Níže přidejte svůj klíč API. Do té doby zůstane Pomoc s psaním v poště skrytá.
-settings-ai-missing-program = Program není nainstalován tam, kde ho Nimbra hledá. Nainstalujte ho a přihlaste se, nebo vyberte jiného poskytovatele. Do té doby zůstane Pomoc s psaním v poště skrytá.
+settings-ai-missing-program = Program není nainstalován tam, kde ho Lookout Mail hledá. Nainstalujte ho a přihlaste se, nebo vyberte jiného poskytovatele. Do té doby zůstane Pomoc s psaním v poště skrytá.
 settings-ai-missing-address = Tuto adresu nelze použít: potřebuje https, nebo prosté http na localhost. Dokud to nebude opraveno, zůstane Pomoc s psaním v poště skrytá.
 settings-ai-provider = Kam jdou požadavky
 settings-ai-provider-label = Poskytovatel
@@ -42,7 +42,7 @@ settings-ai-stays-local = Zůstává { $os ->
        *[linux] na tomto počítači
     }: tvoje pošta se nikam neposílá.
 # { $provider }: a company ("Anthropic") or a service's address.
-settings-ai-sends-to = Poštu, na kterou se ptáš, a e-maily, které Nimbra najde k zodpovězení tvých otázek, posílá do: { $provider }, podle jeho podmínek.
+settings-ai-sends-to = Poštu, na kterou se ptáš, a e-maily, které Lookout Mail najde k zodpovězení tvých otázek, posílá do: { $provider }, podle jeho podmínek.
 settings-ai-voice = Psát jako já
 settings-ai-voice-detail-local = Ukáže modelu až 10 tvých odeslaných e-mailů, aby jeho texty zněly jako od tebe. Zůstávají v tomto počítači.
 # { $provider }: a company ("Anthropic") or a service's address.
@@ -101,11 +101,11 @@ settings-ai-cli-program = Program
 settings-ai-cli-missing = Nenalezeno. Nainstaluj ho, přihlas se a pak tohle otevři znovu.
 settings-ai-cli-model-detail = Výchozí je model, který zvolí Claude Code. Ostatní jsou vždy jeho nejnovější model daného druhu.
 settings-ai-codex-model-detail = Model, který za tebe zvolí Codex.
-settings-ai-claude-code-note = Běží přes tvůj vlastní Claude Code, v rámci tvého plánu Claude a podle podmínek Anthropic. Nimbra nikdy nečte tvoje přihlášení a nedává mu žádné nástroje.
-settings-ai-codex-note = Běží přes tvůj vlastní Codex, v rámci tvého plánu ChatGPT nebo klíče a podle podmínek OpenAI. Nimbra nikdy nečte tvoje přihlášení a zastaví ho, když se pokusí použít nástroj.
+settings-ai-claude-code-note = Běží přes tvůj vlastní Claude Code, v rámci tvého plánu Claude a podle podmínek Anthropic. Lookout Mail nikdy nečte tvoje přihlášení a nedává mu žádné nástroje.
+settings-ai-codex-note = Běží přes tvůj vlastní Codex, v rámci tvého plánu ChatGPT nebo klíče a podle podmínek OpenAI. Lookout Mail nikdy nečte tvoje přihlášení a zastaví ho, když se pokusí použít nástroj.
 settings-ai-gemini-note = Klíč získáš v Google AI Studiu, z projektu Cloud se zapnutou fakturací. Na bezplatné úrovni Googlu může být to, co odešleš, použito ke zlepšování jeho produktů a mohou to číst jeho posuzovatelé.
 settings-ai-antigravity-model-detail = Modely, které tvůj Antigravity nabízí. Výchozí je ten, který zvolí sám.
-settings-ai-antigravity-note = Běží přes tvůj vlastní Antigravity, v rámci tvého účtu Google nebo klíče a podle podmínek Googlu. Nimbra nikdy nečte tvoje přihlášení a zastaví ho, když se pokusí použít nástroj. Potřebuje verzi 1.5.1 nebo novější.
+settings-ai-antigravity-note = Běží přes tvůj vlastní Antigravity, v rámci tvého účtu Google nebo klíče a podle podmínek Googlu. Lookout Mail nikdy nečte tvoje přihlášení a zastaví ho, když se pokusí použít nástroj. Potřebuje verzi 1.5.1 nebo novější.
 settings-ai-try = Vyzkoušet
 settings-ai-try-detail = Opraví krátkou větu, aby se ověřilo, že odpovídá.
 settings-ai-try-button = Vyzkoušet
@@ -113,9 +113,9 @@ settings-ai-try-running = Ptám se…
 # { $answer }: the model's answer.
 settings-ai-try-worked = Funguje to: „{ $answer }“
 settings-ai-facts = Jak to funguje
-settings-ai-fact-server = Nimbra nemá žádnou službu AI ani server mezi tebou a poskytovatelem: mluví přímo s tím, kterého si vybereš, s tvým vlastním klíčem nebo přihlášením.
+settings-ai-fact-server = Lookout Mail nemá žádnou službu AI ani server mezi tebou a poskytovatelem: mluví přímo s tím, kterého si vybereš, s tvým vlastním klíčem nebo přihlášením.
 settings-ai-fact-review = Model nic neodešle, nepřesune ani nezmění. Každou odpověď vidíš nejdřív ty a vybíráš, co si necháš.
-settings-ai-fact-tools = Modely dostanou text, na který se ptáš, nebo e-maily, které Nimbra najde k zodpovězení tvé otázky, a nic jiného: žádné nástroje ani soubory.
+settings-ai-fact-tools = Modely dostanou text, na který se ptáš, nebo e-maily, které Lookout Mail najde k zodpovězení tvé otázky, a nic jiného: žádné nástroje ani soubory.
 
 ## The reader's card
 
@@ -227,11 +227,11 @@ ai-error-no-such-model = Ten model není k dispozici. Vyber jiný v Nastavení �
 ai-error-too-long = Na tento model je to příliš dlouhé.
 ai-error-provider = Poskytovatel tentokrát nedokázal odpovědět.
 ai-error-bad-answer = Odpověď se nepodařilo přečíst.
-ai-error-cli-missing = Program není nainstalovaný tam, kde ho Nimbra hledá.
+ai-error-cli-missing = Program není nainstalovaný tam, kde ho Lookout Mail hledá.
 ai-error-cli-signed-out = Není přihlášený. Otevři ho v terminálu a nejdřív se přihlas.
-ai-error-tool-refused = Pokusil se použít nástroj, a tak ho Nimbra zastavila.
+ai-error-tool-refused = Pokusil se použít nástroj, a tak ho Lookout Mail zastavila.
 ai-error-cli-outdated = Tato verze je pro Nimbru příliš stará. Aktualizuj ji a zkus to znovu.
-ai-error-cli-extras = Má nastavené hooky nebo servery MCP, které by se mohly spustit dřív, než je Nimbra zastaví. Odeber je, nebo zvol jiného poskytovatele.
+ai-error-cli-extras = Má nastavené hooky nebo servery MCP, které by se mohly spustit dřív, než je Lookout Mail zastaví. Odeber je, nebo zvol jiného poskytovatele.
 ai-error-timed-out = Odpověď nepřišla včas.
 ai-error-cancelled = Zastaveno.
 

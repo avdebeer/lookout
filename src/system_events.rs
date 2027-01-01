@@ -299,8 +299,7 @@ impl Nimbra {
             return;
         }
         if !crate::update::enabled() {
-            self.update_status = Some(t!("system-update-not-here"));
-            self.notice = Some(t!("system-update-not-here-notice"));
+            cx.open_url(crate::update::DOWNLOAD_PAGE);
             cx.notify();
             return;
         }
@@ -583,7 +582,7 @@ impl Nimbra {
                     return;
                 }
                 // A link to an email opens it in a window of its own (`message_links`).
-                if let Some(link) = urls.iter().find(|url| nimbra_core::links::is_link(url)) {
+                if let Some(link) = urls.iter().find(|url| crate::links::is_link(url)) {
                     self.open_message_link(link, cx);
                     return;
                 }
@@ -2017,7 +2016,7 @@ mod window_tests {
         let fake = Fake::new("me@example.com");
         let mut app = gpui::TestAppContext::single();
         let (_one, nimbra, cx) = signed_in(&mut app, fake.clone());
-        // What the launcher's action starts Nimbra with (linux/com.riangle.nimbra.desktop).
+        // What the launcher's action starts Nimbra with (linux/io.github.avdebeer.lookout.desktop).
         event(&nimbra, cx, from_app("mailto:"));
         assert!(nimbra.read_with(cx, |nimbra, _| nimbra.compose.is_some()));
         cx.simulate_keystrokes("escape");

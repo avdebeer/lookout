@@ -27,8 +27,8 @@ actions-menu-first-sync-count =
        *[other] { $n } wątku
     }
 
-# The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+# The update pill. { $version } is Lookout Mail's version number.
+actions-menu-version = Lookout Mail { $version }
 actions-menu-restart = Uruchom ponownie
 actions-menu-update = Uaktualnij
 actions-menu-updating = Uaktualnianie do Nimbry { $version }…
@@ -65,7 +65,7 @@ actions-menu-copy-link = Kopiuj link
 actions-menu-save-image = Zapisz obraz jako…
 actions-menu-copy-image = Kopiuj obraz
 actions-menu-open-image = Otwórz obraz
-actions-menu-copy-nimbra-link = Kopiuj link Nimbra
+actions-menu-copy-nimbra-link = Kopiuj link Lookout Mail
 actions-link-copied = Skopiowano link
 actions-address-copied = Skopiowano adres
 

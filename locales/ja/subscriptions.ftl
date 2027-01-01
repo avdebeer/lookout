@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = 表示中のメールボックス
 subscriptions-picked = { $n }件を選択中
 subscriptions-pick-none = すべての選択を解除
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails = { $n } 通
 subscriptions-opened = { $n } 通中 { $opened } 通を開封
 subscriptions-marked-read = { $n } 通中 { $read } 通が既読
@@ -60,8 +60,8 @@ subscriptions-watch = 3日後もメールを送ってくる送信者は、もう
 subscriptions-why-page = Webサイトでのみ解除できます
 subscriptions-why-email = メールでのみ解除できます
 subscriptions-why-refused = 自動の依頼が拒否されました
-subscriptions-why-unreached = Nimbraが接続できませんでした
-subscriptions-why-unsure = 回答の前にNimbraが終了しました
+subscriptions-why-unreached = Lookout Mailが接続できませんでした
+subscriptions-why-unsure = 回答の前にLookout Mailが終了しました
 subscriptions-why-still-writes = 登録解除後もメールが届いています
 subscriptions-opened-page = ページを開きました。完了しましたか？
 subscriptions-opened-email = メールを用意しました。送信しましたか？

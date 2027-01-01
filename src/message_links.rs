@@ -1,4 +1,4 @@
-//! Links to an email (`nimbra://message/<Message-ID>`, `nimbra_core::links`; core's
+//! Links to an email (`lookout-mail://message/<Message-ID>`, `crate::links`; core's
 //! `docs/links.md`): opening one that another app hands over, and Copy Nimbra link in the list's
 //! and each message's menus.
 //!
@@ -6,7 +6,7 @@
 //! someone their own mail.
 
 use super::*;
-use nimbra_core::links::{self, Link};
+use crate::links::{self, Link};
 use nimbra_core::listing::Row;
 use nimbra_core::mailstore::MailStore;
 

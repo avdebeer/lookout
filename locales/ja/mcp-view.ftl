@@ -1,5 +1,5 @@
-# Nimbra's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
-# draft to change and send. Short: they are often narrow. The buttons Nimbra has elsewhere
+# Lookout Mail's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
+# draft to change and send. Short: they are often narrow. The buttons Lookout Mail has elsewhere
 # (Archive, Reply, Send…) keep their words from there.
 
 ## The list of emails
@@ -27,8 +27,8 @@ mcp-view-more-emails =
 # { $name } is a person or a company.
 mcp-view-blocked = { $name }をブロックしました
 mcp-view-left-list = { $name }の登録を解除しました
-# Nimbra is asking in a small window of its own.
-mcp-view-answer-there = Nimbraのウインドウで回答してください。
+# Lookout Mail is asking in a small window of its own.
+mcp-view-answer-there = Lookout Mailのウインドウで回答してください。
 # The user said no there.
 mcp-view-nothing-changed = 何も変更されていません。
 mcp-view-mailbox-empty = このメールボックスにはもう何もありません。
@@ -53,11 +53,11 @@ mcp-view-not-all = 一部のメールはアーカイブできませんでした�
 mcp-view-file-opened = { $file }をコンピュータで開きました。
 # Sent as the user's own words to the assistant, which then writes a draft. A request, as
 # one speaks to an assistant.
-mcp-view-ask-reply = Nimbraの一覧で選んだメールに返信して
+mcp-view-ask-reply = Lookout Mailの一覧で選んだメールに返信して
 # The assistant's app can't take that message.
 mcp-view-ask-yourself = このメールへの返信は、会話の中で頼んでください。
 mcp-view-opening = 開いています…
-mcp-view-cut = このメールの続きはNimbraにあります。
+mcp-view-cut = このメールの続きはLookout Mailにあります。
 
 ## The draft
 
@@ -69,32 +69,32 @@ mcp-view-draft-text = 下書きの本文
 mcp-view-from = 差出人：{ $address }
 # For screen readers: takes a recipient off. { $name } is their name or address.
 mcp-view-remove = { $name }を削除
-# A button, for screen readers and as a tooltip: opens the draft in Nimbra's composer.
-mcp-view-open-in-nimbra = Nimbraで開く
-mcp-view-opened-in-nimbra = Nimbraの作成画面で開いています。
+# A button, for screen readers and as a tooltip: opens the draft in Lookout Mail's composer.
+mcp-view-open-in-nimbra = Lookout Mailで開く
+mcp-view-opened-in-nimbra = Lookout Mailの作成画面で開いています。
 # A button: goes on in the conversation after all.
 mcp-view-edit-here = ここで編集
-# Under the text: what Nimbra adds below it.
+# Under the text: what Lookout Mail adds below it.
 mcp-view-signed-quoted = この下に署名と引用されたメッセージが入ります。
 mcp-view-signed = この下に署名が入ります。
 mcp-view-quoted = この下に引用されたメッセージが入ります。
 # What became of the draft.
-mcp-view-made = 下書きを作成しました。Nimbraで確認できます。
+mcp-view-made = 下書きを作成しました。Lookout Mailで確認できます。
 # This account doesn't let assistants ask to send.
-mcp-view-send-from-nimbra = 下書きを作成しました。Nimbraから送信してください。
+mcp-view-send-from-nimbra = 下書きを作成しました。Lookout Mailから送信してください。
 # Seen on a phone, where nothing can be pressed.
-mcp-view-send-from-computer = 下書きを作成しました。コンピュータのNimbraから送信してください。
-mcp-view-edits = 変更内容はメッセージと一緒に送信されます。開くと、変更がNimbraに保存されます。
+mcp-view-send-from-computer = 下書きを作成しました。コンピュータのLookout Mailから送信してください。
+mcp-view-edits = 変更内容はメッセージと一緒に送信されます。開くと、変更がLookout Mailに保存されます。
 mcp-view-edited = ここで変更済み
-mcp-view-confirm-there = Nimbraでの確認を待っています…
+mcp-view-confirm-there = Lookout Mailでの確認を待っています…
 # The user said yes, and can still undo it for a few seconds.
-mcp-view-queued = 確認済み：Nimbraが送信しています。
+mcp-view-queued = 確認済み：Lookout Mailが送信しています。
 mcp-view-sent = 送信しました。
 mcp-view-not-sent = 送信されませんでした。
 mcp-view-deleted = 下書きを削除しました。
-mcp-view-gone = この下書きは送信または削除されたか、Nimbraで引き継がれました。
-mcp-view-scheduled = Nimbraで送信予約されています。変更するには、Nimbraで予約をキャンセルしてください。
-# The draft was changed in Nimbra or by the assistant while it was changed here. The two
+mcp-view-gone = この下書きは送信または削除されたか、Lookout Mailで引き継がれました。
+mcp-view-scheduled = Lookout Mailで送信予約されています。変更するには、Lookout Mailで予約をキャンセルしてください。
+# The draft was changed in Lookout Mail or by the assistant while it was changed here. The two
 # buttons after it choose a version.
 mcp-view-changed = この下書きは、その間に別の場所で変更されました。
 mcp-view-see-theirs = 新しい方を見る
@@ -102,11 +102,11 @@ mcp-view-keep-mine = 自分の方を残す
 
 ## When something doesn't work
 
-mcp-view-failed = うまくいきませんでした。しばらくしてからもう一度お試しいただくか、Nimbraで操作してください。
+mcp-view-failed = うまくいきませんでした。しばらくしてからもう一度お試しいただくか、Lookout Mailで操作してください。
 mcp-view-error-level = このアカウントでは許可されていません。「設定 › MCPアシスタント」で変更できます。
-mcp-view-error-busy = Nimbraは処理中です。しばらくしてからもう一度お試しください。
+mcp-view-error-busy = Lookout Mailは処理中です。しばらくしてからもう一度お試しください。
 mcp-view-error-too-many = 一度にリクエストが多すぎます。1分後にもう一度お試しください。
-mcp-view-error-asking = Nimbraが別の確認をしています。先にそちらに回答してください。
-mcp-view-error-open = Nimbraで別のものが開いています。先に終えるか閉じてください。
+mcp-view-error-asking = Lookout Mailが別の確認をしています。先にそちらに回答してください。
+mcp-view-error-open = Lookout Mailで別のものが開いています。先に終えるか閉じてください。
 # Someone new was accepted or blocked already.
 mcp-view-error-answered = 回答を待っている人はもういません。

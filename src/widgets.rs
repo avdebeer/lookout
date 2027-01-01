@@ -21,7 +21,7 @@ use serde::Serialize;
 use crate::integration::{self, Event};
 
 /// The widgets' program, as its signature names it.
-const IDENTIFIER: &str = "com.riangle.nimbra.widgets";
+const IDENTIFIER: &str = "io.github.avdebeer.lookout.widgets";
 
 /// The socket's name in the data folder; `macos/Widgets` and its entitlements name it too.
 const SOCKET: &str = "widget.sock";
@@ -121,7 +121,7 @@ pub fn start() {
                 continue;
             };
             if !crate::mcp::peer::signed_as(&stream, IDENTIFIER) {
-                eprintln!("nimbra: refused a program that is not Nimbra's widgets");
+                eprintln!("nimbra: refused a program that is not Lookout Mail's widgets");
                 continue;
             }
             std::thread::spawn(move || answer(stream, ask_the_app));

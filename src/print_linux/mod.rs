@@ -123,7 +123,7 @@ pub async fn print(
         Err(_) => return in_viewer(fns, run, page, title).await,
     };
     let title = if title.trim().is_empty() {
-        "Nimbra"
+        "Lookout Mail"
     } else {
         title
     };
@@ -263,7 +263,7 @@ fn file_name(title: &str) -> String {
         .trim_end();
     let name: String = name.chars().take(80).collect();
     if name.is_empty() {
-        "Nimbra".into()
+        "Lookout Mail".into()
     } else {
         name
     }
@@ -278,7 +278,7 @@ mod tests {
         assert_eq!(file_name("Q4 / budget"), "Q4   budget");
         // No folder in it, nor a leading dot.
         assert_eq!(file_name("../../etc"), "etc");
-        assert_eq!(file_name("  "), "Nimbra");
+        assert_eq!(file_name("  "), "Lookout Mail");
         assert_eq!(file_name("a\nb"), "a b");
         assert_eq!(file_name(&"x".repeat(200)).len(), 80);
     }

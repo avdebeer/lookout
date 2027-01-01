@@ -53,7 +53,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mail non ha caselle smart che non siano già qui.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Escluse per una condizione che Nimbra non ha: { $names }.
+smart-import-left-out = Escluse per una condizione che Lookout Mail non ha: { $names }.
 smart-import-unreadable = Quel file non contiene le caselle smart di Apple Mail. Scegli SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Scegli SyncedSmartMailboxes.plist in ~/Library/Mail/V10/MailData. La cartella Library è nascosta: premi ⇧⌘G e digita il percorso.

@@ -6,22 +6,22 @@ app-notice-view = Vezi
 app-cancel = Anulează
 app-settings-window = Setări
 
-## Where Nimbra keeps sign-ins and mail on this computer.
+## Where Lookout Mail keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra nu a putut citi datele de conectare din { -secrets }. Nu s-a șters nimic și sunteți în continuare conectat. Încercați din nou și permiteți accesul dacă { $os ->
+app-keychain-refused = Lookout Mail nu a putut citi datele de conectare din { -secrets }. Nu s-a șters nimic și sunteți în continuare conectat. Încercați din nou și permiteți accesul dacă { $os ->
         [linux] desktopul
        *[other] { -os }
     } vă cere.
 app-keychain-waiting = { $os ->
         [linux] Desktopul
        *[other] { -os }
-    } poate vă cere parola sau permisiunea, poate în spatele altei ferestre. Nimbra continuă imediat ce primește un răspuns.
-app-store-unavailable = Nimbra nu a putut deschide ce păstrează pe acest { -device }. Nu s-a șters nimic. Permiteți accesul la { $os ->
+    } poate vă cere parola sau permisiunea, poate în spatele altei ferestre. Lookout Mail continuă imediat ce primește un răspuns.
+app-store-unavailable = Lookout Mail nu a putut deschide ce păstrează pe acest { -device }. Nu s-a șters nimic. Permiteți accesul la { $os ->
         [macos] portchei
         [windows] Managerul de acreditări
        *[linux] inelul de chei
-    } și redeschideți Nimbra.
-app-keyring-unavailable = Nimbra nu poate păstra sau citi autentificarea dumneavoastră: inelul de chei nu a pornit. Instalați sau porniți unul care oferă Secret Service, de exemplu GNOME Keyring, KWallet sau KeePassXC, apoi încercați din nou.
+    } și redeschideți Lookout Mail.
+app-keyring-unavailable = Lookout Mail nu poate păstra sau citi autentificarea dumneavoastră: inelul de chei nu a pornit. Instalați sau porniți unul care oferă Secret Service, de exemplu GNOME Keyring, KWallet sau KeePassXC, apoi încercați din nou.
 
 ## Mailbox names, as titles.
 
@@ -70,7 +70,7 @@ app-list-changed = Lista s-a schimbat între timp, așa că nu s-a făcut nimic.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Conectarea pentru { $whose } a expirat. Treceți la acel cont pentru a vă reconecta.
 app-another-sign-in-expired = Conectarea pentru alt cont a expirat. Treceți la acel cont pentru a vă reconecta.
-app-portable-unguarded = Nimbra nu a putut face folderele sale de pe această unitate private. Alte persoane care folosesc acest PC le pot deschide și modifica.
+app-portable-unguarded = Lookout Mail nu a putut face folderele sale de pe această unitate private. Alte persoane care folosesc acest PC le pot deschide și modifica.
 app-microsoft-expired = Conectarea la Microsoft a expirat. Conectați-vă din nou pentru a continua.
 app-password-refused = Serverul nu mai acceptă parola acestui cont. Conectați-vă din nou pentru a continua.
 app-token-refused = Serverul nu mai acceptă tokenul API al acestui cont. Conectați-vă din nou pentru a continua.
@@ -86,9 +86,9 @@ app-delete-forever-title = { $n ->
     }
 app-delete-forever-body = Sunt șterse definitiv de pe server. Acțiunea nu poate fi anulată.
 app-delete-forever = Șterge definitiv
-# An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
+# An assistant (Claude, Cursor…) connects to Lookout Mail for the first time. { $name } is the app.
 app-allow-assistant-title = Permiteți { $name }?
-app-allow-assistant-body = { $name } vrea să folosească instrumentele Nimbra pentru asistenți. Poate accesa doar conturile pe care le activați în Setări › Asistenți MCP, iar Nimbra vă întreabă înainte de a trimite orice. E-mailurile pe care le citește ajung la furnizorul acelui asistent.
+app-allow-assistant-body = { $name } vrea să folosească instrumentele Lookout Mail pentru asistenți. Poate accesa doar conturile pe care le activați în Setări › Asistenți MCP, iar Lookout Mail vă întreabă înainte de a trimite orice. E-mailurile pe care le citește ajung la furnizorul acelui asistent.
 app-allow-assistant = Permite
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Trimiteți pentru { $name }?
@@ -107,7 +107,7 @@ app-assistant-send-unknown = Nu ați scris niciodată la { $people }.
 app-assistant-send-in = Se trimite în { $n } s
 app-assistant-sending = Se trimite pentru { $name }…
 app-assistant-unsent = Nu a fost trimis. Ciorna este încă în Ciorne.
-app-assistant-edit-busy = Terminați sau închideți mai întâi ce este deschis în Nimbra, apoi editați acest mesaj.
+app-assistant-edit-busy = Terminați sau închideți mai întâi ce este deschis în Lookout Mail, apoi editați acest mesaj.
 app-assistant-edit-changed = Între timp, această ciornă s-a modificat. Iat-o așa cum este acum, fără modificările făcute de dvs. în conversație.
 app-assistant-answer = Răspunde la întrebarea asistentului
 app-assistant-send-people =
@@ -142,7 +142,7 @@ app-assistant-setting-then = Devine
 app-assistant-setting-on = Activat
 app-assistant-setting-off = Dezactivat
 app-assistant-suggest-title = Permiteți ca { $name } să sugereze modificări în această ciornă?
-app-assistant-suggest-body = { $name } vrea să sugereze modificări în „{ $subject }” din { $account }. Le acceptați sau le respingeți în mesaj. Până închideți Nimbra, poate citi ce scrieți în această ciornă și poate sugera din nou.
+app-assistant-suggest-body = { $name } vrea să sugereze modificări în „{ $subject }” din { $account }. Le acceptați sau le respingeți în mesaj. Până închideți Lookout Mail, poate citi ce scrieți în această ciornă și poate sugera din nou.
 app-assistant-settings-title = { $n ->
         [1] Permiteți ca { $name } să modifice o setare?
         [few] Permiteți ca { $name } să modifice { $n } setări?
@@ -161,7 +161,7 @@ app-assistant-settings-shortcut = Scurtătură: { $action }
 app-assistant-settings-hide-sidebar = Ascunde bara laterală
 app-assistant-settings-hidden-mailboxes = Căsuțe ascunse
 app-full-access-title = Încă o permisiune
-app-full-access-body = Ștergerea definitivă necesită acces complet la e-mail de la Google, pe care Nimbra nu îl cere decât când e nevoie. Google se deschide în browser pentru a-l permite; nu se șterge nimic până nu o faceți.
+app-full-access-body = Ștergerea definitivă necesită acces complet la e-mail de la Google, pe care Lookout Mail nu îl cere decât când e nevoie. Google se deschide în browser pentru a-l permite; nu se șterge nimic până nu o faceți.
 app-full-access-continue = Continuă în browser
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -209,7 +209,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Conectați-vă din nou
 app-status-sign-in = Conectare
-app-status-microsoft-ended = Microsoft a încheiat conectarea acestui cont. Nimbra deschide Microsoft în browser pentru reconectare.
+app-status-microsoft-ended = Microsoft a încheiat conectarea acestui cont. Lookout Mail deschide Microsoft în browser pentru reconectare.
 app-status-waiting-microsoft = Se așteaptă Microsoft
 app-status-waiting-google = Se așteaptă Google
 app-status-finish-in-browser = Finalizați conectarea în browser, apoi reveniți aici.
@@ -220,7 +220,7 @@ app-status-own-servers = Serverul de e-mail nu mai acceptă parola acestui cont.
 app-status-connect = Conectați inboxul
 app-status-first-gmail = Adăugați Gmail cu o parolă de aplicație din contul Google, sau orice altă adresă. E-mailurile rămân pe acest { -device }, criptate.
 app-status-add-gmail = Adaugă Gmail
-app-status-google = Nimbra deschide Google în browser pentru conectare. Poate citi și arhiva e-mailurile și poate trimite ce scrieți. Pentru ștergerea definitivă, Google vă cere mai întâi permisiunea.
+app-status-google = Lookout Mail deschide Google în browser pentru conectare. Poate citi și arhiva e-mailurile și poate trimite ce scrieți. Pentru ștergerea definitivă, Google vă cere mai întâi permisiunea.
 app-status-connect-gmail = Conectează Gmail
 app-status-failed = Ceva nu a mers bine
 app-status-try-again = Încearcă din nou
@@ -231,7 +231,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Se descarcă inboxul
 app-status-few-seconds = Durează câteva secunde.
-app-welcome-private = Nimbra se conectează prin furnizorul dvs. E-mailurile rămân pe acest { -device }, criptate.
+app-welcome-private = Lookout Mail se conectează prin furnizorul dvs. E-mailurile rămân pe acest { -device }, criptate.
 app-status-other-address = Folosiți altă adresă
 app-google-before = V-ați conectat înainte cu Google?
 app-use-google-sign-in = Folosiți conectarea cu Google
@@ -254,7 +254,7 @@ app-mailbox-back-from-snooze = Revenită după amânare
 # An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }: ultima actualizare { $time }
-# The same, when it has not answered since Nimbra started.
+# The same, when it has not answered since Lookout Mail started.
 app-mailbox-not-checked = { $account }: nu s-au putut verifica e-mailurile noi
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = Ciorna nu a fost ștearsă: { $error }
@@ -274,8 +274,8 @@ app-diagnostics-body =
 
 app-contacts-about = Sugerează adrese, găsește persoane în căutare și le afișează pozele, din contactele de pe acest Mac. Nu se trimite nimic nicăieri.
 app-contacts-restricted = Aplicația Contacte nu este disponibilă pe acest Mac.
-app-contacts-denied = Nimbra nu are voie să citească contactele. Puteți permite asta în Configurări sistem.
-app-contacts-not-asked = Nimbra are nevoie de permisiunea dvs. pentru a citi contactele.
+app-contacts-denied = Lookout Mail nu are voie să citească contactele. Puteți permite asta în Configurări sistem.
+app-contacts-not-asked = Lookout Mail are nevoie de permisiunea dvs. pentru a citi contactele.
 app-contacts-waiting = Se așteaptă ca macOS să vă ceară accesul.
 app-contacts-not-read = Contactele nu au putut fi citite.
 app-contacts-reading = Se citesc contactele.
@@ -327,8 +327,8 @@ app-downloads = Descărcări
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Serverul de e-mail răspunde greu: o căsuță mare poate dura câteva minute prima dată. Nimbra reîncearcă singură; nu trebuie să faceți nimic.
-app-loading-rate-limited = Serviciul de e-mail a cerut o scurtă pauză. Nimbra reîncearcă singură; nu trebuie să faceți nimic.
+app-loading-slow = Serverul de e-mail răspunde greu: o căsuță mare poate dura câteva minute prima dată. Lookout Mail reîncearcă singură; nu trebuie să faceți nimic.
+app-loading-rate-limited = Serviciul de e-mail a cerut o scurtă pauză. Lookout Mail reîncearcă singură; nu trebuie să faceți nimic.
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
@@ -340,7 +340,7 @@ app-cooldown-left = Reîncercare în { $time }
 app-cooldown-now = Se reîncearcă…
 # The card's title, and the notification when that starts.
 app-cooldown-title = Sincronizare întreruptă
-app-cooldown-body = { $account } a atins limita serviciului său de e-mail. Nimbra reîncearcă singură în { $time }.
+app-cooldown-body = { $account } a atins limita serviciului său de e-mail. Lookout Mail reîncearcă singură în { $time }.
 
 ## For screen readers: the main window's panes.
 

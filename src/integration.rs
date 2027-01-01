@@ -644,8 +644,10 @@ mod platform {
         // SAFETY: the monitor and its queue live as long as the app and are never released;
         // Network copies the handler block. The label is a static C string.
         unsafe {
-            let queue =
-                dispatch_queue_create(c"com.riangle.nimbra.network".as_ptr(), std::ptr::null_mut());
+            let queue = dispatch_queue_create(
+                c"io.github.avdebeer.lookout.network".as_ptr(),
+                std::ptr::null_mut(),
+            );
             let monitor = nw_path_monitor_create();
             if queue.is_null() || monitor.is_null() {
                 return;

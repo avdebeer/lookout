@@ -53,7 +53,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mail har ingen smart brevlåda som inte redan finns här.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Utelämnade på grund av ett villkor som Nimbra inte har: { $names }.
+smart-import-left-out = Utelämnade på grund av ett villkor som Lookout Mail inte har: { $names }.
 smart-import-unreadable = Filen innehåller inte Apple Mails smarta brevlådor. Välj SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Välj SyncedSmartMailboxes.plist i ~/Library/Mail/V10/MailData. Mappen Library är dold: tryck på ⇧⌘G och skriv sökvägen.

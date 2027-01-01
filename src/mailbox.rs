@@ -320,6 +320,10 @@ impl Nimbra {
     }
 
     fn switch_mailbox(&mut self, view: View, now: bool, cx: &mut Context<Self>) {
+        if self.lookout_filter.take().is_some() {
+            self.list_changed(cx);
+            cx.notify();
+        }
         if view.is_every() {
             self.leave_unconnected(cx);
         }
@@ -6289,7 +6293,7 @@ pub(super) fn deliver_new_mail(
     if news.more > 0 {
         show(
             &format!("acct:{account}:more"),
-            "Nimbra",
+            "Lookout Mail",
             &t!("app-mailbox-more-new", n = news.more),
             None,
             settings.notify_sound,

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the desktop widgets (macos/Widgets) into a Nimbra.app: the program macOS starts to
+# Builds the desktop widgets (macos/Widgets) into a Lookout Mail.app: the program macOS starts to
 # draw them, and the small library the app has them drawn again with. For both kinds of Mac.
 # Called by bundle-macos.sh; signed with the app, by sign-macos.sh.
 set -euo pipefail
@@ -12,7 +12,7 @@ SCRATCH="$(mktemp -d)"
 trap 'rm -rf "$SCRATCH"' EXIT
 
 mkdir -p "$WIDGETS/Contents/MacOS" "$WIDGETS/Contents/Resources" "$(dirname "$LIBRARY")"
-# Widgets on the desktop came with macOS 14; an older Mac runs Nimbra without them.
+# Widgets on the desktop came with macOS 14; an older Mac runs Lookout Mail without them.
 BUILDS=()
 for ARCH in arm64 x86_64; do
   xcrun swiftc -O -warnings-as-errors -target "$ARCH-apple-macos14.0" \
@@ -39,9 +39,9 @@ cat > "$WIDGETS/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleIdentifier</key><string>com.riangle.nimbra.widgets</string>
-  <key>CFBundleName</key><string>Nimbra</string>
-  <key>CFBundleDisplayName</key><string>Nimbra</string>
+  <key>CFBundleIdentifier</key><string>io.github.avdebeer.lookout.widgets</string>
+  <key>CFBundleName</key><string>Lookout Mail</string>
+  <key>CFBundleDisplayName</key><string>Lookout Mail</string>
   <key>CFBundleExecutable</key><string>NimbraWidgets</string>
   <key>CFBundlePackageType</key><string>XPC!</string>
   <key>CFBundleShortVersionString</key><string>${VERSION}</string>

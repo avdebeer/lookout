@@ -6,22 +6,22 @@ app-notice-view = Megtekintés
 app-cancel = Mégsem
 app-settings-window = Beállítások
 
-## Where Nimbra keeps sign-ins and mail on this computer.
+## Where Lookout Mail keeps sign-ins and mail on this computer.
 
-app-keychain-refused = A Nimbra nem tudta beolvasni a bejelentkezési adatait { -secrets }. Semmi sem törlődött, és továbbra is be van jelentkezve. Próbálja újra, és engedélyezze a hozzáférést, ha { $os ->
+app-keychain-refused = A Lookout Mail nem tudta beolvasni a bejelentkezési adatait { -secrets }. Semmi sem törlődött, és továbbra is be van jelentkezve. Próbálja újra, és engedélyezze a hozzáférést, ha { $os ->
         [linux] az asztali környezet
        *[other] a { -os }
     } kéri.
 app-keychain-waiting = { $os ->
         [linux] Az asztali környezet
        *[other] A { -os }
-    } talán a jelszavát vagy engedélyét kéri, esetleg egy másik ablak mögött. A Nimbra folytatja, amint választ kap.
-app-store-unavailable = A Nimbra nem tudta megnyitni az ezen a { -device } tárolt adatait. Semmi sem törlődött. Engedélyezze a hozzáférést { $os ->
+    } talán a jelszavát vagy engedélyét kéri, esetleg egy másik ablak mögött. A Lookout Mail folytatja, amint választ kap.
+app-store-unavailable = A Lookout Mail nem tudta megnyitni az ezen a { -device } tárolt adatait. Semmi sem törlődött. Engedélyezze a hozzáférést { $os ->
         [macos] a kulcskarikához
         [windows] a Hitelesítőadat-kezelőhöz
        *[linux] a kulcstartóhoz
     }, és nyissa meg újra a Nimbrát.
-app-keyring-unavailable = A Nimbra nem tudja menteni vagy olvasni a bejelentkezését: a kulcstartó nem indult el. Telepítsen vagy indítson el egyet, amely Secret Service-t kínál, például a GNOME Keyringet, a KWalletet vagy a KeePassXC-t, majd próbálja újra.
+app-keyring-unavailable = A Lookout Mail nem tudja menteni vagy olvasni a bejelentkezését: a kulcstartó nem indult el. Telepítsen vagy indítson el egyet, amely Secret Service-t kínál, például a GNOME Keyringet, a KWalletet vagy a KeePassXC-t, majd próbálja újra.
 
 ## Mailbox names, as titles.
 
@@ -70,7 +70,7 @@ app-list-changed = A lista közben megváltozott, ezért nem történt semmi.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Lejárt a bejelentkezés ehhez: { $whose }. Váltson rá az újracsatlakozáshoz.
 app-another-sign-in-expired = Egy másik fiók bejelentkezése lejárt. Váltson rá az újracsatlakozáshoz.
-app-portable-unguarded = A Nimbra nem tudta ezen a meghajtón csak az Ön számára elérhetővé tenni a mappáit. A gép többi felhasználója megnyithatja és módosíthatja őket.
+app-portable-unguarded = A Lookout Mail nem tudta ezen a meghajtón csak az Ön számára elérhetővé tenni a mappáit. A gép többi felhasználója megnyithatja és módosíthatja őket.
 app-microsoft-expired = Lejárt a Microsoft-bejelentkezése. A folytatáshoz jelentkezzen be újra.
 app-password-refused = A szerver már nem fogadja el a fiók jelszavát. A folytatáshoz jelentkezzen be újra.
 app-token-refused = A szerver már nem fogadja el a fiók API-tokenjét. A folytatáshoz jelentkezzen be újra.
@@ -85,9 +85,9 @@ app-delete-forever-title = { $n ->
     }
 app-delete-forever-body = Véglegesen törlődnek a szerverről. Ez nem vonható vissza.
 app-delete-forever = Végleges törlés
-# An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
+# An assistant (Claude, Cursor…) connects to Lookout Mail for the first time. { $name } is the app.
 app-allow-assistant-title = { $name } engedélyezése?
-app-allow-assistant-body = { $name } használni szeretné a Nimbra asszisztenseszközeit. Csak azokat a fiókokat érheti el, amelyeket a Beállítások › MCP-asszisztensek részben bekapcsol, és a Nimbra minden küldés előtt megkérdezi Önt. Az általa elolvasott levelek az asszisztens szolgáltatójához kerülnek.
+app-allow-assistant-body = { $name } használni szeretné a Lookout Mail asszisztenseszközeit. Csak azokat a fiókokat érheti el, amelyeket a Beállítások › MCP-asszisztensek részben bekapcsol, és a Lookout Mail minden küldés előtt megkérdezi Önt. Az általa elolvasott levelek az asszisztens szolgáltatójához kerülnek.
 app-allow-assistant = Engedélyezés
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Küldés { $name } nevében?
@@ -106,7 +106,7 @@ app-assistant-send-unknown = Erre a címre még soha nem írt: { $people }.
 app-assistant-send-in = Küldés { $n } mp múlva
 app-assistant-sending = Küldés { $name } nevében…
 app-assistant-unsent = Nincs elküldve. A piszkozat továbbra is a Piszkozatok között van.
-# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+# Edit was pressed on an assistant's message while another one is being written in Lookout Mail.
 app-assistant-edit-busy = Előbb fejezze be vagy zárja be, ami a Nimbrában meg van nyitva, majd szerkessze ezt az üzenetet.
 # Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
 app-assistant-edit-changed = Ez a piszkozat időközben megváltozott. Itt a jelenlegi állapotában látható, a beszélgetésben végzett módosításai nélkül.
@@ -158,7 +158,7 @@ app-assistant-settings-shortcut = Billentyűparancs: { $action }
 app-assistant-settings-hide-sidebar = Oldalsáv elrejtése
 app-assistant-settings-hidden-mailboxes = Rejtett postafiókok
 app-full-access-title = Még egy engedély
-app-full-access-body = A végleges törléshez a Google teljes levélhozzáférése kell, amit a Nimbra csak akkor kér, amikor szükség van rá. Az engedélyezéshez a Google megnyílik a böngészőben; amíg nem engedélyezi, semmi sem törlődik.
+app-full-access-body = A végleges törléshez a Google teljes levélhozzáférése kell, amit a Lookout Mail csak akkor kér, amikor szükség van rá. Az engedélyezéshez a Google megnyílik a böngészőben; amíg nem engedélyezi, semmi sem törlődik.
 app-full-access-continue = Folytatás a böngészőben
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -203,7 +203,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Újbóli bejelentkezés
 app-status-sign-in = Bejelentkezés
-app-status-microsoft-ended = A Microsoft lezárta a fiók bejelentkezését. Az újbóli bejelentkezéshez a Nimbra megnyitja a Microsoftot a böngészőben.
+app-status-microsoft-ended = A Microsoft lezárta a fiók bejelentkezését. Az újbóli bejelentkezéshez a Lookout Mail megnyitja a Microsoftot a böngészőben.
 app-status-waiting-microsoft = Várakozás a Microsoftra
 app-status-waiting-google = Várakozás a Google-ra
 app-status-finish-in-browser = Fejezze be a bejelentkezést a böngészőben, majd térjen vissza ide.
@@ -214,7 +214,7 @@ app-status-own-servers = A levelezőszerver már nem fogadja el a fiók jelszav�
 app-status-connect = Csatlakoztassa a postafiókját
 app-status-first-gmail = Adja hozzá a Gmailt a Google-fiókjában létrehozott alkalmazásjelszóval, vagy bármilyen más címet. A levelei ezen a { -device } maradnak, titkosítva.
 app-status-add-gmail = Gmail hozzáadása
-app-status-google = A bejelentkezéshez a Nimbra megnyitja a Google-t a böngészőben. Olvashatja és archiválhatja a leveleit, és elküldheti, amit ír. A levelek végleges törlése előtt a Google először engedélyt kér Öntől.
+app-status-google = A bejelentkezéshez a Lookout Mail megnyitja a Google-t a böngészőben. Olvashatja és archiválhatja a leveleit, és elküldheti, amit ír. A levelek végleges törlése előtt a Google először engedélyt kér Öntől.
 app-status-connect-gmail = Gmail csatlakoztatása
 app-status-failed = Valami hiba történt
 app-status-try-again = Újra
@@ -225,7 +225,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = A postafiók betöltése
 app-status-few-seconds = Ez néhány másodpercig tart.
-app-welcome-private = A Nimbra a szolgáltatójával jelentkezik be. A levelei ezen a { -device } maradnak, titkosítva.
+app-welcome-private = A Lookout Mail a szolgáltatójával jelentkezik be. A levelei ezen a { -device } maradnak, titkosítva.
 app-status-other-address = Másik cím használata
 app-google-before = Korábban Google-lal jelentkezett be?
 app-use-google-sign-in = Google-bejelentkezés használata
@@ -247,7 +247,7 @@ app-mailbox-back-from-snooze = Visszatért a halasztásból
 # An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }: utoljára frissítve { $time }
-# The same, when it has not answered since Nimbra started.
+# The same, when it has not answered since Lookout Mail started.
 app-mailbox-not-checked = { $account }: nem sikerült új leveleket keresni
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = A piszkozat nem lett törölve: { $error }
@@ -267,7 +267,7 @@ app-diagnostics-body =
 
 app-contacts-about = Címeket javasol, személyeket talál a keresésben, és megjeleníti a fotóikat, a Macen lévő névjegyek alapján. Semmi sem kerül el sehová.
 app-contacts-restricted = Az Apple Kontaktok nem érhető el ezen a Macen.
-app-contacts-denied = A Nimbra nem olvashatja a névjegyeit. Ezt a Rendszerbeállításokban engedélyezheti.
+app-contacts-denied = A Lookout Mail nem olvashatja a névjegyeit. Ezt a Rendszerbeállításokban engedélyezheti.
 app-contacts-not-asked = A Nimbrának engedély kell a névjegyei olvasásához.
 app-contacts-waiting = Várakozás, hogy a macOS hozzáférést kérjen Öntől.
 app-contacts-not-read = A névjegyeit nem sikerült beolvasni.
@@ -316,7 +316,7 @@ app-downloads = Letöltések
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = A levelezőszerver lassan válaszol: egy nagy postafiók első alkalommal néhány percig is eltarthat. A Nimbra magától próbálkozik tovább; Önnek nincs teendője.
+app-loading-slow = A levelezőszerver lassan válaszol: egy nagy postafiók első alkalommal néhány percig is eltarthat. A Lookout Mail magától próbálkozik tovább; Önnek nincs teendője.
 app-loading-rate-limited = A levelezőszolgáltatás arra kérte a Nimbrát, hogy lassítson egy kicsit. Magától próbálkozik tovább; Önnek nincs teendője.
 
 # The card at the bottom of the window while an account's mail service holds it back for
@@ -329,7 +329,7 @@ app-cooldown-left = Újrapróbálkozás { $time } múlva
 app-cooldown-now = Újrapróbálkozás…
 # The card's title, and the notification when that starts.
 app-cooldown-title = A szinkronizálás szünetel
-app-cooldown-body = A(z) { $account } elérte a levelezőszolgáltatása korlátját. A Nimbra { $time } múlva magától újrapróbálkozik.
+app-cooldown-body = A(z) { $account } elérte a levelezőszolgáltatása korlátját. A Lookout Mail { $time } múlva magától újrapróbálkozik.
 
 ## For screen readers: the main window's panes.
 

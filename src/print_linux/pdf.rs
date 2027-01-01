@@ -106,7 +106,7 @@ pub fn document(title: &str, size: (f64, f64), pages: &[Page]) -> Vec<u8> {
     pdf.object(
         3,
         format!(
-            "<< /Title {} /Producer (Nimbra) /Creator (Nimbra) >>",
+            "<< /Title {} /Producer (Lookout Mail) /Creator (Lookout Mail) >>",
             text_string(title)
         )
         .as_bytes(),

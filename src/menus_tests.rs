@@ -1840,7 +1840,7 @@ fn a_rows_menu_copies_the_link_to_its_latest_email() {
         cx.read_from_clipboard()
             .and_then(|item| item.text())
             .as_deref(),
-        Some("nimbra://message/%3Cw1%2Bx@work.example%3E")
+        Some("lookout-mail://message/%3Cw1%2Bx@work.example%3E")
     );
 }
 

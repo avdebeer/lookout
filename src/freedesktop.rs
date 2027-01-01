@@ -20,10 +20,10 @@ use zbus::{Connection, MessageStream, OwnedVariant, Variant};
 use crate::integration::{DisplayOptions, Event, MailApp, post};
 
 /// The app's id: its desktop file's name, its icon's and its D-Bus name's.
-pub const APP_ID: &str = "com.riangle.nimbra";
+pub const APP_ID: &str = "io.github.avdebeer.lookout";
 
 /// Its desktop file, as the desktop knows it.
-const DESKTOP_FILE: &str = "com.riangle.nimbra.desktop";
+const DESKTOP_FILE: &str = "io.github.avdebeer.lookout.desktop";
 
 /// Starts listening: sleep, the network, the display options and the answers to
 /// notifications. Once, when the app starts.
@@ -99,7 +99,7 @@ pub fn set_badge(count: u32) {
         let app = format!("application://{DESKTOP_FILE}");
         zbus::block_on(bus.emit_signal(
             None::<zbus::names::BusName<'_>>,
-            "/com/riangle/nimbra",
+            "/io/github/avdebeer/lookout",
             "com.canonical.Unity.LauncherEntry",
             "Update",
             &(app, properties),
@@ -186,7 +186,7 @@ fn with_exec(entry: &str, exec: &str) -> Option<String> {
 /// The desktop entry that opens Nimbra at login.
 fn autostart_entry(exe: &str) -> String {
     format!(
-        "[Desktop Entry]\nType=Application\nName=Nimbra\n{}\nIcon={APP_ID}\n\
+        "[Desktop Entry]\nType=Application\nName=Lookout Mail\n{}\nIcon={APP_ID}\n\
          X-GNOME-Autostart-enabled=true\nNoDisplay=true\n",
         autostart_exec(exe)
     )
@@ -671,7 +671,7 @@ pub mod notifications {
                 Some(NOTIFICATIONS),
                 "Notify",
                 &(
-                    "Nimbra",
+                    "Lookout Mail",
                     replaces,
                     APP_ID,
                     title.as_str(),
@@ -817,13 +817,15 @@ mod tests {
     #[test]
     fn a_login_entry_follows_the_program_where_it_runs_now() {
         let old = autostart_entry("/tmp/.mount_NimbraHAndJo/usr/bin/nimbra");
-        let now = autostart_exec("/home/a/Applications/Nimbra.AppImage");
+        let now = autostart_exec("/home/a/Applications/Lookout Mail.AppImage");
         assert_eq!(
             with_exec(&old, &now),
-            Some(autostart_entry("/home/a/Applications/Nimbra.AppImage"))
+            Some(autostart_entry(
+                "/home/a/Applications/Lookout Mail.AppImage"
+            ))
         );
         // Already right: nothing to write.
-        let current = autostart_entry("/home/a/Applications/Nimbra.AppImage");
+        let current = autostart_entry("/home/a/Applications/Lookout Mail.AppImage");
         assert_eq!(with_exec(&current, &now), None);
         // What the desktop changed in it stays.
         let hidden = old.replace("NoDisplay=true\n", "NoDisplay=true\nHidden=true\n");

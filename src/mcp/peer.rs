@@ -102,7 +102,7 @@ mod unix {
             );
         }
         if UnixStream::connect(path).is_ok() {
-            anyhow::bail!("another Nimbra is already listening there");
+            anyhow::bail!("another Lookout Mail is already listening there");
         }
         let _ = std::fs::remove_file(path);
         // Closed to others before it takes its name: bound under a short name of this
@@ -128,7 +128,7 @@ const TEAM: &str = "62TSR9B3L6";
 
 /// The assistants' helper, as its signature names it.
 #[cfg(target_os = "macos")]
-pub(super) const HELPER: &str = "com.riangle.nimbra.mcp";
+pub(super) const HELPER: &str = "io.github.avdebeer.lookout.mcp";
 
 #[cfg(target_os = "macos")]
 fn signed_as_helper(stream: &tokio::net::UnixStream) -> bool {
@@ -362,7 +362,7 @@ mod windows_pipe {
             let security = Security(only_this_user()?);
             // The first instance, so another program can't have made the pipe first.
             let first = make(&name, &security, true)
-                .context("another Nimbra is already listening for assistants")?;
+                .context("another Lookout Mail is already listening for assistants")?;
             Ok(Listener {
                 name,
                 security,

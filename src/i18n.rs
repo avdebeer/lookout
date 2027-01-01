@@ -315,7 +315,7 @@ pub fn upper(text: &str) -> String {
 /// which keeps its own letters in Turkish.
 pub fn upper_in(language: Language, text: &str) -> String {
     // The names a Turkish text has that aren't Turkish words: "GMAIL’DEN", not "GMAİL’DEN".
-    const NAMES: [&str; 4] = ["Nimbra", "Gmail", "Microsoft", "iCloud"];
+    const NAMES: [&str; 4] = ["Lookout Mail", "Gmail", "Microsoft", "iCloud"];
     let text = if language == Language::Turkish {
         text.split_inclusive(' ')
             .map(|word| match NAMES.iter().find(|n| word.starts_with(**n)) {

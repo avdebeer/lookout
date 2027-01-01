@@ -53,7 +53,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mail nuk ka asnjë kuti inteligjente që nuk është tashmë këtu.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = U lanë jashtë, për një kusht që Nimbra nuk e ka: { $names }.
+smart-import-left-out = U lanë jashtë, për një kusht që Lookout Mail nuk e ka: { $names }.
 smart-import-unreadable = Ai skedar nuk përmban kutitë inteligjente të Apple Mail. Zgjidh SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Zgjidh SyncedSmartMailboxes.plist te ~/Library/Mail/V10/MailData. Dosja Library është e fshehur: shtyp ⇧⌘G dhe shkruaj shtegun.

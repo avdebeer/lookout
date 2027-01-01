@@ -8,7 +8,7 @@ settings-backup-export = Eksportuj…
 
 # The settings as a file someone edits by hand.
 settings-file-title = Plik ustawień
-settings-file-detail = Twoje preferencje i skróty w formacie JSON, do edycji lub do trzymania z innymi plikami konfiguracyjnymi. Zmiany w pliku zaczynają działać po powrocie do Nimbra. Konta nie są w nim zapisywane.
+settings-file-detail = Twoje preferencje i skróty w formacie JSON, do edycji lub do trzymania z innymi plikami konfiguracyjnymi. Zmiany w pliku zaczynają działać po powrocie do Lookout Mail. Konta nie są w nim zapisywane.
 settings-file-open = Otwórz plik
 settings-file-not-an-object = nie zawiera ustawień
 settings-file-not-read = Nie udało się odczytać pliku ustawień i nic nie zostało zmienione: { $error }

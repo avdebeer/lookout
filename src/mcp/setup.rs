@@ -347,12 +347,12 @@ fn tellable(mailbox: &SmartMailbox, accounts: &[String]) -> bool {
         .all(|c| accounts.iter().any(|a| a.eq_ignore_ascii_case(&c.value)))
 }
 
-const NOT_READ: &str = "Nimbra hasn't read its smart mailboxes yet: try again in a moment";
+const NOT_READ: &str = "Lookout Mail hasn't read its smart mailboxes yet: try again in a moment";
 
 #[tool_router(router = setup_router, vis = "pub(super)")]
 impl Tools {
     #[tool(
-        description = "Lists the user's smart mailboxes: searches kept under a name in Nimbra's sidebar, each showing the mail of every account that its conditions match, wherever it is. Nothing is moved.",
+        description = "Lists the user's smart mailboxes: searches kept under a name in Lookout Mail's sidebar, each showing the mail of every account that its conditions match, wherever it is. Nothing is moved.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn list_smart_mailboxes(&self) -> Result<Json<SmartMailboxesOut>, String> {
@@ -372,7 +372,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Makes a smart mailbox in Nimbra's sidebar: mail is only listed there, and stays where it is (create_filter files new mail instead). For mail sent to an address: field recipient, how contains. Nimbra shows it to the user, and only their yes makes it (waits up to 5 minutes).",
+        description = "Makes a smart mailbox in Lookout Mail's sidebar: mail is only listed there, and stays where it is (create_filter files new mail instead). For mail sent to an address: field recipient, how contains. Lookout Mail shows it to the user, and only their yes makes it (waits up to 5 minutes).",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -386,7 +386,7 @@ impl Tools {
     ) -> Result<Json<SmartOut>, String> {
         let detail = text::clean(&input.name);
         let result = async {
-            within_limit("Nimbra", "setup", 10)?;
+            within_limit("Lookout Mail", "setup", 10)?;
             let accounts = self.addresses().await?;
             let mailbox = checked(smart_mailboxes::new_id(), input, &accounts)?;
             let kept = smart_mailboxes::for_backup().ok_or(NOT_READ)?;
@@ -406,7 +406,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Changes a smart mailbox (id from list_smart_mailboxes): give all of it, as it should be. Nimbra shows it to the user, and only their yes changes it (waits up to 5 minutes).",
+        description = "Changes a smart mailbox (id from list_smart_mailboxes): give all of it, as it should be. Lookout Mail shows it to the user, and only their yes changes it (waits up to 5 minutes).",
         annotations(
             read_only_hint = false,
             destructive_hint = true,
@@ -420,7 +420,7 @@ impl Tools {
     ) -> Result<Json<SmartOut>, String> {
         let detail = text::clean(&input.mailbox.name);
         let result = async {
-            within_limit("Nimbra", "setup", 10)?;
+            within_limit("Lookout Mail", "setup", 10)?;
             let accounts = self.addresses().await?;
             let was = known(&input.id, &accounts)?
                 .ok_or("no such smart mailbox (list_smart_mailboxes names them)")?;
@@ -442,7 +442,7 @@ impl Tools {
                 }
             });
             if !changed {
-                return Err("it changed in Nimbra meanwhile: look at it again".into());
+                return Err("it changed in Lookout Mail meanwhile: look at it again".into());
             }
             Ok(Json(smart_out(mailbox)))
         }
@@ -452,7 +452,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Deletes a smart mailbox (id from list_smart_mailboxes). The mail it listed stays where it is. Nimbra shows it to the user, and only their yes deletes it (waits up to 5 minutes).",
+        description = "Deletes a smart mailbox (id from list_smart_mailboxes). The mail it listed stays where it is. Lookout Mail shows it to the user, and only their yes deletes it (waits up to 5 minutes).",
         annotations(
             read_only_hint = false,
             destructive_hint = true,
@@ -466,7 +466,7 @@ impl Tools {
     ) -> Result<Json<DeletedOut>, String> {
         let mut detail = input.id.clone();
         let result = async {
-            within_limit("Nimbra", "setup", 10)?;
+            within_limit("Lookout Mail", "setup", 10)?;
             let Some(was) = known(&input.id, &self.addresses().await?)? else {
                 return Ok(Json(DeletedOut { deleted: false }));
             };
@@ -486,7 +486,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Lists the Nimbra settings that change_setting can change (how mail looks and reads), with their value now and the values they take. The rest are the user's to change in Nimbra › Settings.",
+        description = "Lists the Lookout Mail settings that change_setting can change (how mail looks and reads), with their value now and the values they take. The rest are the user's to change in Lookout Mail › Settings.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn list_settings(&self) -> Result<Json<SettingsOut>, String> {
@@ -504,7 +504,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Changes one of the settings list_settings gives; change_settings_json changes several, and more of them. Nimbra shows the change to the user, and only their yes makes it (waits up to 5 minutes).",
+        description = "Changes one of the settings list_settings gives; change_settings_json changes several, and more of them. Lookout Mail shows the change to the user, and only their yes makes it (waits up to 5 minutes).",
         annotations(
             read_only_hint = false,
             destructive_hint = false,
@@ -519,7 +519,7 @@ impl Tools {
         let knob = input.setting;
         let mut detail = knob.id();
         let result = async {
-            within_limit("Nimbra", "setup", 10)?;
+            within_limit("Lookout Mail", "setup", 10)?;
             let values = knob.values();
             let to = values
                 .iter()
@@ -571,7 +571,7 @@ impl Tools {
     /// by the app once the yes comes: these are no account's, so nothing else looks at the
     /// levels.
     pub(super) async fn ask_to(&self, what: Setup) -> Result<(), String> {
-        const NOT_ALLOWED: &str = "Nimbra doesn't allow this: the user can change it in Nimbra › Settings › Assistants MCP";
+        const NOT_ALLOWED: &str = "Lookout Mail doesn't allow this: the user can change it in Lookout Mail › Settings › Assistants MCP";
         if !may_set_up(&self.client) {
             return Err(NOT_ALLOWED.into());
         }

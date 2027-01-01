@@ -25,12 +25,12 @@ actions-menu-first-sync-count =
        *[other] { $n } biseda
     }
 
-# The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+# The update pill. { $version } is Lookout Mail's version number.
+actions-menu-version = Lookout Mail { $version }
 actions-menu-restart = Rinis
 actions-menu-update = Përditëso
-actions-menu-updating = Po përditësohet në Nimbra { $version }…
-actions-menu-checking = Po kontrollohet Nimbra { $version }…
+actions-menu-updating = Po përditësohet në Lookout Mail { $version }…
+actions-menu-checking = Po kontrollohet Lookout Mail { $version }…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Hiq
@@ -63,7 +63,7 @@ actions-menu-copy-link = Kopjo lidhjen
 actions-menu-save-image = Ruaj imazhin si…
 actions-menu-copy-image = Kopjo imazhin
 actions-menu-open-image = Hap imazhin
-actions-menu-copy-nimbra-link = Kopjo lidhjen e Nimbra
+actions-menu-copy-nimbra-link = Kopjo lidhjen e Lookout Mail
 actions-link-copied = Lidhja u kopjua
 actions-address-copied = Adresa u kopjua
 

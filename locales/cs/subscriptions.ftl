@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = Zobrazená schránka
 subscriptions-picked = Vybráno: { $n }
 subscriptions-pick-none = Zrušit zaškrtnutí
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails =
     { $n ->
         [one] { $n } e-mail
@@ -72,8 +72,8 @@ subscriptions-watch = Odesílatel, který ti po třech dnech stále píše, se v
 subscriptions-why-page = Jde to jen na jeho webu
 subscriptions-why-email = Jde to jen e-mailem
 subscriptions-why-refused = Automatickou žádost odmítl
-subscriptions-why-unreached = Nimbra se s ním nespojila
-subscriptions-why-unsure = Nimbra se zavřela před odpovědí
+subscriptions-why-unreached = Lookout Mail se s ním nespojila
+subscriptions-why-unsure = Lookout Mail se zavřela před odpovědí
 subscriptions-why-still-writes = Po odhlášení ti stále píše
 subscriptions-opened-page = Stránka je otevřená. Je to hotové?
 subscriptions-opened-email = E-mail je připravený. Je odeslaný?

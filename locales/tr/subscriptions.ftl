@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = Gösterilen posta kutusu
 subscriptions-picked = { $n } seçildi
 subscriptions-pick-none = Tüm işaretleri kaldır
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails = { $n } e-posta
 subscriptions-opened = { $n } e-postadan { $opened } açıldı
 subscriptions-marked-read = { $n } e-postadan { $read } okundu işaretli
@@ -64,8 +64,8 @@ subscriptions-watch = Üç gün sonra hâlâ yazan bir gönderen yeniden en üst
 subscriptions-why-page = Yalnızca web sitesinden yapılabiliyor
 subscriptions-why-email = Yalnızca e-postayla yapılabiliyor
 subscriptions-why-refused = Otomatik isteği reddetti
-subscriptions-why-unreached = Nimbra ulaşamadı
-subscriptions-why-unsure = Nimbra yanıt gelmeden kapandı
+subscriptions-why-unreached = Lookout Mail ulaşamadı
+subscriptions-why-unsure = Lookout Mail yanıt gelmeden kapandı
 subscriptions-why-still-writes = Çıktıktan sonra hâlâ yazıyor
 subscriptions-opened-page = Sayfasını açtınız. Tamamlandı mı?
 subscriptions-opened-email = E-postayı hazırladınız. Gönderildi mi?

@@ -53,7 +53,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mailissa ei ole älykästä postilaatikkoa, joka ei olisi jo täällä.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Jätetty pois ehdon vuoksi, jota Nimbrassa ei ole: { $names }.
+smart-import-left-out = Jätetty pois ehdon vuoksi, jota Lookout Mailssa ei ole: { $names }.
 smart-import-unreadable = Tiedosto ei sisällä Apple Mailin älykkäitä postilaatikoita. Valitse SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Valitse SyncedSmartMailboxes.plist kansiosta ~/Library/Mail/V10/MailData. Library-kansio on piilotettu: paina ⇧⌘G ja kirjoita polku.

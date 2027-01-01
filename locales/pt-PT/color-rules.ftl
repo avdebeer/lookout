@@ -49,7 +49,7 @@ color-rules-form = Formulário
 # ("Edit").
 color-rules-title-new = Nova regra de cor
 color-rules-title-edit = Editar regra de cor
-# The same words and signs as in Nimbra's search, like from:dana.
+# The same words and signs as in Lookout Mail's search, like from:dana.
 color-rules-search = Sintaxe de pesquisa
 # Over the conditions: mail has to meet every one of them.
 color-rules-all = Cumprir todas estas condições

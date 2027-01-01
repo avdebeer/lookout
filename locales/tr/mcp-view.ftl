@@ -1,5 +1,5 @@
-# Nimbra's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
-# draft to change and send. Short: they are often narrow. The buttons Nimbra has elsewhere
+# Lookout Mail's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
+# draft to change and send. Short: they are often narrow. The buttons Lookout Mail has elsewhere
 # (Archive, Reply, Send…) keep their words from there.
 
 ## The list of emails
@@ -21,8 +21,8 @@ mcp-view-more-emails = ve { $n } e-posta daha
 # { $name } is a person or a company.
 mcp-view-blocked = Engellendi: { $name }
 mcp-view-left-list = Abonelikten çıkıldı: { $name }
-# Nimbra is asking in a small window of its own.
-mcp-view-answer-there = Nimbra’nın penceresinde yanıtlayın.
+# Lookout Mail is asking in a small window of its own.
+mcp-view-answer-there = Lookout Mail’nın penceresinde yanıtlayın.
 # The user said no there.
 mcp-view-nothing-changed = Hiçbir şey değiştirilmedi.
 mcp-view-mailbox-empty = Bu posta kutusunda bir şey kalmadı.
@@ -41,11 +41,11 @@ mcp-view-not-all = Bazı e-postalar arşivlenemedi.
 mcp-view-file-opened = { $file } bilgisayarınızda açık.
 # Sent as the user's own words to the assistant, which then writes a draft. A request, as
 # one speaks to an assistant.
-mcp-view-ask-reply = Nimbra listesinde seçtiğim e-postayı yanıtla
+mcp-view-ask-reply = Lookout Mail listesinde seçtiğim e-postayı yanıtla
 # The assistant's app can't take that message.
 mcp-view-ask-yourself = Bu e-postanın yanıtlanmasını sohbette isteyin.
 mcp-view-opening = Açılıyor…
-mcp-view-cut = Bu e-postanın devamı Nimbra’da.
+mcp-view-cut = Bu e-postanın devamı Lookout Mail’da.
 
 ## The draft
 
@@ -57,32 +57,32 @@ mcp-view-draft-text = Taslağın metni
 mcp-view-from = Gönderen: { $address }
 # For screen readers: takes a recipient off. { $name } is their name or address.
 mcp-view-remove = Kaldır: { $name }
-# A button, for screen readers and as a tooltip: opens the draft in Nimbra's composer.
-mcp-view-open-in-nimbra = Nimbra’da aç
-mcp-view-opened-in-nimbra = Nimbra’nın düzenleyicisinde açık.
+# A button, for screen readers and as a tooltip: opens the draft in Lookout Mail's composer.
+mcp-view-open-in-nimbra = Lookout Mail’da aç
+mcp-view-opened-in-nimbra = Lookout Mail’nın düzenleyicisinde açık.
 # A button: goes on in the conversation after all.
 mcp-view-edit-here = Burada düzenle
-# Under the text: what Nimbra adds below it.
+# Under the text: what Lookout Mail adds below it.
 mcp-view-signed-quoted = İmza ve alıntılanan ileti aşağıya eklenir.
 mcp-view-signed = İmza aşağıya eklenir.
 mcp-view-quoted = Alıntılanan ileti aşağıya eklenir.
 # What became of the draft.
-mcp-view-made = Taslak oluşturuldu, Nimbra’da bulabilirsiniz.
+mcp-view-made = Taslak oluşturuldu, Lookout Mail’da bulabilirsiniz.
 # This account doesn't let assistants ask to send.
-mcp-view-send-from-nimbra = Taslak oluşturuldu. Nimbra’dan gönderin.
+mcp-view-send-from-nimbra = Taslak oluşturuldu. Lookout Mail’dan gönderin.
 # Seen on a phone, where nothing can be pressed.
-mcp-view-send-from-computer = Taslak oluşturuldu. Bilgisayarınızdaki Nimbra’dan gönderin.
-mcp-view-edits = Değişiklikleriniz iletiyle birlikte gider. İletiyi açarsanız Nimbra’da korunur.
+mcp-view-send-from-computer = Taslak oluşturuldu. Bilgisayarınızdaki Lookout Mail’dan gönderin.
+mcp-view-edits = Değişiklikleriniz iletiyle birlikte gider. İletiyi açarsanız Lookout Mail’da korunur.
 mcp-view-edited = Burada değiştirildi
-mcp-view-confirm-there = Nimbra’da onayınız bekleniyor…
+mcp-view-confirm-there = Lookout Mail’da onayınız bekleniyor…
 # The user said yes, and can still undo it for a few seconds.
-mcp-view-queued = Onaylandı: Nimbra gönderiyor.
+mcp-view-queued = Onaylandı: Lookout Mail gönderiyor.
 mcp-view-sent = Gönderildi.
 mcp-view-not-sent = Gönderilmedi.
 mcp-view-deleted = Taslak silindi.
-mcp-view-gone = Bu taslak gönderildi, silindi ya da Nimbra’da açıldı.
-mcp-view-scheduled = Nimbra’da planlandı: değiştirmek için orada iptal edin.
-# The draft was changed in Nimbra or by the assistant while it was changed here. The two
+mcp-view-gone = Bu taslak gönderildi, silindi ya da Lookout Mail’da açıldı.
+mcp-view-scheduled = Lookout Mail’da planlandı: değiştirmek için orada iptal edin.
+# The draft was changed in Lookout Mail or by the assistant while it was changed here. The two
 # buttons after it choose a version.
 mcp-view-changed = Bu taslak bu arada başka bir yerde değişti.
 mcp-view-see-theirs = Yenisini gör
@@ -90,11 +90,11 @@ mcp-view-keep-mine = Benimkini koru
 
 ## When something doesn't work
 
-mcp-view-failed = Olmadı. Biraz sonra yeniden deneyin ya da bunu Nimbra’da yapın.
+mcp-view-failed = Olmadı. Biraz sonra yeniden deneyin ya da bunu Lookout Mail’da yapın.
 mcp-view-error-level = Bu hesap buna izin vermiyor. Ayarlar › MCP asistanları bölümünden değiştirebilirsiniz.
-mcp-view-error-busy = Nimbra meşgul. Biraz sonra yeniden deneyin.
+mcp-view-error-busy = Lookout Mail meşgul. Biraz sonra yeniden deneyin.
 mcp-view-error-too-many = Aynı anda çok fazla istek var. Bir dakika sonra yeniden deneyin.
-mcp-view-error-asking = Nimbra size başka bir şey soruyor. Önce onu yanıtlayın.
-mcp-view-error-open = Nimbra’da başka bir şey açık. Önce onu bitirin ya da kapatın.
+mcp-view-error-asking = Lookout Mail size başka bir şey soruyor. Önce onu yanıtlayın.
+mcp-view-error-open = Lookout Mail’da başka bir şey açık. Önce onu bitirin ya da kapatın.
 # Someone new was accepted or blocked already.
 mcp-view-error-answered = Orada artık yanıt bekleyen kimse yok.

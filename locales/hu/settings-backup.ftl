@@ -8,7 +8,7 @@ settings-backup-export = Exportálás…
 
 # The settings as a file someone edits by hand.
 settings-file-title = Beállításfájl
-settings-file-detail = A beállításai és billentyűparancsai JSON formátumban, szerkesztéshez vagy a többi konfigurációs fájlja mellé. Amit módosít benne, az a Nimbra alkalmazásba visszatérve lép életbe. A fiókok kimaradnak.
+settings-file-detail = A beállításai és billentyűparancsai JSON formátumban, szerkesztéshez vagy a többi konfigurációs fájlja mellé. Amit módosít benne, az a Lookout Mail alkalmazásba visszatérve lép életbe. A fiókok kimaradnak.
 settings-file-open = Fájl megnyitása
 settings-file-not-an-object = nem tartalmaz beállításokat
 settings-file-not-read = Nem sikerült beolvasni a beállításfájlt, és semmi sem változott: { $error }

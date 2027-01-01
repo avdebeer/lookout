@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = Postboks som vises
 subscriptions-picked = { $n } valgt
 subscriptions-pick-none = Fjern alle kryss
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails =
     { $n ->
         [one] { $n } e-post
@@ -84,8 +84,8 @@ subscriptions-watch = En avsender som fortsatt skriver til deg etter tre dager, 
 subscriptions-why-page = Kan bare gjøres på nettstedet
 subscriptions-why-email = Kan bare gjøres via e-post
 subscriptions-why-refused = Avslo den automatiske forespørselen
-subscriptions-why-unreached = Nimbra fikk ikke kontakt
-subscriptions-why-unsure = Nimbra ble lukket før svaret
+subscriptions-why-unreached = Lookout Mail fikk ikke kontakt
+subscriptions-why-unsure = Lookout Mail ble lukket før svaret
 subscriptions-why-still-writes = Skriver fortsatt til deg etter at du avsluttet
 subscriptions-opened-page = Du åpnet siden. Er det gjort?
 subscriptions-opened-email = Du klargjorde e-posten. Er den sendt?

@@ -3731,7 +3731,7 @@ impl SettingsWindow {
                         .text_size(dp(13.))
                         .font_weight(FontWeight::MEDIUM)
                         .text_color(t.text)
-                        .child("Nimbra"),
+                        .child("Lookout Mail"),
                 ),
             Some(app) => div()
                 .flex()
@@ -3773,7 +3773,7 @@ impl SettingsWindow {
             .when(ours, |d| {
                 d.role(Role::Label)
                     .aria_label(default_app.label())
-                    .aria_description("Nimbra")
+                    .aria_description("Lookout Mail")
             })
             .when(self.mail_app.as_ref().is_none_or(|app| app.ours), |d| {
                 d.stop(self.stops.get(default_app.id, cx).tab_stop(false), t)
@@ -4705,6 +4705,24 @@ impl SettingsWindow {
             "add-account",
             "settings-account-add",
             keywords = ["gmail", "imap", "jmap", "sign in"]
+        );
+        rows.insert(
+            0,
+            button(
+                t,
+                ButtonKind::Secondary,
+                "Nextcloud accounts & Spaces",
+                None,
+            )
+            .id("cloud-accounts")
+            .a11y_button("Nextcloud accounts & Spaces")
+            .stop(self.stops.get("cloud-accounts", cx), t)
+            .press_soft()
+            .on_click(cx.listener(|this, _, _, cx| {
+                this.owner
+                    .update(cx, |n, cx| n.manage_lookout("accounts", cx))
+            }))
+            .into_any_element(),
         );
         let actions = div().flex().gap(dp(8.)).when(can_add, |d| {
             d.child(
@@ -12520,7 +12538,7 @@ impl SettingsWindow {
                         .id("about-title")
                         .role(Role::Heading)
                         .aria_level(1)
-                        .aria_label("Nimbra")
+                        .aria_label("Lookout Mail")
                         .size(dp(ABOUT_ICON))
                         // The glow follows the icon's own shape, which the image brings.
                         .rounded(dp(ABOUT_ICON / 4.))
@@ -12659,8 +12677,14 @@ impl SettingsWindow {
                             .press_soft()
                             .on_click(|_, _, cx| cx.open_url(HOMEPAGE)),
                         )
-                        // The newsletter question, again (`crate::news`), over the main
-                        // window.
+                        .when_some(crate::nextcloud::files(), |row, url| {
+                            row.child(
+                                button(t, ButtonKind::Secondary, "Nextcloud Files", None)
+                                    .id("lookout-nextcloud-files")
+                                    .press_soft()
+                                    .on_click(move |_, _, cx| cx.open_url(url.as_str())),
+                            )
+                        })
                         .child(
                             button(
                                 t,
@@ -12672,10 +12696,9 @@ impl SettingsWindow {
                             .map(|b| setting_button(b, "about-news"))
                             .stop(self.stops.get("about-news", cx), t)
                             .press_soft()
-                            .on_click(cx.listener(|this, _, _, cx| {
-                                crate::show_main_window(cx);
-                                this.owner.update(cx, |n, cx| n.open_news(false, cx));
-                            })),
+                            .on_click(|_, _, cx| {
+                                cx.open_url("https://github.com/avdebeer/lookout/releases")
+                            }),
                         ),
                 )
                 // The site's policies, as small links (wrapping in a narrow window).
@@ -12952,9 +12975,9 @@ fn alias_refused(refused: crate::settings::AliasRefused) -> SharedString {
 }
 
 /// Nimbra's site and its policies, linked from About.
-const HOMEPAGE: &str = "https://nimbra.me";
-const PRIVACY: &str = "https://nimbra.me/privacy";
-const TERMS: &str = "https://nimbra.me/terms";
+const HOMEPAGE: &str = "https://github.com/avdebeer/lookout";
+const PRIVACY: &str = "https://github.com/avdebeer/lookout/blob/main/docs/LOOKOUT.md#privacy";
+const TERMS: &str = "https://github.com/avdebeer/lookout/blob/main/LICENSE";
 
 /// A small text link that opens `url` in the browser.
 fn about_link(
@@ -13412,6 +13435,18 @@ enum Provider {
 
 /// The account's provider, and the words for its tooltip.
 fn provider_of(account: &crate::settings::AccountRef) -> (Provider, String) {
+    if super::pop3::is_pop(&account.id) {
+        return (
+            Provider::Other,
+            format!(
+                "POP3 · {}",
+                account
+                    .servers
+                    .as_ref()
+                    .map_or("", |s| s.imap.host.as_str())
+            ),
+        );
+    }
     if let Some(server) = &account.jmap {
         return (Provider::Other, jmap_provider(server).into());
     }

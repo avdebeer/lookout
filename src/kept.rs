@@ -1262,6 +1262,9 @@ impl Nimbra {
         window: Window,
         cx: &mut Context<Self>,
     ) {
+        if account.is_none() {
+            super::cloud_bridge::note_retention();
+        }
         let changed = match account {
             Some(account) => self.settings.set_keep_mail_of(account, window),
             None => {

@@ -8,9 +8,9 @@
 
 #import <AppKit/AppKit.h>
 
-static NSString *const AppDomain = @"com.riangle.nimbra";
+static NSString *const AppDomain = @"io.github.avdebeer.lookout";
 static NSString *const ChoiceKey = @"DockIcon";
-static NSString *const ChangedNotification = @"com.riangle.nimbra.DockIconChanged";
+static NSString *const ChangedNotification = @"io.github.avdebeer.lookout.DockIconChanged";
 
 @interface NimbraDockTile : NSObject <NSDockTilePlugIn>
 @property(nonatomic, strong) NSDockTile *tile;

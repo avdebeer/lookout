@@ -222,7 +222,7 @@ pub fn set_open_at_login(on: bool) -> Result<(), String> {
 #[cfg(target_os = "windows")]
 const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 #[cfg(target_os = "windows")]
-const RUN_VALUE: &str = "Nimbra";
+const RUN_VALUE: &str = "Lookout Mail";
 
 /// A value named Nimbra in the user's Run key.
 #[cfg(target_os = "windows")]

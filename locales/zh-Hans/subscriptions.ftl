@@ -26,7 +26,7 @@ subscriptions-mailbox-a11y = 显示的邮箱
 subscriptions-picked = 已选择 { $n } 个
 subscriptions-pick-none = 全部取消勾选
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails = { $n } 封邮件
 subscriptions-opened = 已打开 { $opened }/{ $n }
 subscriptions-marked-read = 已标为已读 { $read }/{ $n }
@@ -60,8 +60,8 @@ subscriptions-watch = 三天后仍给你写信的发件人会重新出现在顶�
 subscriptions-why-page = 只能在其网站上退订
 subscriptions-why-email = 只能通过邮件退订
 subscriptions-why-refused = 拒绝了自动请求
-subscriptions-why-unreached = Nimbra 无法连接
-subscriptions-why-unsure = Nimbra 在收到答复前已关闭
+subscriptions-why-unreached = Lookout Mail 无法连接
+subscriptions-why-unsure = Lookout Mail 在收到答复前已关闭
 subscriptions-why-still-writes = 退订后仍在给你写信
 subscriptions-opened-page = 你已打开其页面。完成了吗？
 subscriptions-opened-email = 你已准备好邮件。发送了吗？

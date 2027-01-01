@@ -24,12 +24,12 @@ actions-menu-first-sync-count =
        *[other] 대화 { $n }개
     }
 
-# The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+# The update pill. { $version } is Lookout Mail's version number.
+actions-menu-version = Lookout Mail { $version }
 actions-menu-restart = 재시작
 actions-menu-update = 업데이트
-actions-menu-updating = Nimbra { $version }(으)로 업데이트하는 중…
-actions-menu-checking = Nimbra { $version } 확인 중…
+actions-menu-updating = Lookout Mail { $version }(으)로 업데이트하는 중…
+actions-menu-checking = Lookout Mail { $version } 확인 중…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = 닫기
@@ -62,7 +62,7 @@ actions-menu-copy-link = 링크 복사
 actions-menu-save-image = 이미지를 다른 이름으로 저장…
 actions-menu-copy-image = 이미지 복사
 actions-menu-open-image = 이미지 열기
-actions-menu-copy-nimbra-link = Nimbra 링크 복사
+actions-menu-copy-nimbra-link = Lookout Mail 링크 복사
 actions-link-copied = 링크를 복사했습니다
 actions-address-copied = 주소를 복사했습니다
 

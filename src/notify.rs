@@ -345,8 +345,8 @@ pub fn open_notification_settings() -> bool {
 
     // Nimbra's own page first (macOS 13 and later, then older), else the whole pane.
     const LINKS: [&str; 3] = [
-        "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=com.riangle.nimbra",
-        "x-apple.systempreferences:com.apple.preference.notifications?id=com.riangle.nimbra",
+        "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=io.github.avdebeer.lookout",
+        "x-apple.systempreferences:com.apple.preference.notifications?id=io.github.avdebeer.lookout",
         "x-apple.systempreferences:com.apple.preference.notifications",
     ];
     let workspace = NSWorkspace::sharedWorkspace();
@@ -590,7 +590,7 @@ pub async fn authorize() -> Option<bool> {
 pub async fn start_notifications(test: bool) {
     let allowed = authorize().await;
     if should_test(test, allowed) {
-        show("test", "Nimbra", &t!("app-mailbox-notify-test"), true);
+        show("test", "Lookout Mail", &t!("app-mailbox-notify-test"), true);
     }
 }
 
@@ -674,7 +674,7 @@ const MAIL_SOUND: &str = "mail.caf";
 
 /// The name the chime is installed under in `~/Library/Sounds`.
 #[cfg(target_os = "macos")]
-const INSTALLED_SOUND: &str = "Nimbra.caf";
+const INSTALLED_SOUND: &str = "Lookout Mail.caf";
 
 /// Puts the chime where notifications can find it, once a run, and gives its name. macOS
 /// looks for a notification's sound in `~/Library/Sounds` (an app outside the App Store
@@ -694,7 +694,7 @@ fn mail_sound() -> Option<&'static str> {
             if std::fs::read(&target).ok().as_deref() != Some(bundled.as_slice()) {
                 std::fs::create_dir_all(&sounds).ok()?;
                 // Written whole, then renamed into place.
-                let partial = sounds.join(".Nimbra.caf.partial");
+                let partial = sounds.join(".Lookout Mail.caf.partial");
                 std::fs::write(&partial, &bundled).ok()?;
                 std::fs::rename(&partial, &target).ok()?;
             }
@@ -751,7 +751,7 @@ pub async fn send_test(sound: bool) -> TestStatus {
     let (done, answer) = futures::channel::oneshot::channel();
     submit(
         "test",
-        "Nimbra",
+        "Lookout Mail",
         &t!("settings-guide-sample"),
         None,
         sound,

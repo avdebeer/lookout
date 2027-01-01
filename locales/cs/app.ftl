@@ -6,9 +6,9 @@ app-notice-view = Zobrazit
 app-cancel = Zrušit
 app-settings-window = Nastavení
 
-## Where Nimbra keeps sign-ins and mail on this computer.
+## Where Lookout Mail keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra nemohla načíst tvé přihlášení { $os ->
+app-keychain-refused = Lookout Mail nemohla načíst tvé přihlášení { $os ->
         [macos] z Klíčenky
         [windows] ze Správce pověření Windows
        *[linux] z přihlašovací klíčenky
@@ -19,8 +19,8 @@ app-keychain-refused = Nimbra nemohla načíst tvé přihlášení { $os ->
 app-keychain-waiting = { $os ->
         [linux] Tvé prostředí
        *[other] { -os }
-    } možná žádá o heslo nebo o povolení, třeba za jiným oknem. Nimbra bude pokračovat, jakmile dostane odpověď.
-app-store-unavailable = Nimbra nemohla otevřít data uložená na { $os ->
+    } možná žádá o heslo nebo o povolení, třeba za jiným oknem. Lookout Mail bude pokračovat, jakmile dostane odpověď.
+app-store-unavailable = Lookout Mail nemohla otevřít data uložená na { $os ->
         [macos] tomto Macu
         [windows] tomto PC
        *[linux] tomto počítači
@@ -29,7 +29,7 @@ app-store-unavailable = Nimbra nemohla otevřít data uložená na { $os ->
         [windows] ke Správci pověření
        *[linux] ke klíčence
     } a znovu otevři Nimbru.
-app-keyring-unavailable = Nimbra nemůže uložit ani přečíst tvé přihlášení: klíčenka se nespustila. Nainstaluj nebo spusť takovou, která nabízí Secret Service, třeba GNOME Keyring, KWallet nebo KeePassXC, a zkus to znovu.
+app-keyring-unavailable = Lookout Mail nemůže uložit ani přečíst tvé přihlášení: klíčenka se nespustila. Nainstaluj nebo spusť takovou, která nabízí Secret Service, třeba GNOME Keyring, KWallet nebo KeePassXC, a zkus to znovu.
 
 ## Mailbox names, as titles.
 
@@ -78,7 +78,7 @@ app-list-changed = Seznam se mezitím změnil, takže se nic neprovedlo.
 # { $whose } is the account’s address.
 app-other-sign-in-expired = Přihlášení k účtu { $whose } vypršelo. Přepni se na něj a připoj se znovu.
 app-another-sign-in-expired = Přihlášení k jinému účtu vypršelo. Přepni se na něj a připoj se znovu.
-app-portable-unguarded = Nimbra nemohla na tomto disku zpřístupnit své složky jen tobě. Ostatní, kdo tento počítač používají, je mohou otevřít a změnit.
+app-portable-unguarded = Lookout Mail nemohla na tomto disku zpřístupnit své složky jen tobě. Ostatní, kdo tento počítač používají, je mohou otevřít a změnit.
 app-microsoft-expired = Tvé přihlášení k Microsoftu vypršelo. Pokračuj novým přihlášením.
 app-password-refused = Server přestal přijímat heslo tohoto účtu. Pokračuj novým přihlášením.
 app-token-refused = Server přestal přijímat token API tohoto účtu. Pokračuj novým přihlášením.
@@ -95,9 +95,9 @@ app-delete-forever-title = { $n ->
     }
 app-delete-forever-body = Ze serveru se smažou natrvalo. Tuto akci nelze vrátit.
 app-delete-forever = Smazat navždy
-# An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
+# An assistant (Claude, Cursor…) connects to Lookout Mail for the first time. { $name } is the app.
 app-allow-assistant-title = Povolit aplikaci { $name }?
-app-allow-assistant-body = Aplikace { $name } chce používat asistentské nástroje Nimbry. Dostane se jen k účtům, které zapneš v Nastavení › Asistenti MCP, a Nimbra se tě zeptá, než se cokoli odešle. Pošta, kterou přečte, putuje k poskytovateli daného asistenta.
+app-allow-assistant-body = Aplikace { $name } chce používat asistentské nástroje Nimbry. Dostane se jen k účtům, které zapneš v Nastavení › Asistenti MCP, a Lookout Mail se tě zeptá, než se cokoli odešle. Pošta, kterou přečte, putuje k poskytovateli daného asistenta.
 app-allow-assistant = Povolit
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = Odeslat zprávu od asistenta { $name }?
@@ -116,7 +116,7 @@ app-assistant-send-unknown = Na adresu { $people } jsi nikdy nepsal(a).
 app-assistant-send-in = Odeslání za { $n } s
 app-assistant-sending = Odesílání zprávy od asistenta { $name }…
 app-assistant-unsent = Neodesláno. Koncept zůstává v Konceptech.
-# Edit was pressed on an assistant's message while another one is being written in Nimbra.
+# Edit was pressed on an assistant's message while another one is being written in Lookout Mail.
 app-assistant-edit-busy = Nejdřív dokonči nebo zavři, co je otevřené v Nimbře, a pak uprav tuto zprávu.
 # Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
 app-assistant-edit-changed = Tento koncept se mezitím změnil. Tady je v aktuální podobě, bez tvých úprav z konverzace.
@@ -175,7 +175,7 @@ app-assistant-settings-shortcut = Zkratka: { $action }
 app-assistant-settings-hide-sidebar = Skrýt postranní panel
 app-assistant-settings-hidden-mailboxes = Skryté schránky
 app-full-access-title = Ještě jedno oprávnění
-app-full-access-body = Trvalé mazání vyžaduje plný přístup k poště Google, o který Nimbra nežádá, dokud není potřeba. Google se otevře v prohlížeči, kde ho povolíš; do té doby se nic nesmaže.
+app-full-access-body = Trvalé mazání vyžaduje plný přístup k poště Google, o který Lookout Mail nežádá, dokud není potřeba. Google se otevře v prohlížeči, kde ho povolíš; do té doby se nic nesmaže.
 app-full-access-continue = Pokračovat v prohlížeči
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -226,7 +226,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = Přihlásit se znovu
 app-status-sign-in = Přihlásit se
-app-status-microsoft-ended = Microsoft ukončil přihlášení tohoto účtu. Nimbra otevře Microsoft v prohlížeči, kde se znovu přihlásíš.
+app-status-microsoft-ended = Microsoft ukončil přihlášení tohoto účtu. Lookout Mail otevře Microsoft v prohlížeči, kde se znovu přihlásíš.
 app-status-waiting-microsoft = Čekání na Microsoft
 app-status-waiting-google = Čekání na Google
 app-status-finish-in-browser = Dokonči přihlášení v prohlížeči a pak se sem vrať.
@@ -241,7 +241,7 @@ app-status-first-gmail = Přidej Gmail s heslem aplikace ze svého účtu Google
        *[linux] tomto počítači
     }.
 app-status-add-gmail = Přidat Gmail
-app-status-google = Nimbra otevře Google v prohlížeči, kde se přihlásíš. Může číst a archivovat tvou poštu a odesílat, co napíšeš. Než něco smaže navždy, požádá Google o tvé svolení.
+app-status-google = Lookout Mail otevře Google v prohlížeči, kde se přihlásíš. Může číst a archivovat tvou poštu a odesílat, co napíšeš. Než něco smaže navždy, požádá Google o tvé svolení.
 app-status-connect-gmail = Připojit Gmail
 app-status-failed = Něco se pokazilo
 app-status-try-again = Zkusit znovu
@@ -252,7 +252,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = Načítání doručené pošty
 app-status-few-seconds = Potrvá to pár sekund.
-app-welcome-private = Nimbra se přihlásí u tvého poskytovatele. Tvá pošta zůstane zašifrovaná na { $os ->
+app-welcome-private = Lookout Mail se přihlásí u tvého poskytovatele. Tvá pošta zůstane zašifrovaná na { $os ->
         [macos] tomto Macu
         [windows] tomto PC
        *[linux] tomto počítači
@@ -280,7 +280,7 @@ app-mailbox-back-from-snooze = Zpět z odložení
 # An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }: naposledy aktualizováno { $time }
-# The same, when it has not answered since Nimbra started.
+# The same, when it has not answered since Lookout Mail started.
 app-mailbox-not-checked = { $account }: nové e-maily se nepodařilo zkontrolovat
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = Koncept nebyl smazán: { $error }
@@ -300,8 +300,8 @@ app-diagnostics-body =
 
 app-contacts-about = Navrhuje adresy, hledá lidi a zobrazuje jejich fotky z kontaktů na tomto Macu. Nic se nikam neposílá.
 app-contacts-restricted = Kontakty Apple nejsou na tomto Macu k dispozici.
-app-contacts-denied = Nimbra nemá povolení číst tvé kontakty. Můžeš ho povolit v Nastavení systému.
-app-contacts-not-asked = Nimbra potřebuje tvé svolení ke čtení kontaktů.
+app-contacts-denied = Lookout Mail nemá povolení číst tvé kontakty. Můžeš ho povolit v Nastavení systému.
+app-contacts-not-asked = Lookout Mail potřebuje tvé svolení ke čtení kontaktů.
 app-contacts-waiting = Čekání, až tě macOS požádá o přístup.
 app-contacts-not-read = Tvé kontakty nešlo načíst.
 app-contacts-reading = Načítání kontaktů.
@@ -357,7 +357,7 @@ app-downloads = Stažené soubory
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = Poštovnímu serveru odpověď chvíli trvá: velká schránka se může poprvé načítat i několik minut. Nimbra to sama zkouší dál; od tebe není nic potřeba.
+app-loading-slow = Poštovnímu serveru odpověď chvíli trvá: velká schránka se může poprvé načítat i několik minut. Lookout Mail to sama zkouší dál; od tebe není nic potřeba.
 app-loading-rate-limited = Poštovní služba požádala Nimbru, aby na chvíli zpomalila. Sama to zkouší dál; od tebe není nic potřeba.
 
 # The card at the bottom of the window while an account's mail service holds it back for
@@ -370,7 +370,7 @@ app-cooldown-left = Další pokus za { $time }
 app-cooldown-now = Zkouším znovu…
 # The card's title, and the notification when that starts.
 app-cooldown-title = Synchronizace pozastavena
-app-cooldown-body = Účet { $account } dosáhl limitu své poštovní služby. Nimbra to sama zkusí znovu za { $time }.
+app-cooldown-body = Účet { $account } dosáhl limitu své poštovní služby. Lookout Mail to sama zkusí znovu za { $time }.
 
 ## For screen readers: the main window's panes.
 

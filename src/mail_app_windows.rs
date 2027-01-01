@@ -2,7 +2,7 @@
 //! it Nimbra.
 //!
 //! - **Registered by the installer.** `windows/installer.iss` writes, for this user
-//!   (`HKCU`), the `Nimbra.Url.mailto` ProgID that starts `nimbra.exe "<link>"`, Nimbra's
+//!   (`HKCU`), the `LookoutMail.Url.mailto` ProgID that starts `lookout-mail.exe "<link>"`, Nimbra's
 //!   Capabilities under `Software\Clients\Mail\Nimbra` (its `mailto` URL association), and
 //!   the `Nimbra` value under `Software\RegisteredApplications` that lists it in Windows'
 //!   default apps. A copy that was not installed has none of these, and Settings leaves the
@@ -13,15 +13,15 @@
 //!   choice again when Nimbra's Settings window is back in front.
 
 /// The ProgID a `mailto:` link opens Nimbra through (`windows/installer.iss`).
-const PROG_ID: &str = "Nimbra.Url.mailto";
+const PROG_ID: &str = "LookoutMail.Url.mailto";
 
 /// Nimbra's name under `RegisteredApplications`: the one Windows' default apps know it by.
 #[cfg(target_os = "windows")]
-const REGISTERED_NAME: &str = "Nimbra";
+const REGISTERED_NAME: &str = "Lookout Mail";
 
 /// Windows' default apps, on Nimbra's page (its apps for this user: `registeredAppUser`,
 /// as the installer registers it under `HKCU`).
-const SETTINGS_PAGE: &str = "ms-settings:defaultapps?registeredAppUser=Nimbra";
+const SETTINGS_PAGE: &str = "ms-settings:defaultapps?registeredAppUser=Lookout%20Mail";
 
 /// Whether the ProgID Windows opens `mailto:` links with is Nimbra's.
 fn is_ours(prog_id: &str) -> bool {
@@ -61,7 +61,7 @@ mod platform {
         Some(MailApp {
             ours,
             name: if ours {
-                "Nimbra".into()
+                "Lookout Mail".into()
             } else {
                 friendly_name().unwrap_or_default()
             },
@@ -149,11 +149,11 @@ mod tests {
 
     #[test]
     fn only_nimbras_prog_id_is_ours() {
-        assert!(is_ours("Nimbra.Url.mailto"));
-        assert!(is_ours("nimbra.url.MAILTO"));
+        assert!(is_ours("LookoutMail.Url.mailto"));
+        assert!(is_ours("lookoutmail.url.MAILTO"));
         assert!(!is_ours("Outlook.URL.mailto.15"));
         assert!(!is_ours("Thunderbird.Url.mailto"));
-        assert!(!is_ours("Nimbra.Url.mailto.old"));
+        assert!(!is_ours("LookoutMail.Url.mailto.old"));
         assert!(!is_ours(""));
     }
 
@@ -161,11 +161,11 @@ mod tests {
     fn make_default_opens_nimbras_page_in_default_apps() {
         assert_eq!(
             SETTINGS_PAGE,
-            "ms-settings:defaultapps?registeredAppUser=Nimbra"
+            "ms-settings:defaultapps?registeredAppUser=Lookout%20Mail"
         );
         // The name Settings is asked for is the one the installer registers.
         let installer = include_str!("../windows/installer.iss");
-        assert!(installer.contains("ValueName: \"Nimbra\""));
+        assert!(installer.contains("ValueName: \"Lookout Mail\""));
         assert!(installer.contains(&format!("ValueData: \"{PROG_ID}\"")));
         assert!(installer.contains(&format!("Subkey: \"Software\\Classes\\{PROG_ID}\"")));
     }

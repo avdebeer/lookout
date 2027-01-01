@@ -20,10 +20,10 @@ accounts-sign-in-other = Zaloguj się do drugiego konta w przeglądarce.
 # { $error } is what went wrong, as the engine or server said it.
 accounts-not-added = Nie dodano konta: { $error }
 accounts-already-there = To konto jest już w Nimbrze.
-accounts-picture-not-yet = Nimbra nie może jeszcze zapisać zdjęcia dla tego konta. Spróbuj ponownie za chwilę.
+accounts-picture-not-yet = Lookout Mail nie może jeszcze zapisać zdjęcia dla tego konta. Spróbuj ponownie za chwilę.
 # The button of the file picker for an account’s picture.
 accounts-choose = Wybierz
-accounts-continues-in-browser = Nimbra kontynuuje w swoim głównym oknie i w przeglądarce.
+accounts-continues-in-browser = Lookout Mail kontynuuje w swoim głównym oknie i w przeglądarce.
 accounts-allow-profile = Zezwól na dostęp do profilu w przeglądarce, a potem wróć.
 accounts-photo-not-added = Nie dodano zdjęcia: { $error }
 accounts-allow-deletion = Zezwól na trwałe usuwanie w przeglądarce, a potem wróć.
@@ -37,10 +37,10 @@ accounts-turned-off = Wyłączono { $email }. Włączysz je ponownie w Ustawieni
 accounts-still-sending-off = Wiadomość z tego konta jest nadal wysyłana. Wyłącz je ponownie za chwilę.
 accounts-signed-out-other = Wylogowano z tego konta. Jego poczta na tym { -device } została usunięta.
 accounts-signed-out = Wylogowano. Poczta zapisana na tym { -device } została usunięta.
-accounts-picture-not-opened = Nimbra nie mogła otworzyć tego pliku. Wybierz inne zdjęcie.
-accounts-picture-not-read = Nimbra nie mogła odczytać tego pliku. Wybierz inne zdjęcie.
-accounts-site-not-reached = Nimbra nie mogła połączyć się z witryną { $site }. Spróbuj ponownie za chwilę.
-accounts-site-no-icon = Witryna { $site } nie ma ikony, której Nimbra może użyć. Kliknij zdjęcie konta w Ustawieniach › Konta, aby wybrać inne.
+accounts-picture-not-opened = Lookout Mail nie mogła otworzyć tego pliku. Wybierz inne zdjęcie.
+accounts-picture-not-read = Lookout Mail nie mogła odczytać tego pliku. Wybierz inne zdjęcie.
+accounts-site-not-reached = Lookout Mail nie mogła połączyć się z witryną { $site }. Spróbuj ponownie za chwilę.
+accounts-site-no-icon = Witryna { $site } nie ma ikony, której Lookout Mail może użyć. Kliknij zdjęcie konta w Ustawieniach › Konta, aby wybrać inne.
 
 ## Adding an account, or signing in to one again: the cards and the form.
 
@@ -55,9 +55,9 @@ accounts-add-account = Dodaj konto
 accounts-card-google = Gmail i Google Workspace. Zaloguj się na stronie Google.
 accounts-card-google-app-password = Gmail, z hasłem aplikacji z Konta Google.
 accounts-card-microsoft = Outlook.com, Hotmail i Microsoft 365. Zaloguj się na stronie Microsoftu.
-accounts-card-other = Fastmail, iCloud, Zoho lub własna domena. Nimbra znajdzie serwery.
+accounts-card-other = Fastmail, iCloud, Zoho lub własna domena. Lookout Mail znajdzie serwery.
 accounts-fastmail-title = Fastmail loguje przez token API
-accounts-fastmail-body = Utwórz go w ustawieniach Fastmaila z dostępem do poczty (Mail) i do wysyłania (Email submission), aby Nimbra mogła wysyłać. Twoje hasło zostaje w Fastmailu.
+accounts-fastmail-body = Utwórz go w ustawieniach Fastmaila z dostępem do poczty (Mail) i do wysyłania (Email submission), aby Lookout Mail mogła wysyłać. Twoje hasło zostaje w Fastmailu.
 accounts-jmap-title = Ten serwer obsługuje JMAP
 accounts-jmap-body = Zaloguj się hasłem. Jeśli twój dostawca tworzy hasła aplikacji lub klucze API, one też zadziałają.
 accounts-jmap-foreign = Serwer JMAP podany dla { $asked } to { $name }, który należy do innej organizacji. Ktoś może podszywać się pod twojego dostawcę, aby zdobyć twoje hasło. Kontynuuj z tym serwerem tylko wtedy, gdy podał ci go dostawca.
@@ -126,22 +126,22 @@ accounts-kept-password = Przechowywane { $os ->
 
 ## What went wrong while adding an account.
 
-accounts-servers-not-found = Nimbra nie znalazła serwerów tego konta. Sprawdź je powyżej.
+accounts-servers-not-found = Lookout Mail nie znalazła serwerów tego konta. Sprawdź je powyżej.
 accounts-whole-address = Wpisz pełny adres e-mail.
 accounts-paste-token = Wklej token API.
 accounts-type-password = Wpisz hasło do konta.
 accounts-smtp-login-missing = Wpisz nazwę użytkownika i hasło serwera wychodzącego.
 accounts-smtp-login-refused = Serwer wychodzący (SMTP) nie przyjął swojej nazwy użytkownika i hasła.
 # { $provider } is a provider’s name, such as Yahoo.
-accounts-oauth-missing = Konta { $provider } wymagają własnego logowania { $provider }, którego Nimbra jeszcze nie ma.
+accounts-oauth-missing = Konta { $provider } wymagają własnego logowania { $provider }, którego Lookout Mail jeszcze nie ma.
 accounts-microsoft-off = Logowanie przez Microsoft jest wyłączone w tej wersji testowej.
 accounts-microsoft-unreachable = Nie udało się połączyć z serwerem poczty Microsoftu. Sprawdź połączenie i spróbuj ponownie.
-accounts-no-jmap = Nimbra nie znalazła serwera JMAP dla tego adresu. Sprawdź adres lub dodaj go w sekcji Inny adres z hasłem.
-accounts-jmap-not-found = Nimbra nie znalazła serwera JMAP dla tego adresu. Wpisz jego adres powyżej lub przełącz na IMAP.
+accounts-no-jmap = Lookout Mail nie znalazła serwera JMAP dla tego adresu. Sprawdź adres lub dodaj go w sekcji Inny adres z hasłem.
+accounts-jmap-not-found = Lookout Mail nie znalazła serwera JMAP dla tego adresu. Wpisz jego adres powyżej lub przełącz na IMAP.
 accounts-jmap-server-missing = Wpisz adres serwera JMAP.
 accounts-jmap-server-https = Serwer JMAP musi używać HTTPS.
 accounts-jmap-server-invalid = To nie jest prawidłowy adres serwera JMAP.
-accounts-google-app-password-only = Wpisz hasło aplikacji z Konta Google. Nimbra nie może jeszcze używać logowania Google dla nowych kont.
+accounts-google-app-password-only = Wpisz hasło aplikacji z Konta Google. Lookout Mail nie może jeszcze używać logowania Google dla nowych kont.
 accounts-server-unreachable = Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie.
 accounts-icloud-custom-domain = iCloud loguje adres we własnej domenie twoim adresem iCloud, a nie tym. Wpisz go poniżej jako nazwę użytkownika (kończy się na @icloud.com, @me.com lub @mac.com) i użyj hasła dla aplikacji z account.apple.com.
 accounts-use-app-password-google = Użyj hasła aplikacji z Konta Google, a nie hasła Google.
@@ -171,8 +171,8 @@ accounts-port-number = { $which ->
 accounts-already-with-google = Ten adres jest już w Nimbrze, przez Google.
 # The certificate a server showed is for another name: { $name } is a name it is for, that works. { $which } is "incoming" (IMAP) or "outgoing" (SMTP).
 accounts-certificate-other-name = { $which ->
-        [incoming] Certyfikat serwera przychodzącego (IMAP) jest wystawiony na inną nazwę: { $name }. Nimbra może użyć tej nazwy i sprawdza certyfikat jak zwykle.
-       *[outgoing] Certyfikat serwera wychodzącego (SMTP) jest wystawiony na inną nazwę: { $name }. Nimbra może użyć tej nazwy i sprawdza certyfikat jak zwykle.
+        [incoming] Certyfikat serwera przychodzącego (IMAP) jest wystawiony na inną nazwę: { $name }. Lookout Mail może użyć tej nazwy i sprawdza certyfikat jak zwykle.
+       *[outgoing] Certyfikat serwera wychodzącego (SMTP) jest wystawiony na inną nazwę: { $name }. Lookout Mail może użyć tej nazwy i sprawdza certyfikat jak zwykle.
     }
 # The same, but { $name } is a name of another organisation than the server asked for, { $asked }: its host, or an attacker. The button only fills in the name.
 accounts-certificate-foreign-name = { $which ->

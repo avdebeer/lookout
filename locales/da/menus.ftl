@@ -1,13 +1,13 @@
 # The menu bar (macOS), its menus and their items. A key shown after an item's name, as in
 # "Reply  (R)", is added by the app.
 
-menu-app-about-nimbra = Om Nimbra
+menu-app-about-nimbra = Om Lookout Mail
 menu-app-check-for-updates = Søg efter opdateringer…
 menu-app-settings = Indstillinger…
-menu-app-hide-nimbra = Skjul Nimbra
+menu-app-hide-nimbra = Skjul Lookout Mail
 menu-app-hide-others = Skjul andre
 menu-app-show-all = Vis alle
-menu-app-quit-nimbra = Slut Nimbra
+menu-app-quit-nimbra = Slut Lookout Mail
 
 menu-file = Arkiv
 menu-file-new-message = Ny besked
@@ -71,7 +71,7 @@ menu-help-keyboard-shortcuts = Tastaturgenveje
 menu-help-release-notes = Nyheder i versionen
 menu-help-diagnostics = Diagnosticering…
 
-# The menu of Nimbra's icon in the Dock.
+# The menu of Lookout Mail's icon in the Dock.
 menu-dock-new-message = Ny besked
 menu-dock-inbox = Indbakke
 menu-dock-starred = Stjernemarkeret

@@ -3,13 +3,13 @@
 
 # The undo pill while a sent message can still be taken back.
 sending-sending = Sender…
-sending-recovery-incomplete = Nimbra kunne ikke tjekke alle ventende beskeder. Se i Sendt og Kladder, før du sender igen.
+sending-recovery-incomplete = Lookout Mail kunne ikke tjekke alle ventende beskeder. Se i Sendt og Kladder, før du sender igen.
 sending-sent = Beskeden er sendt.
 # { $subject } is the message's subject, shortened.
 sending-sent-waiting = “{ $subject }”, som ventede, er sendt.
-sending-copy-later = Nimbra gemmer en kopi og lægger den i Sendt, når serveren tillader det.
-sending-copy-unconfirmed = Nimbra kunne ikke tjekke, om Sendt har en kopi.
-sending-copy-no-sent = Denne konto har ingen Sendt-mappe, så Nimbra gemmer en kopi. Vælg en i Indstillinger › Konti, så lægger Nimbra den der.
+sending-copy-later = Lookout Mail gemmer en kopi og lægger den i Sendt, når serveren tillader det.
+sending-copy-unconfirmed = Lookout Mail kunne ikke tjekke, om Sendt har en kopi.
+sending-copy-no-sent = Denne konto har ingen Sendt-mappe, så Lookout Mail gemmer en kopi. Vælg en i Indstillinger › Konti, så lægger Lookout Mail den der.
 sending-choose-sent = Vælg Sendt-mappe
 
 # Send, while the From address is changing and the files are still being moved.
@@ -70,10 +70,10 @@ sending-called-back =
        *[other] Beskederne sendes ikke. De lægges i Kladder, når forbindelsen er tilbage.
     }
 
-# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+# A message found unfinished when Lookout Mail opens. { $what } is "A message" or the quoted subject.
 sending-a-message = En besked
 sending-quoted-subject = “{ $subject }”
 sending-quit-writing = { $what } blev ikke gjort færdig.
-sending-quit-unscheduled = { $what } blev ikke planlagt, før Nimbra blev afsluttet.
+sending-quit-unscheduled = { $what } blev ikke planlagt, før Lookout Mail blev afsluttet.
 # A draft written before quitting could not reach its server yet. { $why } is the sentence before.
 sending-why-saved-locally = { $why } Den er gemt lokalt og kommer i Kladder, så snart serveren svarer.

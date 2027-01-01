@@ -26,12 +26,12 @@ actions-menu-first-sync-count =
        *[other] { $n } conversations
     }
 
-# The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+# The update pill. { $version } is Lookout Mail's version number.
+actions-menu-version = Lookout Mail { $version }
 actions-menu-restart = Restart
 actions-menu-update = Update
-actions-menu-updating = Updating to Nimbra { $version }…
-actions-menu-checking = Checking Nimbra { $version }…
+actions-menu-updating = Updating to Lookout Mail { $version }…
+actions-menu-checking = Checking Lookout Mail { $version }…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Dismiss
@@ -68,9 +68,9 @@ actions-menu-copy-link = Copy link
 actions-menu-save-image = Save image as…
 actions-menu-copy-image = Copy image
 actions-menu-open-image = Open image
-# A message's ⋯ and a row's right-click menu: its nimbra:// link, which opens it in Nimbra.
-actions-menu-copy-nimbra-link = Copy Nimbra link
-# Said once the link to an email (`nimbra://message/…`) is copied.
+# A message's ⋯ and a row's right-click menu: its lookout-mail:// link, which opens it in Lookout Mail.
+actions-menu-copy-nimbra-link = Copy Lookout Mail link
+# Said once the link to an email (`lookout-mail://message/…`) is copied.
 actions-link-copied = Link copied
 # Said once the sender’s address is copied (⌘⇧C, Settings › Shortcuts).
 actions-address-copied = Address copied
@@ -126,9 +126,9 @@ actions-menu-print = Print
 actions-menu-save-all-attachments = Save all attachments
 # Colours the initials of the message's sender, on all their mail.
 actions-menu-avatar-color = Avatar color
-# Opens the inbox categories (People, Notifications, Newsletters, or Important and Other) for the message's sender, on an account whose inbox Nimbra sorts on the device.
+# Opens the inbox categories (People, Notifications, Newsletters, or Important and Other) for the message's sender, on an account whose inbox Lookout Mail sorts on the device.
 actions-menu-always-show-in = Always show in…
-# The first of those choices: the category their mail says, as Nimbra sorts it.
+# The first of those choices: the category their mail says, as Lookout Mail sorts it.
 actions-menu-category-automatic = Automatic
 # Said once a sender's mail was put in one of them, with Undo beside it: $name is the sender, $category an inbox category (People, Notifications, Newsletters, Important, Other).
 actions-menu-category-put = { $name } will always show in { $category }

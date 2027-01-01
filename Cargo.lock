@@ -299,6 +299,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "ascii"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d92bec98840b8f03a5ff5413de5293bfcd8bf96467cf5452609f939ec6f5de16"
+
+[[package]]
 name = "ash"
 version = "0.38.0+1.3.281"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1097,6 +1103,12 @@ dependencies = [
  "wasm-bindgen",
  "windows-link 0.2.1",
 ]
+
+[[package]]
+name = "chunked_transfer"
+version = "1.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ca88cad621b9f8599c2654cdff6ac6b9bf737c51afbc9170b2c5be8665ba7658"
 
 [[package]]
 name = "ciborium"
@@ -3694,6 +3706,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
 
 [[package]]
+name = "httpdate"
+version = "1.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "62d75c6c4b2ce8385bdbe2bd2355b3df6a50f75d42b18d460d05c6e094c025b3"
+
+[[package]]
 name = "hybrid-array"
 version = "0.4.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3716,7 +3734,7 @@ dependencies = [
  "js-sys",
  "log",
  "wasm-bindgen",
- "windows-core 0.57.0",
+ "windows-core 0.62.2",
 ]
 
 [[package]]
@@ -4472,6 +4490,76 @@ dependencies = [
 ]
 
 [[package]]
+name = "lookout-mail"
+version = "1.1.0"
+dependencies = [
+ "accesskit_unix",
+ "anyhow",
+ "ashpd",
+ "aws-lc-rs",
+ "base64 0.23.1",
+ "block2 0.6.2",
+ "chrono",
+ "core-foundation",
+ "ego-tree",
+ "flate2",
+ "fluent-bundle",
+ "fluent-syntax",
+ "futures",
+ "getrandom 0.4.4",
+ "gio",
+ "glib",
+ "gpui",
+ "gpui_platform",
+ "gpui_platform_apple",
+ "gpui_platform_linux",
+ "gpui_platform_windows",
+ "image",
+ "inventory",
+ "jiff 0.2.46",
+ "libc",
+ "libsqlite3-sys",
+ "log",
+ "mail-builder",
+ "nimbra-core",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-contacts",
+ "objc2-foundation 0.3.2",
+ "objc2-quick-look-thumbnailing",
+ "objc2-web-kit",
+ "raw-window-handle",
+ "rmcp",
+ "rustls",
+ "schemars",
+ "scraper",
+ "security-framework",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sys-locale",
+ "tempfile",
+ "tiny_http",
+ "tokio",
+ "unic-langid",
+ "unicode-normalization",
+ "unicode-segmentation",
+ "ureq",
+ "url",
+ "wayland-client",
+ "wayland-protocols",
+ "wayland-protocols-wlr",
+ "webview2-com",
+ "windows 0.62.2",
+ "windows-core 0.62.2",
+ "winresource",
+ "wry",
+ "x11rb",
+ "xxhash-rust",
+ "zbus 6.11.1",
+]
+
+[[package]]
 name = "loop9"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4536,6 +4624,12 @@ name = "macro_rules_attribute-proc_macro"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc04a4c58212d57930a24bf47d3fa87485264a3a054e9c10e042eb373573ad3c"
+
+[[package]]
+name = "mail-builder"
+version = "0.4.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "900998f307338c4013a28ab14d760b784067324b164448c6d98a89e44810473b"
 
 [[package]]
 name = "mail-parser"
@@ -4747,73 +4841,6 @@ name = "new_debug_unreachable"
 version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
-
-[[package]]
-name = "nimbra"
-version = "0.1.94"
-dependencies = [
- "accesskit_unix",
- "anyhow",
- "ashpd",
- "aws-lc-rs",
- "base64 0.23.1",
- "block2 0.6.2",
- "chrono",
- "core-foundation",
- "ego-tree",
- "flate2",
- "fluent-bundle",
- "fluent-syntax",
- "futures",
- "getrandom 0.4.4",
- "gio",
- "glib",
- "gpui",
- "gpui_platform",
- "gpui_platform_apple",
- "gpui_platform_linux",
- "gpui_platform_windows",
- "image",
- "inventory",
- "jiff 0.2.46",
- "libc",
- "libsqlite3-sys",
- "log",
- "nimbra-core",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-contacts",
- "objc2-foundation 0.3.2",
- "objc2-quick-look-thumbnailing",
- "objc2-web-kit",
- "raw-window-handle",
- "rmcp",
- "rustls",
- "schemars",
- "scraper",
- "security-framework",
- "serde",
- "serde_json",
- "sha2",
- "sys-locale",
- "tokio",
- "unic-langid",
- "unicode-normalization",
- "unicode-segmentation",
- "ureq",
- "url",
- "wayland-client",
- "wayland-protocols",
- "wayland-protocols-wlr",
- "webview2-com",
- "windows 0.62.2",
- "windows-core 0.62.2",
- "winresource",
- "wry",
- "x11rb",
- "xxhash-rust",
- "zbus 6.11.1",
-]
 
 [[package]]
 name = "nimbra-core"
@@ -7958,6 +7985,18 @@ dependencies = [
  "arrayref",
  "bytemuck",
  "strict-num",
+]
+
+[[package]]
+name = "tiny_http"
+version = "0.12.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "22826deb6e42ee87fd85d2a0a786edcfe5038beadc483f9ad4b5c51dba37e215"
+dependencies = [
+ "ascii",
+ "chunked_transfer",
+ "httpdate",
+ "log",
 ]
 
 [[package]]

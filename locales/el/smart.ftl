@@ -53,7 +53,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Το Apple Mail δεν έχει έξυπνο γραμματοκιβώτιο που να μην υπάρχει ήδη εδώ.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Παραλείφθηκαν, λόγω συνθήκης που δεν έχει το Nimbra: { $names }.
+smart-import-left-out = Παραλείφθηκαν, λόγω συνθήκης που δεν έχει το Lookout Mail: { $names }.
 smart-import-unreadable = Αυτό το αρχείο δεν περιέχει τα έξυπνα γραμματοκιβώτια του Apple Mail. Επιλέξτε το SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Επιλέξτε το SyncedSmartMailboxes.plist στο ~/Library/Mail/V10/MailData. Ο φάκελος Library είναι κρυφός: πατήστε ⇧⌘G και πληκτρολογήστε τη διαδρομή.

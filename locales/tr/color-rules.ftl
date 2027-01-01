@@ -49,7 +49,7 @@ color-rules-form = Form
 # ("Edit").
 color-rules-title-new = Yeni renk kuralı
 color-rules-title-edit = Renk kuralını düzenle
-# The same words and signs as in Nimbra's search, like from:dana.
+# The same words and signs as in Lookout Mail's search, like from:dana.
 color-rules-search = Arama söz dizimi
 # Over the conditions: mail has to meet every one of them.
 color-rules-all = Bunların tümüne uysun

@@ -6,22 +6,22 @@ app-notice-view = 查看
 app-cancel = 取消
 app-settings-window = 设置
 
-## Where Nimbra keeps sign-ins and mail on this computer.
+## Where Lookout Mail keeps sign-ins and mail on this computer.
 
-app-keychain-refused = Nimbra 无法从{ -secrets }读取你的登录信息。没有删除任何内容，你仍处于登录状态。请重试，如果{ $os ->
+app-keychain-refused = Lookout Mail 无法从{ -secrets }读取你的登录信息。没有删除任何内容，你仍处于登录状态。请重试，如果{ $os ->
         [linux]你的桌面
        *[other] {" "}{ -os }{" "}
     }请求访问，请允许。
 app-keychain-waiting = { $os ->
         [linux] 你的桌面
        *[other] { -os }{" "}
-    }可能正在请求你的密码或权限，请求窗口也许被其他窗口挡住了。收到回应后，Nimbra 会立即继续。
-app-store-unavailable = Nimbra 无法打开它保存在这台{ -device }上的数据。没有删除任何内容。请允许访问{ $os ->
+    }可能正在请求你的密码或权限，请求窗口也许被其他窗口挡住了。收到回应后，Lookout Mail 会立即继续。
+app-store-unavailable = Lookout Mail 无法打开它保存在这台{ -device }上的数据。没有删除任何内容。请允许访问{ $os ->
         [macos]钥匙串
         [windows]凭据管理器
        *[linux]密钥环
-    }，然后重新打开 Nimbra。
-app-keyring-unavailable = Nimbra 无法保存或读取你的登录信息：密钥环没有启动。请安装或启动提供 Secret Service 的密钥环，例如 GNOME Keyring、KWallet 或 KeePassXC，然后重试。
+    }，然后重新打开 Lookout Mail。
+app-keyring-unavailable = Lookout Mail 无法保存或读取你的登录信息：密钥环没有启动。请安装或启动提供 Secret Service 的密钥环，例如 GNOME Keyring、KWallet 或 KeePassXC，然后重试。
 
 ## Mailbox names, as titles.
 
@@ -70,7 +70,7 @@ app-list-changed = 列表在此期间已发生变化，因此未执行任何操�
 # { $whose } is the account’s address.
 app-other-sign-in-expired = { $whose } 的登录已过期。切换到该账户以重新连接。
 app-another-sign-in-expired = 另一个账户的登录已过期。切换到该账户以重新连接。
-app-portable-unguarded = Nimbra 无法将它在此驱动器上的文件夹设为仅你可用。使用这台电脑的其他人可以打开和更改它们。
+app-portable-unguarded = Lookout Mail 无法将它在此驱动器上的文件夹设为仅你可用。使用这台电脑的其他人可以打开和更改它们。
 app-microsoft-expired = 你的 Microsoft 登录已过期。请重新登录以继续。
 app-password-refused = 服务器不再接受此账户的密码。请重新登录以继续。
 app-token-refused = 服务器不再接受此账户的 API 令牌。请重新登录以继续。
@@ -84,9 +84,9 @@ app-delete-forever-title = { $n ->
     }
 app-delete-forever-body = 它们将从服务器上永久删除。此操作无法撤销。
 app-delete-forever = 永久删除
-# An assistant (Claude, Cursor…) connects to Nimbra for the first time. { $name } is the app.
+# An assistant (Claude, Cursor…) connects to Lookout Mail for the first time. { $name } is the app.
 app-allow-assistant-title = 要允许 { $name } 吗？
-app-allow-assistant-body = { $name } 想要使用 Nimbra 的助手工具。它只能访问你在“设置 › MCP 助手”中打开的账户，并且在发送任何内容之前，Nimbra 都会先询问你。它读取的邮件会发送给该助手的提供商。
+app-allow-assistant-body = { $name } 想要使用 Lookout Mail 的助手工具。它只能访问你在“设置 › MCP 助手”中打开的账户，并且在发送任何内容之前，Lookout Mail 都会先询问你。它读取的邮件会发送给该助手的提供商。
 app-allow-assistant = 允许
 # An assistant asks to send a draft it wrote. { $name } is the assistant, { $account } the address.
 app-assistant-send-title = 要代 { $name } 发送吗？
@@ -105,8 +105,8 @@ app-assistant-send-unknown = 你从未给 { $people } 写过邮件。
 app-assistant-send-in = { $n } 秒后发送
 app-assistant-sending = 正在代 { $name } 发送…
 app-assistant-unsent = 未发送。草稿仍在“草稿”中。
-# Edit was pressed on an assistant's message while another one is being written in Nimbra.
-app-assistant-edit-busy = 请先完成或关闭 Nimbra 中打开的内容，再编辑这封邮件。
+# Edit was pressed on an assistant's message while another one is being written in Lookout Mail.
+app-assistant-edit-busy = 请先完成或关闭 Lookout Mail 中打开的内容，再编辑这封邮件。
 # Edit was pressed on it, but its draft had been changed meanwhile: the composer shows that one.
 app-assistant-edit-changed = 此草稿在此期间已更改。这里显示的是当前版本，不包含你在对话中所做的更改。
 # In the command palette, while an assistant's question waits in its own window: goes to it.
@@ -142,7 +142,7 @@ app-assistant-setting-then = 更改为
 app-assistant-setting-on = 打开
 app-assistant-setting-off = 关闭
 app-assistant-suggest-title = 允许 { $name } 对这份草稿提出修改建议吗？
-app-assistant-suggest-body = { $name } 想对 { $account } 中的“{ $subject }”提出修改建议。你可以在邮件中接受或拒绝。在你退出 Nimbra 之前，它可以读取你在这份草稿中输入的内容，并再次提出建议。
+app-assistant-suggest-body = { $name } 想对 { $account } 中的“{ $subject }”提出修改建议。你可以在邮件中接受或拒绝。在你退出 Lookout Mail 之前，它可以读取你在这份草稿中输入的内容，并再次提出建议。
 app-assistant-settings-title = { $n ->
         [1] 允许 { $name } 更改设置吗？
        *[other] 允许 { $name } 更改 { $n } 项设置吗？
@@ -160,7 +160,7 @@ app-assistant-settings-shortcut = 快捷键：{ $action }
 app-assistant-settings-hide-sidebar = 隐藏边栏
 app-assistant-settings-hidden-mailboxes = 已隐藏的邮箱
 app-full-access-title = 还需要一项权限
-app-full-access-body = 永久删除需要 Google 的完整邮件访问权限，Nimbra 在需要之前不会申请。Google 会在你的浏览器中打开以供你授权；在你授权之前不会删除任何内容。
+app-full-access-body = 永久删除需要 Google 的完整邮件访问权限，Lookout Mail 在需要之前不会申请。Google 会在你的浏览器中打开以供你授权；在你授权之前不会删除任何内容。
 app-full-access-continue = 在浏览器中继续
 # { $bin } is "spam" or "trash".
 app-empty-bin-title = { $bin ->
@@ -205,7 +205,7 @@ app-delete-every-label-body = { $n ->
 
 app-status-sign-in-again = 重新登录
 app-status-sign-in = 登录
-app-status-microsoft-ended = Microsoft 已结束此账户的登录。Nimbra 会在你的浏览器中打开 Microsoft 以重新登录。
+app-status-microsoft-ended = Microsoft 已结束此账户的登录。Lookout Mail 会在你的浏览器中打开 Microsoft 以重新登录。
 app-status-waiting-microsoft = 正在等待 Microsoft
 app-status-waiting-google = 正在等待 Google
 app-status-finish-in-browser = 请在浏览器中完成登录，然后返回这里。
@@ -216,7 +216,7 @@ app-status-own-servers = 邮件服务器不再接受此账户的密码。请重�
 app-status-connect = 连接你的收件箱
 app-status-first-gmail = 使用 Google 账号中的 App 密码添加 Gmail，或添加任何其他地址。你的邮件会加密保存在这台{ -device }上。
 app-status-add-gmail = 添加 Gmail
-app-status-google = Nimbra 会在你的浏览器中打开 Google 进行登录。它可以读取和归档你的邮件，并发送你撰写的内容。永久删除邮件前会先征求 Google 的许可。
+app-status-google = Lookout Mail 会在你的浏览器中打开 Google 进行登录。它可以读取和归档你的邮件，并发送你撰写的内容。永久删除邮件前会先征求 Google 的许可。
 app-status-connect-gmail = 连接 Gmail
 app-status-failed = 出现问题
 app-status-try-again = 重试
@@ -227,7 +227,7 @@ app-status-waiting-secrets = { $os ->
     }
 app-status-fetching = 正在获取你的收件箱
 app-status-few-seconds = 这需要几秒钟。
-app-welcome-private = Nimbra 通过你的服务商登录。你的邮件会加密保存在这台{ -device }上。
+app-welcome-private = Lookout Mail 通过你的服务商登录。你的邮件会加密保存在这台{ -device }上。
 app-status-other-address = 使用其他地址
 app-google-before = 以前用 Google 登录过？
 app-use-google-sign-in = 使用 Google 登录
@@ -248,7 +248,7 @@ app-mailbox-back-from-snooze = 延后结束
 # An account whose server has stopped answering, or several ("Work, Home +1"); { $time }
 # is when it last answered: "9:41 PM", with the date when not today.
 app-mailbox-last-updated = { $account }：上次更新 { $time }
-# The same, when it has not answered since Nimbra started.
+# The same, when it has not answered since Lookout Mail started.
 app-mailbox-not-checked = { $account }：无法检查新邮件
 # { $error } is what went wrong, as the engine or server said it.
 app-mailbox-draft-not-deleted = 未删除草稿：{ $error }
@@ -268,8 +268,8 @@ app-diagnostics-body =
 
 app-contacts-about = 根据这台 Mac 上的联系人建议地址、在搜索中查找联系人并显示其照片。不会发送任何内容。
 app-contacts-restricted = 这台 Mac 上无法使用 Apple 通讯录。
-app-contacts-denied = Nimbra 无权读取你的通讯录。你可以在“系统设置”中允许。
-app-contacts-not-asked = Nimbra 需要你的许可才能读取你的通讯录。
+app-contacts-denied = Lookout Mail 无权读取你的通讯录。你可以在“系统设置”中允许。
+app-contacts-not-asked = Lookout Mail 需要你的许可才能读取你的通讯录。
 app-contacts-waiting = 正在等待 macOS 请求你的访问许可。
 app-contacts-not-read = 无法读取你的通讯录。
 app-contacts-reading = 正在读取你的通讯录。
@@ -313,8 +313,8 @@ app-downloads = 下载
 
 ## The loading screen, while the first load waits for the server.
 
-app-loading-slow = 邮件服务器响应较慢：首次载入大型邮箱可能需要几分钟。Nimbra 会自动重试，你无需进行任何操作。
-app-loading-rate-limited = 邮件服务请求 Nimbra 暂时放慢速度。它会自动重试，你无需进行任何操作。
+app-loading-slow = 邮件服务器响应较慢：首次载入大型邮箱可能需要几分钟。Lookout Mail 会自动重试，你无需进行任何操作。
+app-loading-rate-limited = 邮件服务请求 Lookout Mail 暂时放慢速度。它会自动重试，你无需进行任何操作。
 
 # The card at the bottom of the window while an account's mail service holds it back for
 # asking too much (Gmail's bandwidth limit), under app-cooldown-title. { $account } is its
@@ -326,7 +326,7 @@ app-cooldown-left = { $time } 后重试
 app-cooldown-now = 正在重试…
 # The card's title, and the notification when that starts.
 app-cooldown-title = 同步已暂停
-app-cooldown-body = { $account } 已达到其邮件服务的限制。Nimbra 会在 { $time } 后自动重试。
+app-cooldown-body = { $account } 已达到其邮件服务的限制。Lookout Mail 会在 { $time } 后自动重试。
 
 ## For screen readers: the main window's panes.
 

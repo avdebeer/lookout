@@ -250,7 +250,7 @@ fn a_link_to_an_email_opens_its_conversation_in_a_window_of_its_own() {
     let (_one, _, nimbra, cx) = launched_with(&mut app, &[fake]);
     // From another app (a to-do, a note): its conversation, by any of its emails.
     nimbra.update(cx, |n, cx| {
-        n.open_message_link("nimbra://message/%3Cfirst%40x.test%3E", cx)
+        n.open_message_link("lookout-mail://message/%3Cfirst%40x.test%3E", cx)
     });
     cx.run_until_parked();
     let opened = nimbra
@@ -263,10 +263,10 @@ fn a_link_to_an_email_opens_its_conversation_in_a_window_of_its_own() {
     // In no account: said, and nothing opens. Nor does a link this version can't read.
     for (link, said) in [
         (
-            "nimbra://message/%3Cnobody%40x.test%3E",
+            "lookout-mail://message/%3Cnobody%40x.test%3E",
             t!("system-link-not-found"),
         ),
-        ("nimbra://thread/w1", t!("system-link-not-understood")),
+        ("lookout-mail://thread/w1", t!("system-link-not-understood")),
     ] {
         nimbra.update(cx, |n, cx| n.open_message_link(link, cx));
         cx.run_until_parked();

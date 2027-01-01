@@ -52,7 +52,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mail에 아직 여기에 없는 스마트 메일함이 없습니다.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Nimbra에 없는 조건 때문에 제외됨: { $names }.
+smart-import-left-out = Lookout Mail에 없는 조건 때문에 제외됨: { $names }.
 smart-import-unreadable = 이 파일에는 Apple Mail의 스마트 메일함이 없습니다. SyncedSmartMailboxes.plist 파일을 선택하세요.
 # While the window a file is chosen in is open.
 smart-import-which = ~/Library/Mail/V10/MailData에 있는 SyncedSmartMailboxes.plist 파일을 선택하세요. Library 폴더는 숨겨져 있습니다. ⇧⌘G를 누르고 경로를 입력하세요.

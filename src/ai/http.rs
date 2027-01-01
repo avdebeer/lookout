@@ -72,7 +72,7 @@ pub fn agent() -> ureq::Agent {
             .timeout_recv_response(Some(QUIET))
             .timeout_recv_body(Some(QUIET))
             .timeout_send_body(Some(QUIET))
-            .user_agent(concat!("Nimbra/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("Lookout Mail/", env!("CARGO_PKG_VERSION")))
             .build(),
     )
 }

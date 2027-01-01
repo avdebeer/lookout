@@ -53,7 +53,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mail no tiene ningún buzón inteligente que no esté ya aquí.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Omitidos por una condición que Nimbra no tiene: { $names }.
+smart-import-left-out = Omitidos por una condición que Lookout Mail no tiene: { $names }.
 smart-import-unreadable = Ese archivo no contiene los buzones inteligentes de Apple Mail. Elige SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Elige SyncedSmartMailboxes.plist en ~/Library/Mail/V10/MailData. La carpeta Library está oculta: pulsa ⇧⌘G y escribe la ruta.

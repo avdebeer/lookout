@@ -55,7 +55,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mail nemá žádnou dynamickou schránku, která by tu už nebyla.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Vynecháno kvůli podmínce, kterou Nimbra nemá: { $names }.
+smart-import-left-out = Vynecháno kvůli podmínce, kterou Lookout Mail nemá: { $names }.
 smart-import-unreadable = Tento soubor neobsahuje dynamické schránky Apple Mailu. Vyber SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Vyber SyncedSmartMailboxes.plist v ~/Library/Mail/V10/MailData. Složka Library je skrytá: stiskni ⇧⌘G a zadej cestu.

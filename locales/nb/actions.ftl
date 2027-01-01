@@ -25,12 +25,12 @@ actions-menu-first-sync-count =
        *[other] { $n } samtaler
     }
 
-# The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+# The update pill. { $version } is Lookout Mail's version number.
+actions-menu-version = Lookout Mail { $version }
 actions-menu-restart = Start på nytt
 actions-menu-update = Oppdater
-actions-menu-updating = Oppdaterer til Nimbra { $version }…
-actions-menu-checking = Sjekker Nimbra { $version }…
+actions-menu-updating = Oppdaterer til Lookout Mail { $version }…
+actions-menu-checking = Sjekker Lookout Mail { $version }…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = Lukk
@@ -63,7 +63,7 @@ actions-menu-copy-link = Kopier lenke
 actions-menu-save-image = Lagre bilde som…
 actions-menu-copy-image = Kopier bilde
 actions-menu-open-image = Åpne bilde
-actions-menu-copy-nimbra-link = Kopier Nimbra-lenke
+actions-menu-copy-nimbra-link = Kopier Lookout Mail-lenke
 actions-link-copied = Lenken er kopiert
 actions-address-copied = Adressen er kopiert
 

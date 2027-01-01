@@ -114,7 +114,7 @@ fn mail_words() -> Value {
         ("block", t!("screener-no")),
         ("accepted", t!("screener-let-in", name = mark(0))),
         ("blocked", t!("mcp-view-blocked", name = mark(0))),
-        ("nimbra", t!("tray-open")),
+        ("lookout-mail", t!("tray-open")),
         ("leave", t!("reading-unsubscribe")),
         ("left", t!("reading-unsubscribed")),
         ("leftList", t!("mcp-view-left-list", name = mark(0))),
@@ -220,9 +220,9 @@ pub(super) fn for_card(why: &str) -> String {
         t!("mcp-view-error-level")
     } else if has("too many requests") {
         t!("mcp-view-error-too-many")
-    } else if has("Nimbra is busy") {
+    } else if has("Lookout Mail is busy") {
         t!("mcp-view-error-busy")
-    } else if has("Nimbra is asking") {
+    } else if has("Lookout Mail is asking") {
         t!("mcp-view-error-asking")
     } else if has("something else open") || has("can't open it") || has("wants to edit it") {
         t!("mcp-view-error-open")
@@ -276,7 +276,7 @@ pub(super) fn for_views() -> MetaObject {
 }
 
 pub(super) fn list() -> ListResourcesResult {
-    let views = [(MAIL, "Nimbra mail"), (DRAFT, "Nimbra draft")];
+    let views = [(MAIL, "Lookout Mail mail"), (DRAFT, "Lookout Mail draft")];
     ListResourcesResult::with_all_items(
         views
             .map(|(uri, name)| {

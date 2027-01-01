@@ -24,12 +24,12 @@ actions-menu-first-sync-count =
        *[other] { $n }件の会話
     }
 
-# The update pill. { $version } is Nimbra's version number.
-actions-menu-version = Nimbra { $version }
+# The update pill. { $version } is Lookout Mail's version number.
+actions-menu-version = Lookout Mail { $version }
 actions-menu-restart = 再起動
 actions-menu-update = アップデート
-actions-menu-updating = Nimbra { $version }にアップデート中…
-actions-menu-checking = Nimbra { $version }を確認中…
+actions-menu-updating = Lookout Mail { $version }にアップデート中…
+actions-menu-checking = Lookout Mail { $version }を確認中…
 
 # Notices and the Undo pill.
 actions-menu-dismiss = 閉じる
@@ -62,7 +62,7 @@ actions-menu-copy-link = リンクをコピー
 actions-menu-save-image = 画像を別名で保存…
 actions-menu-copy-image = 画像をコピー
 actions-menu-open-image = 画像を開く
-actions-menu-copy-nimbra-link = Nimbraのリンクをコピー
+actions-menu-copy-nimbra-link = Lookout Mailのリンクをコピー
 actions-link-copied = リンクをコピーしました
 actions-address-copied = アドレスをコピーしました
 

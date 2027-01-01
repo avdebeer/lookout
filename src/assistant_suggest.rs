@@ -60,7 +60,7 @@ impl Nimbra {
         }
         if self.is_demo() || self.asking(cx) {
             let _ = asked.answer.send(Err(
-                "Nimbra can't ask the user about it right now: try again in a moment".into(),
+                "Lookout Mail can't ask the user about it right now: try again in a moment".into(),
             ));
             return;
         }
@@ -130,7 +130,7 @@ impl Nimbra {
     ) -> Result<Suggested, String> {
         let (account, id) = (new.account.clone(), new.draft.id.clone());
         if let Some(DraftHolder::Sending | DraftHolder::Closed) = self.draft_holder(&account, &id) {
-            return Err("the draft is being sent, saved or deleted in Nimbra".into());
+            return Err("the draft is being sent, saved or deleted in Lookout Mail".into());
         }
         let open = self.composer_of_draft(&account, &id);
         if open.is_some_and(|c| c.ai.reviewing || c.ai.suggestion.is_some()) {
@@ -138,7 +138,7 @@ impl Nimbra {
         }
         if self.editor_failed || open.is_some_and(|c| !c.rich) {
             return Err(
-                "changes can't be marked here: Nimbra's formatted editor isn't available. Tell the user what you would change".into(),
+                "changes can't be marked here: Lookout Mail's formatted editor isn't available. Tell the user what you would change".into(),
             );
         }
         // What is there now, typed a moment ago too.
@@ -152,7 +152,7 @@ impl Nimbra {
         } else {
             if !self.draft_room() {
                 return Err(
-                    "Nimbra has something else open: the user has to finish or close it first"
+                    "Lookout Mail has something else open: the user has to finish or close it first"
                         .into(),
                 );
             }
@@ -160,7 +160,7 @@ impl Nimbra {
         };
         let serial = self.composer_of_draft(&account, &id).map(|c| c.serial);
         let Some(serial) = serial.filter(|_| opened) else {
-            return Err("Nimbra couldn't open the draft: try again in a moment".into());
+            return Err("Lookout Mail couldn't open the draft: try again in a moment".into());
         };
         // Its id now: a save may give it another, and closed it is known by the last one.
         self.suggest_allowed

@@ -1,3 +1,7 @@
+# Lookout Mail 1.0.0 development preview
+
+31 December 2026 · Independent desktop identity and packaging, Lookout Mail icons, optional Nextcloud sync-folder defaults and Files shortcut. The history below belongs to Nimbra.
+
 # Nimbra changelog
 
 ## [0.1.94] - 2026-12-31

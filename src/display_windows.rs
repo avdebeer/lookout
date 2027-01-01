@@ -34,7 +34,7 @@ use windows::core::{PCWSTR, w};
 use crate::integration::{DisplayOptions, Event, ForcedColors, colorref_to_rgb, post};
 
 /// The window class of the hidden window that hears of changes.
-const CLASS: PCWSTR = w!("Nimbra.DisplaySettings");
+const CLASS: PCWSTR = w!("Lookout Mail.DisplaySettings");
 
 thread_local! {
     /// Kept for the life of the app: its events stop when it is dropped.

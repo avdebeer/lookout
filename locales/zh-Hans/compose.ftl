@@ -62,7 +62,7 @@ compose-status-signed-out = 请重新登录后再发送。
 compose-status-drop = 将文件拖到此处以添加附件。
 compose-discard-draft = 丢弃草稿
 compose-send-later = 稍后发送
-compose-send-later-tip = Nimbra 运行时从这台{ -device }发送
+compose-send-later-tip = Lookout Mail 运行时从这台{ -device }发送
 compose-send = 发送
 
 # Asked when a composer with something written is closed.

@@ -17,7 +17,7 @@ const SETTLE: Duration = Duration::from_secs(1);
 
 /// The link to every account's mail, to one account's inbox with its id after it, and to a
 /// conversation there with `?thread=` and the conversation's.
-const INBOX_LINK: &str = "nimbra://inbox";
+const INBOX_LINK: &str = "lookout-mail://inbox";
 
 /// How many times (`accounts::OPENING_LOOK`) a widget that asks as Nimbra opens waits for the
 /// accounts: 3 seconds, within its own patience.

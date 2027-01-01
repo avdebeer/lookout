@@ -72,8 +72,8 @@ sidebar-demo-accounts = Praca · 3 konta
 sidebar-update-restart = Uruchom ponownie
 sidebar-update-install = Uaktualnij
 # $version is the new version's number, such as 1.4.0.
-sidebar-update-ready = Nimbra { $version } jest gotowa
-sidebar-update-available = Dostępna jest Nimbra { $version }
+sidebar-update-ready = Lookout Mail { $version } jest gotowa
+sidebar-update-available = Dostępna jest Lookout Mail { $version }
 sidebar-update-restart-detail = Uruchom Nimbrę ponownie, aby uaktualnić
 sidebar-update-install-detail = Zainstaluj uaktualnienie
 # $version is the version just installed.

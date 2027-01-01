@@ -1,5 +1,5 @@
-# Nimbra's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
-# draft to change and send. Short: they are often narrow. The buttons Nimbra has elsewhere
+# Lookout Mail's cards in an assistant's conversation (Claude, T3 Code…): a list of emails, and a
+# draft to change and send. Short: they are often narrow. The buttons Lookout Mail has elsewhere
 # (Archive, Reply, Send…) keep their words from there.
 
 ## The list of emails
@@ -29,8 +29,8 @@ mcp-view-more-emails =
 # { $name } is a person or a company.
 mcp-view-blocked = U bllokua { $name }
 mcp-view-left-list = U çabonuat nga { $name }
-# Nimbra is asking in a small window of its own.
-mcp-view-answer-there = Përgjigjuni te dritarja e Nimbra-s.
+# Lookout Mail is asking in a small window of its own.
+mcp-view-answer-there = Përgjigjuni te dritarja e Lookout Mail-s.
 # The user said no there.
 mcp-view-nothing-changed = Nuk ndryshoi asgjë.
 mcp-view-mailbox-empty = Nuk ka mbetur asgjë në këtë kuti postare.
@@ -57,11 +57,11 @@ mcp-view-not-all = Disa emaile nuk u arkivuan dot.
 mcp-view-file-opened = { $file } është hapur në kompjuterin tuaj.
 # Sent as the user's own words to the assistant, which then writes a draft. A request, as
 # one speaks to an assistant.
-mcp-view-ask-reply = Përgjigju emailit që zgjodha te lista e Nimbra-s
+mcp-view-ask-reply = Përgjigju emailit që zgjodha te lista e Lookout Mail-s
 # The assistant's app can't take that message.
 mcp-view-ask-yourself = Kërkojeni në bisedë përgjigjen për këtë email.
 mcp-view-opening = Po hapet…
-mcp-view-cut = Pjesa tjetër e këtij emaili është në Nimbra.
+mcp-view-cut = Pjesa tjetër e këtij emaili është në Lookout Mail.
 
 ## The draft
 
@@ -73,32 +73,32 @@ mcp-view-draft-text = Teksti i skicës
 mcp-view-from = Nga { $address }
 # For screen readers: takes a recipient off. { $name } is their name or address.
 mcp-view-remove = Hiq { $name }
-# A button, for screen readers and as a tooltip: opens the draft in Nimbra's composer.
-mcp-view-open-in-nimbra = Hap në Nimbra
-mcp-view-opened-in-nimbra = E hapur në hartuesin e Nimbra-s.
+# A button, for screen readers and as a tooltip: opens the draft in Lookout Mail's composer.
+mcp-view-open-in-nimbra = Hap në Lookout Mail
+mcp-view-opened-in-nimbra = E hapur në hartuesin e Lookout Mail-s.
 # A button: goes on in the conversation after all.
 mcp-view-edit-here = Redakto këtu
-# Under the text: what Nimbra adds below it.
+# Under the text: what Lookout Mail adds below it.
 mcp-view-signed-quoted = Nënshkrimi dhe mesazhi i cituar vendosen më poshtë.
 mcp-view-signed = Nënshkrimi vendoset më poshtë.
 mcp-view-quoted = Mesazhi i cituar vendoset më poshtë.
 # What became of the draft.
-mcp-view-made = Skica u krijua dhe gjendet në Nimbra.
+mcp-view-made = Skica u krijua dhe gjendet në Lookout Mail.
 # This account doesn't let assistants ask to send.
-mcp-view-send-from-nimbra = Skica u krijua. Dërgojeni nga Nimbra.
+mcp-view-send-from-nimbra = Skica u krijua. Dërgojeni nga Lookout Mail.
 # Seen on a phone, where nothing can be pressed.
-mcp-view-send-from-computer = Skica u krijua. Dërgojeni nga Nimbra në kompjuterin tuaj.
-mcp-view-edits = Ndryshimet tuaja shkojnë bashkë me mesazhin. Nëse e hapni, ato ruhen në Nimbra.
+mcp-view-send-from-computer = Skica u krijua. Dërgojeni nga Lookout Mail në kompjuterin tuaj.
+mcp-view-edits = Ndryshimet tuaja shkojnë bashkë me mesazhin. Nëse e hapni, ato ruhen në Lookout Mail.
 mcp-view-edited = Ndryshuar këtu
-mcp-view-confirm-there = Në pritje të konfirmimit tuaj në Nimbra…
+mcp-view-confirm-there = Në pritje të konfirmimit tuaj në Lookout Mail…
 # The user said yes, and can still undo it for a few seconds.
-mcp-view-queued = U konfirmua: Nimbra po e dërgon.
+mcp-view-queued = U konfirmua: Lookout Mail po e dërgon.
 mcp-view-sent = U dërgua.
 mcp-view-not-sent = Nuk u dërgua.
 mcp-view-deleted = Skica u fshi.
-mcp-view-gone = Kjo skicë është dërguar, fshirë ose hapur në Nimbra.
-mcp-view-scheduled = Planifikuar në Nimbra: anulojeni atje për ta ndryshuar.
-# The draft was changed in Nimbra or by the assistant while it was changed here. The two
+mcp-view-gone = Kjo skicë është dërguar, fshirë ose hapur në Lookout Mail.
+mcp-view-scheduled = Planifikuar në Lookout Mail: anulojeni atje për ta ndryshuar.
+# The draft was changed in Lookout Mail or by the assistant while it was changed here. The two
 # buttons after it choose a version.
 mcp-view-changed = Ndërkohë kjo skicë ka ndryshuar diku tjetër.
 mcp-view-see-theirs = Shiko të renë
@@ -106,11 +106,11 @@ mcp-view-keep-mine = Mbaj timen
 
 ## When something doesn't work
 
-mcp-view-failed = Nuk funksionoi. Provoni përsëri pas pak, ose bëjeni në Nimbra.
+mcp-view-failed = Nuk funksionoi. Provoni përsëri pas pak, ose bëjeni në Lookout Mail.
 mcp-view-error-level = Kjo llogari nuk e lejon këtë. Mund ta ndryshoni te Preferencat › Asistentët MCP.
-mcp-view-error-busy = Nimbra është i zënë. Provoni përsëri pas pak.
+mcp-view-error-busy = Lookout Mail është i zënë. Provoni përsëri pas pak.
 mcp-view-error-too-many = Shumë kërkesa njëherësh. Provoni përsëri pas një minute.
-mcp-view-error-asking = Nimbra po ju pyet për diçka tjetër. Përgjigjuni asaj më parë.
-mcp-view-error-open = Në Nimbra është hapur diçka tjetër. Përfundojeni ose mbylleni më parë.
+mcp-view-error-asking = Lookout Mail po ju pyet për diçka tjetër. Përgjigjuni asaj më parë.
+mcp-view-error-open = Në Lookout Mail është hapur diçka tjetër. Përfundojeni ose mbylleni më parë.
 # Someone new was accepted or blocked already.
 mcp-view-error-answered = Askush nuk pret më përgjigje atje.

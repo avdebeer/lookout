@@ -116,7 +116,7 @@ functions! {
     nimbra_wpe_im_commit: fn(View, *const c_char);
 }
 
-/// Where the glue is: in `../lib/nimbra` with WPE WebKit, as the packages have it, or beside
+/// Where the glue is: in `../lib/lookout-mail` with WPE WebKit, as the packages have it, or beside
 /// the program, as cargo builds it. Always a full path, so nothing is looked for in the
 /// system's library folders. Found once, at launch (`super::chosen`), without opening it;
 /// `None` in a build without WPE WebKit, or with the file missing.
@@ -126,10 +126,13 @@ pub fn file() -> Option<&'static Path> {
         BUILD?;
         let program = std::env::current_exe().ok()?;
         let folder = program.parent()?;
-        [folder.parent()?.join("lib/nimbra"), folder.to_path_buf()]
-            .iter()
-            .map(|folder| folder.join(NAME))
-            .find(|file| file.is_file())
+        [
+            folder.parent()?.join("lib/lookout-mail"),
+            folder.to_path_buf(),
+        ]
+        .iter()
+        .map(|folder| folder.join(NAME))
+        .find(|file| file.is_file())
     })
     .as_deref()
 }
@@ -148,7 +151,7 @@ fn glue() -> Option<&'static Glue> {
         open(file()?)
             .inspect_err(|why| {
                 eprintln!(
-                    "nimbra: WPE WebKit can't be opened: {why}. Emails show in Nimbra's own \
+                    "nimbra: WPE WebKit can't be opened: {why}. Emails show in Lookout Mail's own \
                      reader and messages use the plain editor"
                 )
             })
@@ -182,7 +185,7 @@ fn open(file: &Path) -> Result<Glue, String> {
     let (build, own) = (build.to_string_lossy(), BUILD.unwrap_or_default());
     if build != own {
         return Err(format!(
-            "{} is another version's ({build}, not {own}): Nimbra was updated, restart it",
+            "{} is another version's ({build}, not {own}): Lookout Mail was updated, restart it",
             file.display()
         ));
     }

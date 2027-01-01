@@ -8,7 +8,7 @@ settings-backup-export = Eksporto…
 
 # The settings as a file someone edits by hand.
 settings-file-title = Skedari i preferencave
-settings-file-detail = Preferencat dhe shkurtoret tuaja si JSON, për t’i redaktuar ose për t’i mbajtur me skedarët e tjerë të konfigurimit. Ajo që ndryshoni në të hyn në fuqi kur ktheheni te Nimbra. Llogaritë mbeten jashtë.
+settings-file-detail = Preferencat dhe shkurtoret tuaja si JSON, për t’i redaktuar ose për t’i mbajtur me skedarët e tjerë të konfigurimit. Ajo që ndryshoni në të hyn në fuqi kur ktheheni te Lookout Mail. Llogaritë mbeten jashtë.
 settings-file-open = Hap skedarin
 settings-file-not-an-object = nuk përmban preferenca
 settings-file-not-read = Skedari i preferencave nuk u lexua dot dhe asgjë nuk ndryshoi: { $error }

@@ -113,14 +113,14 @@ fn file_out(account: &str, f: KeptFile) -> FileOut {
         sent_by_user: f.own,
         subject: text::clean(&f.subject),
         date: date(f.date_ms),
-        link: nimbra_core::links::message_link(&f.message_id),
+        link: crate::links::message_link(&f.message_id),
     }
 }
 
 #[tool_router(router = files_router, vis = "pub(super)")]
 impl Tools {
     #[tool(
-        description = "Finds files the user sent and received (email attachments), newest first, by words in the file name, kind and sender. Looks in the mail Nimbra keeps on this computer (Settings › Keep mail), so it asks no server; get_attachment reads a file's content.",
+        description = "Finds files the user sent and received (email attachments), newest first, by words in the file name, kind and sender. Looks in the mail Lookout Mail keeps on this computer (Settings › Keep mail), so it asks no server; get_attachment reads a file's content.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     async fn search_files(
@@ -164,7 +164,7 @@ impl Tools {
             let mut files = Vec::new();
             for linked in accounts {
                 let Some(kept) = linked.kept.clone() else {
-                    errors.push(format!("{}: its mail isn't open in Nimbra yet", linked.email));
+                    errors.push(format!("{}: its mail isn't open in Lookout Mail yet", linked.email));
                     continue;
                 };
                 let filter = filter.clone();

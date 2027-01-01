@@ -1,5 +1,5 @@
 # The newsletter question: shown by itself once (a minute into the third launch), and
-# again whenever it is opened from Settings › About › Get Nimbra news. "Nimbra" and
+# again whenever it is opened from Settings › About › Get Lookout Mail news. "Lookout Mail" and
 # "nimbra.me" stay as they are.
 
 news-overline = Egy kérdés, csak egyszer

@@ -754,7 +754,7 @@ async fn drafts_and_triage_follow_the_level_and_their_writer() {
     let _ = other.cancel().await;
 }
 
-/// The helper as built beside the tests (`target/<profile>/nimbra-mcp`). `cargo test`
+/// The helper as built beside the tests (`target/<profile>/lookout-mail-mcp`). `cargo test`
 /// builds only the tests, so a checkout that never built the helper (CI) builds it
 /// here, once, with the cargo running the tests and in their profile.
 #[cfg(target_os = "macos")]
@@ -767,7 +767,7 @@ fn helper() -> std::path::PathBuf {
             let find = || {
                 let exe = std::env::current_exe().unwrap();
                 exe.ancestors()
-                    .map(|dir| dir.join("nimbra-mcp"))
+                    .map(|dir| dir.join("lookout-mail-mcp"))
                     .find(|helper| helper.is_file())
             };
             if let Some(helper) = find() {
@@ -788,7 +788,7 @@ fn helper() -> std::path::PathBuf {
                 .expect("the tests' target folder");
             let mut build = std::process::Command::new(env!("CARGO"));
             build
-                .args(["build", "--bin", "nimbra-mcp", "--target-dir"])
+                .args(["build", "--bin", "lookout-mail-mcp", "--target-dir"])
                 .arg(target)
                 .current_dir(env!("CARGO_MANIFEST_DIR"));
             if !cfg!(debug_assertions) {
@@ -1464,7 +1464,7 @@ async fn assistants_find_files_in_kept_mail_by_kind_sender_and_name() {
     );
     assert_eq!(
         all["errors"][0],
-        json!("home@example.com: its mail isn't open in Nimbra yet")
+        json!("home@example.com: its mail isn't open in Lookout Mail yet")
     );
     let first = &all["files"][0];
     assert_eq!(first["account"], json!("work@example.com"));

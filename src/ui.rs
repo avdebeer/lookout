@@ -219,7 +219,7 @@ pub fn app_window(
             traffic_light_position: Some(gpui::point(px(traffic_lights), px(traffic_lights))),
         }),
         // Linux: the window's class, which the dock matches to Nimbra's desktop file.
-        app_id: cfg!(target_os = "linux").then(|| "com.riangle.nimbra".to_string()),
+        app_id: cfg!(target_os = "linux").then(|| "io.github.avdebeer.lookout".to_string()),
         window_decorations: crate::csd::requested(),
         // Moves itself (`title_band` in its root, and its bars), not from AppKit's title
         // bar, which dragged the window from a press on a button in it too.

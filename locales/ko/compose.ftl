@@ -62,7 +62,7 @@ compose-status-signed-out = 보내려면 다시 로그인하십시오.
 compose-status-drop = 첨부하려면 여기에 파일을 놓으십시오.
 compose-discard-draft = 임시 저장 메일 폐기
 compose-send-later = 나중에 보내기
-compose-send-later-tip = Nimbra가 실행 중일 때 이 { -device }에서 보냅니다
+compose-send-later-tip = Lookout Mail가 실행 중일 때 이 { -device }에서 보냅니다
 compose-send = 보내기
 
 # Asked when a composer with something written is closed.

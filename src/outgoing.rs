@@ -3005,7 +3005,7 @@ impl Nimbra {
     ) {
         if self.is_demo() {
             let _ = asked.answer.send(Err(
-                "Nimbra is showing sample mail: nothing can be sent".into()
+                "Lookout Mail is showing sample mail: nothing can be sent".into(),
             ));
             return;
         }
@@ -3025,7 +3025,7 @@ impl Nimbra {
         }
         if self.asking(cx) {
             let _ = asked.answer.send(Err(
-                "Nimbra is asking the user something else: try again in a moment".into(),
+                "Lookout Mail is asking the user something else: try again in a moment".into(),
             ));
             return;
         }
@@ -3182,11 +3182,13 @@ impl Nimbra {
         use crate::mcp::choices::Choice;
         let no = |why: &str| Err(why.to_string());
         if self.is_demo() {
-            let _ = asked.answer.send(no("Nimbra is showing sample mail"));
+            let _ = asked.answer.send(no("Lookout Mail is showing sample mail"));
             return;
         }
         if !send_window::on() {
-            let _ = asked.answer.send(no("Do it in Nimbra on this computer"));
+            let _ = asked
+                .answer
+                .send(no("Do it in Lookout Mail on this computer"));
             return;
         }
         if asked.answer.is_canceled() || std::time::Instant::now() >= asked.until {
@@ -3203,7 +3205,9 @@ impl Nimbra {
             return;
         }
         if self.asking(cx) {
-            let _ = asked.answer.send(no("Nimbra is asking you something else"));
+            let _ = asked
+                .answer
+                .send(no("Lookout Mail is asking you something else"));
             return;
         }
         let sender = asked.people.first().map(|(_, address)| address.clone());
@@ -3221,7 +3225,9 @@ impl Nimbra {
                 .chain(asked.warning)
                 .max_by_key(|warning| warning.strong);
             if this.asking(cx) || this.assistant_held.is_some() {
-                let _ = asked.answer.send(no("Nimbra is asking you something else"));
+                let _ = asked
+                    .answer
+                    .send(no("Lookout Mail is asking you something else"));
                 return;
             }
             this.ask_choice_in_window(asked, cx);
@@ -3429,7 +3435,7 @@ impl Nimbra {
     ) {
         if self.is_demo() || self.asking(cx) {
             let _ = asked.answer.send(Err(
-                "Nimbra can't open it right now: look at what it is showing".into(),
+                "Lookout Mail can't open it right now: look at what it is showing".into(),
             ));
             return;
         }
@@ -3437,7 +3443,8 @@ impl Nimbra {
         let held = self.draft_holder(&asked.account, &asked.draft.id).is_some();
         if !held && !self.draft_room() {
             let _ = asked.answer.send(Err(
-                "Nimbra has something else open: finish or close it, then open this draft".into(),
+                "Lookout Mail has something else open: finish or close it, then open this draft"
+                    .into(),
             ));
             return;
         }
@@ -3460,7 +3467,7 @@ impl Nimbra {
             Ok(())
         } else {
             Err(
-                "Nimbra has this draft open or on its way already: your changes are still here"
+                "Lookout Mail has this draft open or on its way already: your changes are still here"
                     .into(),
             )
         });
@@ -3505,7 +3512,7 @@ impl Nimbra {
         let may = held || self.draft_room();
         if !may {
             send.answer.give(Err(
-                "Not sent: the user wants to edit it, but is writing another message in Nimbra. The draft is as it was.".into(),
+                "Not sent: the user wants to edit it, but is writing another message in Lookout Mail. The draft is as it was.".into(),
             ));
             self.tell(t!("app-assistant-edit-busy"));
             cx.notify();
@@ -3520,7 +3527,7 @@ impl Nimbra {
         now: anyhow::Result<mail::Draft>,
         cx: &mut Context<Self>,
     ) {
-        const OPENED: &str = "Not sent: the user opened the message in Nimbra's composer to edit it and send it themselves.";
+        const OPENED: &str = "Not sent: the user opened the message in Lookout Mail's composer to edit it and send it themselves.";
         let account = send.account.clone();
         // Taken up here meanwhile: forward where it is, as it is there.
         if self.draft_holder(&account, &send.draft.id).is_some() {
@@ -3538,7 +3545,7 @@ impl Nimbra {
             }
             Ok(now) if crate::mcp::says(&now) != send.was => {
                 send.answer.give(Err(
-                    "Not sent: the draft had changed since the user was asked. The user opened the message in Nimbra's composer as it is now.".into(),
+                    "Not sent: the draft had changed since the user was asked. The user opened the message in Lookout Mail's composer as it is now.".into(),
                 ));
                 if self.open_assistants_draft(now, account, cx) && send.edited {
                     self.tell(t!("app-assistant-edit-changed"));
@@ -3640,7 +3647,7 @@ impl Nimbra {
             || self.draft_holder(&send.account, &send.draft.id).is_some();
         if taken {
             send.answer.give(Err(
-                "the user has opened or scheduled this draft in Nimbra since".into(),
+                "the user has opened or scheduled this draft in Lookout Mail since".into(),
             ));
         }
         taken
@@ -3656,7 +3663,7 @@ impl Nimbra {
     ) {
         let answer = |why: String| send.answer.give(Err(why));
         let Some(client) = self.client_for(Some(&send.account)) else {
-            return answer("that account isn't connected in Nimbra right now".into());
+            return answer("that account isn't connected in Lookout Mail right now".into());
         };
         let store = if send.account == self.account_id {
             self.store.clone()
@@ -3689,10 +3696,10 @@ impl Nimbra {
             .detach();
         let hold = crate::outbox::undo_delay(self.settings.undo_send);
         send.answer.give(Ok(if hold.is_zero() {
-            "Sent: the user said yes in Nimbra.".to_string()
+            "Sent: the user said yes in Lookout Mail.".to_string()
         } else {
             format!(
-                "Queued: the user said yes in Nimbra. It goes out in {} seconds unless they press Undo.",
+                "Queued: the user said yes in Lookout Mail. It goes out in {} seconds unless they press Undo.",
                 hold.as_secs()
             )
         }));
@@ -3847,7 +3854,7 @@ mod tests {
         let text = scheduled_notice("tomorrow at 9:00 AM");
         assert_eq!(
             text,
-            "Scheduled for tomorrow at 9:00 AM. Keep Nimbra open to send it."
+            "Scheduled for tomorrow at 9:00 AM. Keep Lookout Mail open to send it."
         );
         assert!(!text.contains('—'));
     }

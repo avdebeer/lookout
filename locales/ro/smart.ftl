@@ -54,7 +54,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mail nu are nicio căsuță poștală inteligentă care să nu fie deja aici.
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = Omise din cauza unei condiții pe care Nimbra nu o are: { $names }.
+smart-import-left-out = Omise din cauza unei condiții pe care Lookout Mail nu o are: { $names }.
 smart-import-unreadable = Acel fișier nu conține căsuțele poștale inteligente din Apple Mail. Alegeți SyncedSmartMailboxes.plist.
 # While the window a file is chosen in is open.
 smart-import-which = Alegeți SyncedSmartMailboxes.plist din ~/Library/Mail/V10/MailData. Dosarul Library este ascuns: apăsați ⇧⌘G și tastați calea.

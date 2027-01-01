@@ -34,7 +34,7 @@ pub use view::{EmailMenu, EmailMenuItem, WpeView};
 /// Whether the app's web views are WPE's: in a build with WPE WebKit whose glue is there
 /// (`loader::file`), where its sandbox can run (`sandbox::check`). Decided once, at the
 /// first ask, without loading WebKit: `main` asks first, on a thread (another ask waits for
-/// its answer). Otherwise emails show in Nimbra's own reader and messages are written in the
+/// its answer). Otherwise emails show in Lookout Mail's own reader and messages are written in the
 /// plain editor, and the log says why. The same when WebKit then can't be loaded (`run` says
 /// so).
 pub fn chosen() -> bool {
@@ -43,7 +43,7 @@ pub fn chosen() -> bool {
         if loader::file().is_none() {
             eprintln!(
                 "nimbra: no WPE WebKit (built without it, or its files are missing): emails \
-                 show in Nimbra's own reader"
+                 show in Lookout Mail's own reader"
             );
             return false;
         }
@@ -52,7 +52,7 @@ pub fn chosen() -> bool {
             Err(why) => {
                 eprintln!(
                     "nimbra: not using WPE WebKit, as its sandbox can't run: {why}. Emails \
-                     show in Nimbra's own reader and messages use the plain editor"
+                     show in Lookout Mail's own reader and messages use the plain editor"
                 );
                 false
             }
@@ -769,9 +769,11 @@ pub mod a11y {
         #[test]
         fn splits_webkits_plug_id() {
             assert_eq!(
-                split("com.riangle.nimbra.Sandboxed.WebProcess-1a2b:/org/a11y/webkit/accessible/7"),
+                split(
+                    "io.github.avdebeer.lookout.Sandboxed.WebProcess-1a2b:/org/a11y/webkit/accessible/7"
+                ),
                 Some((
-                    "com.riangle.nimbra.Sandboxed.WebProcess-1a2b",
+                    "io.github.avdebeer.lookout.Sandboxed.WebProcess-1a2b",
                     "/org/a11y/webkit/accessible/7"
                 ))
             );
@@ -792,10 +794,10 @@ pub mod a11y {
                 "org.a11y.atspi.Registry",
                 "org.gnome.Shell",
                 "org.other.app.Sandboxed.WebProcess-1",
-                "com.riangle.nimbra",
-                "com.riangle.nimbra.Sandboxed.WebProcess-",
-                "com.riangle.nimbra.Sandboxed.WebProcess-1.2",
-                "xcom.riangle.nimbra.Sandboxed.WebProcess-1",
+                "io.github.avdebeer.lookout",
+                "io.github.avdebeer.lookout.Sandboxed.WebProcess-",
+                "io.github.avdebeer.lookout.Sandboxed.WebProcess-1.2",
+                "xio.github.avdebeer.lookout.Sandboxed.WebProcess-1",
                 ":1",
                 ":1.",
                 ":a.b",

@@ -125,6 +125,7 @@ pub(super) struct AccountSheet {
     jmap_url: Entity<TextInput>,
     username: Entity<TextInput>,
     imap_host: Entity<TextInput>,
+    pop3: bool,
     imap_port: Entity<TextInput>,
     imap_security: Security,
     smtp_host: Entity<TextInput>,
@@ -416,6 +417,7 @@ impl Nimbra {
             self.pending_focus = Some(focus.clone());
         }
         self.account_sheet = Some(AccountSheet {
+            pop3: for_account.as_deref().is_some_and(super::pop3::is_pop),
             for_account,
             in_settings,
             on_welcome: false,
@@ -751,7 +753,8 @@ impl Nimbra {
             cx.notify();
             return;
         }
-        let typed = if sheet.manual {
+        let pop3 = sheet.pop3;
+        let typed = if sheet.manual || pop3 {
             match typed_servers(sheet, cx) {
                 Ok(servers) => Some(servers),
                 Err(error) => {
@@ -775,7 +778,14 @@ impl Nimbra {
             let outcome = cx
                 .background_executor()
                 .spawn(async move {
-                    find_and_check(&address, &password, &smtp_password, typed, !chose_password)
+                    check_protocol(
+                        &address,
+                        &password,
+                        &smtp_password,
+                        typed,
+                        !chose_password && !pop3,
+                        pop3,
+                    )
                 })
                 .await;
             this.update(cx, |this, cx| {
@@ -1026,6 +1036,11 @@ impl Nimbra {
             Some(id) => id,
             None => mail::new_account_id().map_err(|error| error_text(&error))?,
         };
+        let pop3 = from_sheet && self.account_sheet.as_ref().is_some_and(|s| s.pop3);
+        if !new && from_sheet && pop3 != super::pop3::is_pop(&id) {
+            return Err("Use the original protocol for this account.".into());
+        }
+        let id = if new && pop3 { format!("9030{id}") } else { id };
         let asked_in = self
             .account_sheet
             .as_mut()
@@ -1636,8 +1651,22 @@ impl Nimbra {
             (&sheet.password, password_label.clone()),
             (&sheet.jmap_url, t!("accounts-jmap-server")),
             (&sheet.username, t!("accounts-user-name")),
-            (&sheet.imap_host, t!("accounts-incoming")),
-            (&sheet.imap_port, t!("accounts-incoming-port-a11y")),
+            (
+                &sheet.imap_host,
+                if sheet.pop3 {
+                    "Incoming (POP3)".into()
+                } else {
+                    t!("accounts-incoming")
+                },
+            ),
+            (
+                &sheet.imap_port,
+                if sheet.pop3 {
+                    "Incoming POP3 port".into()
+                } else {
+                    t!("accounts-incoming-port-a11y")
+                },
+            ),
             (&sheet.smtp_host, t!("accounts-outgoing")),
             (&sheet.smtp_port, t!("accounts-outgoing-port-a11y")),
             (&sheet.smtp_username, t!("accounts-outgoing-user-name-a11y")),
@@ -1867,7 +1896,11 @@ impl Nimbra {
                 .when(!sheet.jmap, |d| {
                     d.child(field(&t!("accounts-user-name"), &sheet.username, cx))
                         .child(server_row(
-                            &t!("accounts-incoming"),
+                            &if sheet.pop3 {
+                                "Incoming (POP3)".into()
+                            } else {
+                                t!("accounts-incoming")
+                            },
                             &sheet.imap_host,
                             &sheet.imap_port,
                             security("imap-security", sheet.imap_security, true, cx)
@@ -2082,29 +2115,33 @@ impl Nimbra {
         )
     }
 
-    /// "Protocol" (IMAP / JMAP) in manual server setup: a segmented switch with a sliding
+    /// "Protocol" (IMAP / JMAP / POP3) in manual server setup: a segmented switch with a sliding
     /// highlight, ← / → picking an option and Space / Return toggling.
     fn protocol_switch(&self, t: &Theme, stops: &Stops, cx: &mut Context<Self>) -> AnyElement {
         let Some(sheet) = &self.account_sheet else {
             return div().into_any_element();
         };
-        const SWITCH_W: f32 = 156.;
+        const SWITCH_W: f32 = 225.;
         const SWITCH_H: f32 = 36.;
-        let option_w = (SWITCH_W - 2. - 6. - 2.) / 2.;
-        let jmap = sheet.jmap;
+        let option_w = (SWITCH_W - 2. - 6. - 4.) / 3.;
+        let selected = if sheet.pop3 {
+            2
+        } else {
+            usize::from(sheet.jmap)
+        };
         let option = |index: usize, choice: bool, label: &'static str, cx: &mut Context<Self>| {
             div()
                 .id(("account-protocol-option", index))
                 .role(Role::RadioButton)
                 .aria_label(label)
-                .aria_toggled(if jmap == choice {
+                .aria_toggled(if selected == index {
                     Toggled::True
                 } else {
                     Toggled::False
                 })
-                .aria_selected(jmap == choice)
+                .aria_selected(selected == index)
                 .aria_position_in_set(index + 1)
-                .aria_size_of_set(2)
+                .aria_size_of_set(3)
                 .flex()
                 .flex_none()
                 .items_center()
@@ -2115,15 +2152,19 @@ impl Nimbra {
                 .text_size(dp(13.))
                 .font_weight(FontWeight::MEDIUM)
                 .cursor_pointer()
-                .text_color(if jmap == choice { t.text } else { t.text2 })
+                .text_color(if selected == index { t.text } else { t.text2 })
                 .child(label)
                 .on_click(cx.listener(move |this, _, _, cx| {
                     cx.stop_propagation();
-                    this.set_protocol(choice, cx);
+                    if index == 2 {
+                        this.set_pop(cx)
+                    } else {
+                        this.set_protocol(choice, cx)
+                    }
                 }))
         };
-        let x = |is_jmap: bool| if is_jmap { option_w + 2. } else { 0. };
-        let (to, from) = (x(jmap), x(!jmap));
+        let to = selected as f32 * (option_w + 2.);
+        let from = to;
         let (changed, generation) = sheet.protocol_slid;
         let sliding = !crate::system::reduces_motion()
             && changed.is_some_and(|at| at.elapsed() < Duration::from_millis(260));
@@ -2157,7 +2198,7 @@ impl Nimbra {
             .id("account-protocol")
             .role(Role::RadioGroup)
             .aria_label(t!("accounts-protocol"))
-            .aria_value(if jmap { "JMAP" } else { "IMAP" })
+            .aria_value(["IMAP", "JMAP", "POP3"][selected])
             .relative()
             .flex()
             .flex_none()
@@ -2172,11 +2213,24 @@ impl Nimbra {
             .child(pill)
             .child(option(0, false, "IMAP", cx))
             .child(option(1, true, "JMAP", cx))
+            .child(option(2, false, "POP3", cx))
             .child(stops.reveal_for(focus, 10., t));
         div()
             .key_context("AccountProtocol")
-            .on_action(cx.listener(|this, _: &ProtocolImap, _, cx| this.set_protocol(false, cx)))
-            .on_action(cx.listener(|this, _: &ProtocolJmap, _, cx| this.set_protocol(true, cx)))
+            .on_action(cx.listener(|this, _: &ProtocolImap, _, cx| {
+                this.set_protocol(this.account_sheet.as_ref().is_some_and(|s| s.pop3), cx)
+            }))
+            .on_action(cx.listener(|this, _: &ProtocolJmap, _, cx| {
+                if this
+                    .account_sheet
+                    .as_ref()
+                    .is_some_and(|s| s.jmap || s.pop3)
+                {
+                    this.set_pop(cx)
+                } else {
+                    this.set_protocol(true, cx)
+                }
+            }))
             .flex()
             .flex_wrap()
             .items_center()
@@ -2193,21 +2247,77 @@ impl Nimbra {
             .child(keyed(
                 switch,
                 focus,
-                |this, cx| {
-                    let next = this.account_sheet.as_ref().is_some_and(|s| !s.jmap);
-                    this.set_protocol(next, cx);
+                |this, cx| match this.account_sheet.as_ref().map(|s| (s.pop3, s.jmap)) {
+                    Some((false, true)) => this.set_pop(cx),
+                    Some((true, _)) => this.set_protocol(false, cx),
+                    _ => this.set_protocol(true, cx),
                 },
                 cx,
             ))
             .into_any_element()
     }
 
-    /// Switches between IMAP and JMAP in manual server setup, keeping what was already typed
-    /// in each protocol's fields.
+    /// POP3 reuses the incoming server fields and the SMTP setup.
+    fn set_pop(&mut self, cx: &mut Context<Self>) {
+        self.set_protocol(false, cx);
+        if let Some(sheet) = self.account_sheet.as_mut() {
+            if sheet.for_account.is_some() {
+                return;
+            }
+            sheet.pop3 = true;
+            let port = if sheet.imap_security == Security::Tls {
+                "995"
+            } else {
+                "110"
+            };
+            sheet
+                .imap_port
+                .update(cx, |i, cx| i.set(port.into(), usize::MAX, cx));
+            if let Some(domain) = sheet
+                .imap_host
+                .read(cx)
+                .text()
+                .strip_prefix("imap.")
+                .map(str::to_owned)
+            {
+                sheet
+                    .imap_host
+                    .update(cx, |i, cx| i.set(format!("pop.{domain}"), usize::MAX, cx));
+            }
+            sheet.error = None;
+            cx.notify();
+        }
+    }
     fn set_protocol(&mut self, jmap: bool, cx: &mut Context<Self>) {
         let Some(sheet) = &mut self.account_sheet else {
             return;
         };
+        if sheet.pop3 {
+            if sheet.for_account.is_some() {
+                return;
+            }
+            sheet.pop3 = false;
+            let port = if sheet.imap_security == Security::Tls {
+                "993"
+            } else {
+                "143"
+            };
+            sheet
+                .imap_port
+                .update(cx, |i, cx| i.set(port.into(), usize::MAX, cx));
+            if let Some(domain) = sheet
+                .imap_host
+                .read(cx)
+                .text()
+                .strip_prefix("pop.")
+                .map(str::to_owned)
+            {
+                sheet
+                    .imap_host
+                    .update(cx, |i, cx| i.set(format!("imap.{domain}"), usize::MAX, cx));
+            }
+            cx.notify();
+        }
         if sheet.jmap == jmap {
             return;
         }
@@ -2268,7 +2378,7 @@ impl Nimbra {
         cx.notify();
     }
 
-    /// Opens manual server setup (with the IMAP / JMAP protocol toggle) directly from the
+    /// Opens manual server setup (with the IMAP / JMAP / POP3 protocol toggle) directly from the
     /// Another address form.
     fn open_manual_setup(&mut self, cx: &mut Context<Self>) {
         let Some(sheet) = &mut self.account_sheet else {
@@ -2341,7 +2451,15 @@ impl Nimbra {
         };
         let which = usize::from(!imap);
         let (slot, port, defaults) = if imap {
-            (&mut sheet.imap_security, &sheet.imap_port, ("993", "143"))
+            (
+                &mut sheet.imap_security,
+                &sheet.imap_port,
+                if sheet.pop3 {
+                    ("995", "110")
+                } else {
+                    ("993", "143")
+                },
+            )
         } else {
             (&mut sheet.smtp_security, &sheet.smtp_port, ("465", "587"))
         };
@@ -2425,12 +2543,30 @@ fn google_without_password(open: bool, set_up: bool) -> Result<(), Problem> {
     }
 }
 
+#[cfg(test)]
 fn find_and_check(
     email: &str,
     typed_password: &str,
     typed_smtp_password: &str,
     typed: Option<Servers>,
     jmap_allowed: bool,
+) -> Checked {
+    check_protocol(
+        email,
+        typed_password,
+        typed_smtp_password,
+        typed,
+        jmap_allowed,
+        false,
+    )
+}
+fn check_protocol(
+    email: &str,
+    typed_password: &str,
+    typed_smtp_password: &str,
+    typed: Option<Servers>,
+    jmap_allowed: bool,
+    pop3: bool,
 ) -> Checked {
     #[cfg(test)]
     if let Some(taken) = super::app_tests::password_taken(email, typed_password) {
@@ -2491,25 +2627,15 @@ fn find_and_check(
         .then(|| servers.normalize_password(typed_smtp_password));
     let credential = Credential::Password(password.clone());
     let secret = Secret::Password(smtp_password.clone().unwrap_or_else(|| password.clone()));
-    // Both servers at once: each sign-in is a few round trips, a second or more each on
-    // a slow link, and neither waits on the other.
+    // Authenticate sequentially. A temporary incoming failure must not trigger
+    // another login against the same provider's outgoing server.
     let started = std::time::Instant::now();
-    let (incoming, outgoing) = std::thread::scope(|scope| {
-        let outgoing = scope.spawn(|| {
-            let result = crate::smtp::check_login(&servers.smtp, servers.smtp_username(), &secret);
-            (result, started.elapsed())
-        });
-        let incoming = crate::imap_mail::check_login(&servers, credential);
-        let incoming = (incoming, started.elapsed());
-        let outgoing = outgoing.join().unwrap_or_else(|_| {
-            (
-                Err(anyhow::anyhow!("checking the outgoing server failed")),
-                started.elapsed(),
-            )
-        });
-        (incoming, outgoing)
-    });
-    let (incoming, took) = incoming;
+    let incoming = if pop3 {
+        super::pop3::check(&servers, &password)
+    } else {
+        crate::imap_mail::check_login(&servers, credential)
+    };
+    let took = started.elapsed();
     if let Err(error) = incoming {
         eprintln!(
             "nimbra: adding an account: {whose} incoming server (IMAP, port {}) refused or \
@@ -2517,6 +2643,9 @@ fn find_and_check(
             servers.imap.port,
             took.as_millis()
         );
+        if pop3 {
+            return failed(email, servers, &error, "POP3");
+        }
         return failed(email, servers, &error, "incoming");
     }
     eprintln!(
@@ -2525,7 +2654,9 @@ fn find_and_check(
         servers.imap.port,
         took.as_millis()
     );
-    let (outgoing, took) = outgoing;
+    let started = std::time::Instant::now();
+    let outgoing = crate::smtp::check_login(&servers.smtp, servers.smtp_username(), &secret);
+    let took = started.elapsed();
     if let Err(error) = outgoing {
         eprintln!(
             "nimbra: adding an account: {whose} outgoing server (SMTP, port {}) refused or \
@@ -2846,6 +2977,12 @@ fn signed_in(account: &AccountRef, credential: Credential) -> Option<Arc<mail::C
     #[cfg(test)]
     if let Some(client) = super::app_tests::sign_in_of(&account.email) {
         return Some(client);
+    }
+    if super::pop3::is_pop(&account.id) {
+        if let Credential::Password(password) = credential {
+            return super::pop3::client(account, password);
+        }
+        return None;
     }
     nimbra_core::accounts::imap_connection(account, Some(credential))
 }
@@ -3380,6 +3517,10 @@ impl<T: Into<SharedString>> From<T> for Problem {
 
 /// A readable reason a server refused. `which` is "incoming" (IMAP) or "outgoing" (SMTP).
 fn explain(error: &anyhow::Error, which: &str, gmail: bool) -> SharedString {
+    let detail = format!("{error:#}").to_ascii_lowercase();
+    if detail.contains("[unavailable]") || detail.contains("temporary authentication failure") {
+        return format!("The {} server temporarily could not authenticate you. Wait a few minutes and retry. If this persists, ask your provider to check the authentication service and account restrictions. {}",if which=="incoming" {"IMAP"} else if which=="POP3" {"POP3"} else {"SMTP"},error_text(error)).into();
+    }
     if let Some(provider) = app_password(error) {
         use_app_password(provider)
     } else if refused(error) {
@@ -4662,8 +4803,8 @@ mod tests {
             ],
             ..Settings::default()
         };
-        let google = Some("That address is already in Nimbra, with Google.".into());
-        let there = Some("That account is already in Nimbra.".into());
+        let google = Some("That address is already in Lookout Mail, with Google.".into());
+        let there = Some("That account is already in Lookout Mail.".into());
         assert_eq!(
             already_here(&settings, "first@example.com", Kind::Imap),
             google
@@ -5773,9 +5914,32 @@ mod a11y_tests {
         assert_eq!(jmap_opt.toggled(), Some("False"));
         assert_eq!(
             (jmap_opt.position_in_set(), jmap_opt.size_of_set()),
-            (Some(2), Some(2))
+            (Some(2), Some(3))
         );
-
+        let pop = options
+            .iter()
+            .find(|o| o.label() == Some("POP3"))
+            .expect("POP3 option");
+        assert_eq!(
+            (pop.position_in_set(), pop.size_of_set()),
+            (Some(3), Some(3))
+        );
+        press(cx, pop);
+        redraw(cx);
+        let tree = A11yTree::of(cx);
+        assert_eq!(
+            tree.expect("RadioGroup", &t!("accounts-protocol")).value(),
+            Some("POP3")
+        );
+        tree.expect("TextInput", "Incoming (POP3)");
+        nimbra.read_with(cx, |n, cx| {
+            assert_eq!(
+                n.account_sheet.as_ref().unwrap().imap_port.read(cx).text(),
+                "995"
+            )
+        });
+        let options = tree.children(&tree.expect("RadioGroup", &t!("accounts-protocol")));
+        let jmap_opt = options.iter().find(|o| o.label() == Some("JMAP")).unwrap();
         press(cx, jmap_opt);
         redraw(cx);
         let tree = A11yTree::of(cx);

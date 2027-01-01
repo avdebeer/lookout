@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use serde_json::{Map, Value, json};
 
 /// The name assistants know Nimbra's server by (`mcp__nimbra__search_threads`).
-pub const NAME: &str = "nimbra";
+pub const NAME: &str = "lookout-mail";
 
 /// The program and its arguments that start the helper on this installation.
 pub fn command() -> Option<(String, Vec<String>)> {
@@ -19,9 +19,9 @@ pub fn command() -> Option<(String, Vec<String>)> {
     }
     let exe = std::env::current_exe().ok()?;
     let name = if cfg!(windows) {
-        "nimbra-mcp.exe"
+        "lookout-mail-mcp.exe"
     } else {
-        "nimbra-mcp"
+        "lookout-mail-mcp"
     };
     let helper = exe.parent()?.join(name);
     Some((helper.to_string_lossy().into_owned(), Vec::new()))
@@ -115,7 +115,7 @@ impl App {
     /// Adds Nimbra to its settings (or brings its entry up to date). Blocking.
     pub fn connect(self) -> Result<(), String> {
         let file = self.settings_file().ok_or("no home folder")?;
-        let (program, args) = command().ok_or("can't tell where Nimbra is installed")?;
+        let (program, args) = command().ok_or("can't tell where Lookout Mail is installed")?;
         add_server(&file, &program, &args)
     }
 
@@ -163,7 +163,7 @@ fn read(file: &Path) -> Result<Map<String, Value>, String> {
         Ok(bytes) => match serde_json::from_slice::<Value>(&bytes) {
             Ok(Value::Object(map)) => Ok(map),
             _ => Err(format!(
-                "{} isn't settings Nimbra can read, so it was left as it is",
+                "{} isn't settings Lookout Mail can read, so it was left as it is",
                 file.display()
             )),
         },
@@ -215,7 +215,7 @@ mod tests {
         .unwrap();
         add_server(
             &file,
-            "/Applications/Nimbra.app/Contents/MacOS/nimbra-mcp",
+            "/Applications/Lookout Mail.app/Contents/MacOS/lookout-mail-mcp",
             &[],
         )
         .unwrap();
@@ -223,12 +223,12 @@ mod tests {
         assert_eq!(settings["theme"], "dark");
         assert_eq!(settings["mcpServers"]["github"]["command"], "gh");
         assert_eq!(
-            settings["mcpServers"]["nimbra"]["command"],
-            "/Applications/Nimbra.app/Contents/MacOS/nimbra-mcp"
+            settings["mcpServers"]["lookout-mail"]["command"],
+            "/Applications/Lookout Mail.app/Contents/MacOS/lookout-mail-mcp"
         );
         remove_server(&file).unwrap();
         let settings: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
-        assert!(settings["mcpServers"].get("nimbra").is_none());
+        assert!(settings["mcpServers"].get("lookout-mail").is_none());
         assert_eq!(settings["mcpServers"]["github"]["command"], "gh");
     }
 
@@ -245,13 +245,13 @@ mod tests {
         let file = temp("missing");
         add_server(&file, "x", &["--mcp".into()]).unwrap();
         let settings: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
-        assert_eq!(settings["mcpServers"]["nimbra"]["args"][0], "--mcp");
+        assert_eq!(settings["mcpServers"]["lookout-mail"]["args"][0], "--mcp");
     }
 
     #[test]
     fn a_path_with_spaces_is_quoted_for_the_terminal() {
         assert_eq!(quoted("/a/b"), "/a/b");
-        assert_eq!(quoted("/My Apps/Nimbra"), "'/My Apps/Nimbra'");
+        assert_eq!(quoted("/My Apps/Lookout Mail"), "'/My Apps/Lookout Mail'");
         assert_eq!(quoted("it's"), r"'it'\''s'");
     }
 }

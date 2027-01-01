@@ -162,7 +162,7 @@ enum Nimbra {
     /// program's is its sandbox's. The one thing outside it that `widgets.entitlements` lets
     /// it reach.
     private static let socketPath = getpwuid(getuid())?.pointee.pw_dir.map {
-        String(cString: $0) + "/Library/Application Support/Nimbra/widget.sock"
+        String(cString: $0) + "/Library/Application Support/Lookout Mail/widget.sock"
     }
 
     /// Asks the running app what the widget of this kind shows. Nothing when it is closed or
@@ -230,7 +230,7 @@ struct Frame<Inside: View>: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             }
         }
-        .widgetURL(URL(string: "nimbra://inbox"))
+        .widgetURL(URL(string: "lookout-mail://inbox"))
         .containerBackground(Ink.surface, for: .widget)
     }
 }
@@ -283,7 +283,7 @@ struct AccountsView: View {
         if shown.count > room {
             let left = shown.count - (room - 1)
             shown = shown.prefix(room - 1) + [
-                Content.Account(name: "+\(left)", count: "", unread: false, link: "nimbra://inbox")
+                Content.Account(name: "+\(left)", count: "", unread: false, link: "lookout-mail://inbox")
             ]
         }
         let length = shown.count <= Self.rows ? Self.rows : (shown.count + 1) / 2

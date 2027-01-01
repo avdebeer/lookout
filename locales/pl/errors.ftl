@@ -1,6 +1,6 @@
 # What the mail engine’s own errors say. What a server said is shown as it said it.
 
-errors-offline = Jesteś offline. Nimbra nadrobi zaległości, gdy połączenie wróci.
+errors-offline = Jesteś offline. Lookout Mail nadrobi zaległości, gdy połączenie wróci.
 errors-no-answer = { $host } zbyt długo nie odpowiadał. Spróbuj ponownie za chwilę.
 errors-signed-out = Twoje logowanie wygasło
 errors-rate-limited = Gmail jest teraz zajęty (zbyt wiele żądań). Spróbuj ponownie za minutę.
@@ -20,9 +20,9 @@ errors-shared-mailbox-already-there = Ta udostępniona skrzynka już tu jest.
 errors-shared-mailbox-not-microsoft = Tylko konto Microsoft może w ten sposób otworzyć udostępnioną skrzynkę.
 # { $most } is how many shared mailboxes an account can open (10).
 errors-shared-mailbox-too-many = Konto może otworzyć najwyżej { $most } udostępnionych skrzynek.
-errors-shared-mailbox-no-id = Nimbra nie mogła jej dodać. Spróbuj ponownie.
+errors-shared-mailbox-no-id = Lookout Mail nie mogła jej dodać. Spróbuj ponownie.
 errors-may-have-arrived = Odpowiedź Gmaila nie dotarła. Sprawdź połączenie.
-errors-too-large = Ten wątek jest zbyt duży, aby otworzyć go w Nimbra.
+errors-too-large = Ten wątek jest zbyt duży, aby otworzyć go w Lookout Mail.
 errors-draft-gone = Tej wersji roboczej nie ma już w Gmailu.
 # A password was refused where the provider takes only an app password. { $provider } is
 # "apple" (iCloud) or "other"; { $name } is the provider’s name (Google, Yahoo, AOL).

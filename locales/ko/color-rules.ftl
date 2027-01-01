@@ -49,7 +49,7 @@ color-rules-form = 양식
 # ("Edit").
 color-rules-title-new = 새로운 색상 규칙
 color-rules-title-edit = 색상 규칙 편집
-# The same words and signs as in Nimbra's search, like from:dana.
+# The same words and signs as in Lookout Mail's search, like from:dana.
 color-rules-search = 검색 구문
 # Over the conditions: mail has to meet every one of them.
 color-rules-all = 다음 조건에 모두 일치

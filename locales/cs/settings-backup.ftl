@@ -8,7 +8,7 @@ settings-backup-export = Exportovat…
 
 # The settings as a file someone edits by hand.
 settings-file-title = Soubor s nastavením
-settings-file-detail = Tvoje předvolby a zkratky ve formátu JSON, k úpravám nebo k uložení mezi ostatní konfigurační soubory. Co v něm změníš, začne platit, jakmile se vrátíš do Nimbra. Účty v něm nejsou.
+settings-file-detail = Tvoje předvolby a zkratky ve formátu JSON, k úpravám nebo k uložení mezi ostatní konfigurační soubory. Co v něm změníš, začne platit, jakmile se vrátíš do Lookout Mail. Účty v něm nejsou.
 settings-file-open = Otevřít soubor
 settings-file-not-an-object = neobsahuje žádné nastavení
 settings-file-not-read = Soubor s nastavením nešlo přečíst a nic se nezměnilo: { $error }

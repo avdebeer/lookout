@@ -52,7 +52,7 @@ smart-imported = { $n ->
 }
 smart-import-none = Apple Mail 中沒有此處尚未包含的智慧型信箱。
 # After either of the above. $names: some mailboxes' names, one after the other.
-smart-import-left-out = 因包含 Nimbra 沒有的條件而略過：{ $names }。
+smart-import-left-out = 因包含 Lookout Mail 沒有的條件而略過：{ $names }。
 smart-import-unreadable = 該檔案不包含 Apple Mail 的智慧型信箱。請選擇 SyncedSmartMailboxes.plist。
 # While the window a file is chosen in is open.
 smart-import-which = 請選擇 ~/Library/Mail/V10/MailData 中的 SyncedSmartMailboxes.plist。Library 檔案夾是隱藏的：按 ⇧⌘G 並輸入路徑。

@@ -1,0 +1,162 @@
+name: Lookout Mail desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, lookout-mail, 'lookout/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: lookout-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  nextcloud:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check companion and browser workflows
+        run: |
+          find nextcloud -name '*.php' -print0 | xargs -0 -n1 php -l
+          node --check nextcloud/lookout/js/workspace.js
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/pip" install playwright==1.55.0
+          CHROMIUM=/usr/bin/google-chrome "$RUNNER_TEMP/browser/bin/python" tests-lookout/workspace.py
+          tar -czf Lookout-Nextcloud-1.1.0.tar.gz -C nextcloud lookout
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nextcloud-companion
+          path: Lookout-Nextcloud-1.1.0.tar.gz
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - name: Preserve LF in dependency patches before checkout
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
+        with:
+          toolchain: stable
+      - name: Select Xcode 26 for Icon Composer
+        if: runner.os == 'macOS'
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_26.3.app/Contents/Developer
+          xcodebuild -version
+      - name: Prepare Windows assembler
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command nasm.exe -ErrorAction SilentlyContinue)) {
+            choco install nasm --no-progress -y
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            "$env:ProgramFiles\\NASM" >> $env:GITHUB_PATH
+          }
+      - name: Install the build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config cmake clang perl libssl-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libx11-dev libx11-xcb-dev \
+            libxcb1-dev libxcb-shape0-dev libxcb-xfixes0-dev libvulkan-dev \
+            libfontconfig-dev libfreetype-dev \
+            libsoup-3.0-dev \
+            libdbus-1-dev libzstd-dev rpm \
+            libglib2.0-dev libepoxy0 libgcrypt20 libtasn1-6 libsqlite3-0 libwebp7 libwebpdemux2 \
+            libwebpmux3 liblcms2-2 libseccomp2 libgbm1 libdrm2 libegl1 libenchant-2-2 \
+            libatk1.0-0t64 libatk-bridge2.0-0t64 libharfbuzz0b libpng16-16t64 libexpat1 \
+            bubblewrap xdg-dbus-proxy glib-networking
+      # WPE WebKit, pinned by linux/wpe.lock: downloaded from its release and checked by its
+      # SHA-256, never built here. Until the lock pins one (wpe-fetch.sh exits 3), the build
+      # goes on without it.
+      - name: Fetch WPE WebKit
+        if: runner.os == 'Linux'
+        run: |
+          set +e -uo pipefail  # wpe-fetch.sh's exit status is read below
+          dir="$(scripts/wpe-fetch.sh "$GITHUB_WORKSPACE/wpewebkit")"
+          status=$?
+          if [ "$status" = 3 ]; then
+            echo "::warning::linux/wpe.lock pins no WPE WebKit yet (scripts/wpe-bump.sh build)"
+            exit 0
+          fi
+          [ "$status" = 0 ] || exit "$status"
+          { echo "NIMBRA_WPE_DIR=$dir"; echo "PKG_CONFIG_PATH=$dir/lib/pkgconfig"; } >> "$GITHUB_ENV"
+      - name: Prepare pinned GPUI dependencies
+        shell: bash
+        run: scripts/gpui-patch.sh sync
+      - name: Check connector and message links
+        if: runner.os != 'Windows'
+        run: cargo test --locked --bin lookout-mail -- pop3::tests nextcloud::tests cloud_bridge::tests links::tests::own_scheme_round_trip
+      # Git Bash places its Unix link utility ahead of the MSVC linker.
+      # Keep both Cargo commands in the same Visual Studio developer shell.
+      - name: Check connector and build Windows binaries
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\Installer\\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'Visual Studio C++ tools missing' }
+          & "$vs\\Common7\\Tools\\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          $linker = Join-Path $env:VCToolsInstallDir 'bin\\Hostx64\\x64\\link.exe'
+          if (!(Test-Path $linker)) { throw "Missing MSVC linker $linker" }
+          $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = $linker
+          Write-Host "Using $linker"
+          nasm.exe -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked --bin lookout-mail --features vendored-openssl -- pop3::tests nextcloud::tests cloud_bridge::tests links::tests::own_scheme_round_trip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:RUSTFLAGS = '-C target-feature=+crt-static'
+          cargo build --release --locked --features vendored-openssl
+      - name: Get the WebView2 setup
+        if: runner.os == 'Windows'
+        run: |
+          New-Item -ItemType Directory -Force target\installer-input | Out-Null
+          Copy-Item target\release\lookout-mail.exe target\installer-input\
+          Copy-Item target\release\lookout-mail-mcp.exe target\installer-input\
+          $setup = 'target\installer-input\MicrosoftEdgeWebview2Setup.exe'
+          Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $setup
+          # Only Microsoft's own, validly signed file goes into the installer.
+          $signature = Get-AuthenticodeSignature $setup
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+            throw "The WebView2 setup is not signed by Microsoft: $($signature.Status) $($signature.SignerCertificate.Subject)"
+          }
+      - name: Build the installer
+        if: runner.os == 'Windows'
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+          }
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          & $iscc "/DAppVersion=$version" "/DSourceDir=$PWD\target\installer-input" windows\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $LASTEXITCODE" }
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: scripts/bundle-linux.sh
+      - name: macOS preview
+        if: runner.os == 'macOS'
+        run: |
+          scripts/bundle-macos.sh
+          codesign --force --deep --sign - "target/bundle/Lookout Mail.app"
+          mkdir -p dist
+          ditto -c -k --keepParent "target/bundle/Lookout Mail.app" dist/LookoutMail-macOS.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: LookoutMail-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            target/installer/LookoutMail-Setup-*.exe
+            dist/*.zip
+            dist/*.deb
+            dist/*.rpm
+            dist/*.tar.gz

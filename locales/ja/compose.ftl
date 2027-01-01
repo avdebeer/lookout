@@ -62,7 +62,7 @@ compose-status-signed-out = 送信するには、もう一度サインインし�
 compose-status-drop = ここにファイルをドロップして添付します。
 compose-discard-draft = 下書きを破棄
 compose-send-later = あとで送信
-compose-send-later-tip = Nimbraの起動中に、この{ -device }から送信されます
+compose-send-later-tip = Lookout Mailの起動中に、この{ -device }から送信されます
 compose-send = 送信
 
 # Asked when a composer with something written is closed.

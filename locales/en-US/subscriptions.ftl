@@ -30,7 +30,7 @@ subscriptions-picked =
     }
 subscriptions-pick-none = Untick all
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails =
     { $n ->
         [one] { $n } email
@@ -96,8 +96,8 @@ subscriptions-watch = A sender that still writes to you after three days comes b
 subscriptions-why-page = Only takes it on its website
 subscriptions-why-email = Only takes it by email
 subscriptions-why-refused = Refused the automatic request
-subscriptions-why-unreached = Nimbra couldn’t reach it
-subscriptions-why-unsure = Nimbra closed before it answered
+subscriptions-why-unreached = Lookout Mail couldn’t reach it
+subscriptions-why-unsure = Lookout Mail closed before it answered
 subscriptions-why-still-writes = Still writes to you after you unsubscribed
 subscriptions-opened-page = You opened its page. Is it done?
 subscriptions-opened-email = You prepared the email. Is it sent?

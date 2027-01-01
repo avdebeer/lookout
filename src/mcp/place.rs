@@ -1,5 +1,5 @@
 //! Where the app listens for assistants, and the greeting that opens each connection.
-//! Shared word for word by the app (`mcp`) and the `nimbra-mcp` helper, which includes this
+//! Shared word for word by the app (`mcp`) and the `lookout-mail-mcp` helper, which includes this
 //! file: std only.
 //!
 //! After connecting, the helper sends `GREETING` and its `VERSION`; the app answers one
@@ -28,16 +28,16 @@ pub const NOT_TRUSTED: u8 = 4;
 pub fn refusal(code: u8) -> &'static str {
     match code {
         TURNED_OFF => {
-            "assistants are turned off: turn them on in Nimbra › Settings › Assistants MCP"
+            "assistants are turned off: turn them on in Lookout Mail › Settings › Assistants MCP"
         }
         UNKNOWN_VERSION => {
-            "this helper doesn't match the installed Nimbra: update Nimbra, then reconnect the assistant"
+            "this helper doesn't match the installed Lookout Mail: update Lookout Mail, then reconnect the assistant"
         }
         NOT_ALLOWED => {
-            "Nimbra didn't allow this assistant (it can be allowed in Settings › Assistants MCP)"
+            "Lookout Mail didn't allow this assistant (it can be allowed in Settings › Assistants MCP)"
         }
-        NOT_TRUSTED => "Nimbra didn't trust the process that connected",
-        _ => "Nimbra refused the connection",
+        NOT_TRUSTED => "Lookout Mail didn't trust the process that connected",
+        _ => "Lookout Mail refused the connection",
     }
 }
 
@@ -57,7 +57,7 @@ pub fn socket() -> Option<PathBuf> {
 #[cfg(target_os = "macos")]
 fn usual() -> Option<PathBuf> {
     let home = PathBuf::from(std::env::var_os("HOME")?);
-    Some(home.join("Library/Application Support/Nimbra/mcp.sock"))
+    Some(home.join("Library/Application Support/Lookout Mail/mcp.sock"))
 }
 
 #[cfg(target_os = "linux")]
@@ -66,7 +66,7 @@ fn usual() -> Option<PathBuf> {
     if !runtime.is_absolute() {
         return None;
     }
-    const APP_ID: &str = "com.riangle.nimbra";
+    const APP_ID: &str = "io.github.avdebeer.lookout";
     Some(runtime.join(APP_ID).join("mcp"))
 }
 
@@ -77,7 +77,7 @@ fn usual() -> Option<PathBuf> {
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() { c } else { '_' })
         .collect();
-    Some(PathBuf::from(format!(r"\\.\pipe\Nimbra.MCP.{user}")))
+    Some(PathBuf::from(format!(r"\\.\pipe\Lookout Mail.MCP.{user}")))
 }
 
 /// Unix socket paths are capped (104 bytes on macOS, 108 on Linux, with the final NUL).

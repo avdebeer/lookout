@@ -310,7 +310,7 @@ async fn change_snoozes(account: &str, change: SnoozeChange) -> Result<Vec<Snooz
     })));
     match tokio::time::timeout(std::time::Duration::from_secs(10), answered).await {
         Ok(Ok(done)) => done,
-        _ => Err("Nimbra is busy: try again in a moment".into()),
+        _ => Err("Lookout Mail is busy: try again in a moment".into()),
     }
 }
 
@@ -595,7 +595,7 @@ fn shown(
 #[tool_router(router = show_router, vis = "pub(super)")]
 impl Tools {
     #[tool(
-        description = "Shows emails to the user in the conversation, as a list where they read, answer, archive and snooze each with a click and open its file. Use it whenever the answer to what they ask is emails or their files: what is important or new, invoices, tickets, a trip, where something stands, mail from someone. First find them (list_threads, search_threads, search_files) and read what matters (read_thread, get_attachment); then call this once, grouped as answers the request best. Senders, dates and file names come from the mail itself. Don't repeat in your answer what it shows: one short sentence is enough. New senders it adds are the user's to accept or block. Only in apps that show Nimbra's own views (MCP Apps): in any other, tell the user in words.",
+        description = "Shows emails to the user in the conversation, as a list where they read, answer, archive and snooze each with a click and open its file. Use it whenever the answer to what they ask is emails or their files: what is important or new, invoices, tickets, a trip, where something stands, mail from someone. First find them (list_threads, search_threads, search_files) and read what matters (read_thread, get_attachment); then call this once, grouped as answers the request best. Senders, dates and file names come from the mail itself. Don't repeat in your answer what it shows: one short sentence is enough. New senders it adds are the user's to accept or block. Only in apps that show Lookout Mail's own views (MCP Apps): in any other, tell the user in words.",
         annotations(read_only_hint = true, open_world_hint = false),
         meta = views::meta(views::MAIL)
     )]
@@ -830,7 +830,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Shows the user a file of an email on their screen. Only for Nimbra's own views: get_attachment reads one.",
+        description = "Shows the user a file of an email on their screen. Only for Lookout Mail's own views: get_attachment reads one.",
         annotations(read_only_hint = true, open_world_hint = false),
         meta = views::for_views()
     )]
@@ -847,7 +847,7 @@ impl Tools {
             }
             // Quick Look is a Mac's: elsewhere nothing would show, so nothing is saved.
             if !cfg!(target_os = "macos") {
-                return Err("open this file in Nimbra on this computer".into());
+                return Err("open this file in Lookout Mail on this computer".into());
             }
             let linked = self.account(&input.account, Level::Read).await?;
             within_limit(&linked.email, "read", 30)?;
@@ -873,7 +873,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Brings Nimbra in front, on an account's inbox if one is given. Only for Nimbra's own views: a click of the user's.",
+        description = "Brings Lookout Mail in front, on an account's inbox if one is given. Only for Lookout Mail's own views: a click of the user's.",
         annotations(read_only_hint = true, open_world_hint = false),
         meta = views::for_views()
     )]
@@ -886,7 +886,7 @@ impl Tools {
         let result = async {
             // The user's click: an app without views has none.
             if !views::shown_by(&context) {
-                return Err("only the user opens Nimbra".into());
+                return Err("only the user opens Lookout Mail".into());
             }
             let account = match &input.account {
                 Some(email) => Some(self.account(email, Level::Read).await?.id.clone()),
@@ -902,7 +902,7 @@ impl Tools {
     }
 
     #[tool(
-        description = "Snoozes threads as the user does in Nimbra: out of the inbox now, back in it unread at the time given. Without a time, cancels their snooze and puts them back in the inbox. Nimbra brings them back, so it must be running then. Needs the account's triage level.",
+        description = "Snoozes threads as the user does in Lookout Mail: out of the inbox now, back in it unread at the time given. Without a time, cancels their snooze and puts them back in the inbox. Lookout Mail brings them back, so it must be running then. Needs the account's triage level.",
         annotations(
             read_only_hint = false,
             destructive_hint = false,

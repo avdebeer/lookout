@@ -49,7 +49,7 @@ color-rules-form = フォーム
 # ("Edit").
 color-rules-title-new = 新規カラールール
 color-rules-title-edit = カラールールを編集
-# The same words and signs as in Nimbra's search, like from:dana.
+# The same words and signs as in Lookout Mail's search, like from:dana.
 color-rules-search = 検索構文
 # Over the conditions: mail has to meet every one of them.
 color-rules-all = 次のすべてに一致

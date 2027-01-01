@@ -36,8 +36,14 @@ use nimbra_core::accounts::Kind as AccountKind;
 mod message_window;
 use message_window::MessageWindow;
 
+#[path = "cloud_bridge.rs"]
+mod cloud_bridge;
+#[path = "pop3.rs"]
+mod pop3;
 #[path = "raw_source.rs"]
 mod raw_source;
+#[path = "ribbon.rs"]
+mod ribbon;
 
 #[path = "skeleton.rs"]
 mod skeleton;
@@ -128,7 +134,7 @@ mod server_waits;
 
 #[path = "kept.rs"]
 mod kept;
-// Links to an email (`nimbra://message/…`): opening one from another app, and Copy Nimbra link.
+// Links to an email (`lookout-mail://message/…`): opening one from another app, and Copy Nimbra link.
 #[path = "message_links.rs"]
 mod message_links;
 // What the Mac's desktop widgets show (`widgets`).
@@ -1367,6 +1373,8 @@ pub struct Nimbra {
     space_lists: HashMap<String, spaces::SpaceLists>,
     /// The sample mail shows Spaces (`NIMBRA_SPACES`, for screenshots of them).
     sample_spaces: bool,
+    lookout_filter: Option<String>,
+    ribbon: ribbon::Ribbon,
     /// Where each sample Space not shown was left, by Space id (`spaces::SampleSpace`).
     sample_spaces_left: HashMap<String, spaces::SampleSpace>,
     /// The sample's mail arriving over time, with its Spaces only (`sample_spaces.rs`).
@@ -2771,7 +2779,14 @@ impl Nimbra {
         let (mail_views, mail_events) = crate::mail_views::MailViews::new();
         let (print_events, print_incoming) = futures::channel::mpsc::unbounded();
         let (wake_pictures, pictures_noted) = futures::channel::mpsc::unbounded();
-        let mut settings = crate::settings::load();
+        let (mut settings, existing) = crate::settings::load_checked();
+        if !existing
+            || (settings.accounts.is_empty()
+                && settings.keep_mail == nimbra_core::mailstore::Window::OneYear
+                && !cloud_bridge::retention_chosen())
+        {
+            settings.keep_mail = nimbra_core::mailstore::Window::Everything;
+        }
         // A switch to JMAP that a quit or crash cut short: the account it left behind goes.
         if !sample {
             add_account::finish_interrupted_switch(&settings);
@@ -2825,13 +2840,8 @@ impl Nimbra {
                 settings.switch_space(&id);
             }
         }
-        // Without Google's sign-in set up, an account with its own servers still opens: the
-        // sample mail is only for when there is nothing else to show.
-        let demo = sample
-            || (config.is_none()
-                && !settings
-                    .on_accounts()
-                    .any(|a| a.kind() != AccountKind::Gmail));
+        // Fixtures are opt-in, including when OAuth has not been configured.
+        let demo = sample || (cfg!(test) && settings.accounts.is_empty());
         // With its Spaces, each sample account has an inbox of its own.
         let mails = match (demo, sample_spaces) {
             (true, true) => crate::data::sample_accounts::inboxes(),
@@ -3232,6 +3242,8 @@ impl Nimbra {
             space_places: HashMap::new(),
             space_lists: HashMap::new(),
             sample_spaces,
+            lookout_filter: None,
+            ribbon: ribbon::Ribbon::default(),
             sample_spaces_left: HashMap::new(),
             sample_arrivals: None,
             space_rows_stale: false,
@@ -5653,6 +5665,12 @@ impl Nimbra {
     }
 
     fn shows(&self, i: usize, demo_query: &str) -> bool {
+        if self.mailbox.base() == View::Inbox
+            && let Some(filter) = &self.lookout_filter
+            && !self.lookout_matches(i, filter)
+        {
+            return false;
+        }
         // With its Spaces, each sample account's rows are its own.
         if self.is_demo() && !self.sample_listed_here(i) {
             return false;
@@ -6245,7 +6263,7 @@ impl Nimbra {
                 Status::SignedOut if first_gmail => (
                     t!("app-status-connect"),
                     t!("app-status-first-gmail"),
-                    Some(t!("app-status-add-gmail")),
+                    Some(t!("settings-account-add")),
                 ),
                 Status::SignedOut => (
                     t!("app-status-connect"),
@@ -6325,7 +6343,7 @@ impl Nimbra {
                             if matches!(this.status, Status::Failed(_)) {
                                 this.try_again(cx);
                             } else if first_gmail && this.status == Status::SignedOut {
-                                this.open_account_sheet_for_gmail(cx);
+                                this.open_account_sheet_for_address(cx);
                             } else {
                                 this.sign_in(cx);
                             }
@@ -6339,16 +6357,28 @@ impl Nimbra {
                         button(
                             t,
                             ButtonKind::Secondary,
-                            &t!("app-status-other-address"),
+                            &if first_gmail {
+                                t!("app-status-add-gmail")
+                            } else {
+                                t!("app-status-other-address")
+                            },
                             None,
                         )
                         .when(stacked, |d| d.justify_center())
                         .id("status-other")
-                        .a11y_button(t!("app-status-other-address"))
+                        .a11y_button(if first_gmail {
+                            t!("app-status-add-gmail")
+                        } else {
+                            t!("app-status-other-address")
+                        })
                         .press_soft()
-                        .on_click(
-                            cx.listener(|this, _, _, cx| this.open_account_sheet_for_address(cx)),
-                        ),
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            if first_gmail {
+                                this.open_account_sheet_for_gmail(cx)
+                            } else {
+                                this.open_account_sheet_for_address(cx)
+                            }
+                        })),
                     )
                 })
                 .into_any_element()
@@ -7348,7 +7378,7 @@ impl Nimbra {
 
         let enabled = self.menu_state();
         div()
-            .id("nimbra")
+            .id("lookout-mail")
             .key_context(
                 if self.modal_open() || (self.naming_template() && !composing_elsewhere) {
                     crate::shortcuts::MODAL
@@ -7918,236 +7948,257 @@ impl Nimbra {
             .text_size(dp(13.))
             .line_height(dp(18.))
             .text_color(t.text)
-            // The room the docked sidebar takes. The sidebar itself is drawn over it, so
-            // floating in does not move or re-wrap anything. As it docks, what is around the
-            // panel is filled (the panel's own shape is erased out of it).
+            .flex_col()
+            .child(self.ribbon_view(&t, viewport, cx))
             .child(
                 div()
-                    .flex_none()
-                    .h_full()
-                    .w(dp(self.sidebar_width(0.)))
-                    .when(afloat > 0., |d| d.bg(t.surface)),
-            )
-            .map(|d| match self.status {
-                _ if self.in_empty_space() => {
-                    let width = viewport.0 - self.sidebar_width(0.) - self.ask_room();
-                    d.child(self.empty_space(&t, width, cx))
-                }
-                _ if self.subscriptions.is_open() => {
-                    d.child(self.subscriptions_view(&t, window.is_a11y_active(), cx))
-                }
-                _ if zero_shown => d.child(self.zero(&t, self.zero_line.showing(), cx)),
-                Status::Ready
-                    if empty
-                        && (self.next_page_coming()
-                            || self.searching_here()
-                            || self.holding_unlisted()) =>
-                {
-                    d.child(self.skeleton(&t, cx))
-                }
-                Status::Demo | Status::Ready if empty => d.child(self.empty_mailbox(&t, cx)),
-                Status::Demo | Status::Ready => {
-                    let list = self.list_slot(&panes.list);
-                    if self.below() {
-                        let handle = list.is_some().then(|| self.list_height_handle(cx));
+                    .relative()
+                    .flex()
+                    .flex_1()
+                    .min_h(dp(0.))
+                    .w_full()
+                    // The room the docked sidebar takes. The sidebar itself is drawn over it, so
+                    // floating in does not move or re-wrap anything. As it docks, what is around the
+                    // panel is filled (the panel's own shape is erased out of it).
+                    .child(
+                        div()
+                            .flex_none()
+                            .h_full()
+                            .w(dp(self.sidebar_width(0.)))
+                            .when(afloat > 0., |d| d.bg(t.surface)),
+                    )
+                    .map(|d| match self.status {
+                        _ if self.in_empty_space() => {
+                            let width = viewport.0 - self.sidebar_width(0.) - self.ask_room();
+                            d.child(self.empty_space(&t, width, cx))
+                        }
+                        _ if self.subscriptions.is_open() => {
+                            d.child(self.subscriptions_view(&t, window.is_a11y_active(), cx))
+                        }
+                        _ if zero_shown => d.child(self.zero(&t, self.zero_line.showing(), cx)),
+                        Status::Ready
+                            if empty
+                                && (self.next_page_coming()
+                                    || self.searching_here()
+                                    || self.holding_unlisted()) =>
+                        {
+                            d.child(self.skeleton(&t, cx))
+                        }
+                        Status::Demo | Status::Ready if empty => {
+                            d.child(self.empty_mailbox(&t, cx))
+                        }
+                        Status::Demo | Status::Ready => {
+                            let list = self.list_slot(&panes.list);
+                            if self.below() {
+                                let handle = list.is_some().then(|| self.list_height_handle(cx));
+                                d.child(
+                                    div()
+                                        .relative()
+                                        .flex()
+                                        .flex_col()
+                                        .flex_1()
+                                        .min_w(dp(0.))
+                                        .h_full()
+                                        .children(list)
+                                        .child(
+                                            div()
+                                                .flex_1()
+                                                .min_h(dp(0.))
+                                                .w_full()
+                                                .child(panes::embed(&panes.reader)),
+                                        )
+                                        .children(handle),
+                                )
+                            } else {
+                                d.children(list).when(!self.list_fills(), |d| {
+                                    d.child(
+                                        div()
+                                            .flex_1()
+                                            .min_w(dp(0.))
+                                            .h_full()
+                                            .child(panes::embed(&panes.reader)),
+                                    )
+                                })
+                            }
+                        }
+                        Status::Loading if self.waiting_for_keychain() => {
+                            d.child(self.status_screen(&t, cx))
+                        }
+                        Status::Loading => d.child(self.skeleton(&t, cx)),
+                        _ => d.child(self.status_screen(&t, cx)),
+                    })
+                    .children(self.ask_slot())
+                    .when(self.offline && !list_shown && place.is_none(), |d| {
+                        // No list and no reload button to carry it.
                         d.child(
                             div()
-                                .relative()
-                                .flex()
-                                .flex_col()
-                                .flex_1()
-                                .min_w(dp(0.))
-                                .h_full()
-                                .children(list)
-                                .child(
-                                    div()
-                                        .flex_1()
-                                        .min_h(dp(0.))
-                                        .w_full()
-                                        .child(panes::embed(&panes.reader)),
-                                )
-                                .children(handle),
+                                .id("offline-dot")
+                                .role(gpui::Role::Image)
+                                .aria_label(self.offline_label())
+                                .absolute()
+                                .left(dp(8.))
+                                .top(dp(22.))
+                                .size(dp(6.))
+                                .rounded_full()
+                                .bg(t.amber)
+                                .tooltip(tip(t.dark, self.offline_label(), "")),
                         )
-                    } else {
-                        d.children(list).when(!self.list_fills(), |d| {
+                    })
+                    .when_some(place, |d, place| {
+                        let floating = afloat > 0.;
+                        let radius = FLOAT_RADIUS * afloat;
+                        let height =
+                            (viewport.1 - self.ribbon_height(viewport) - 2. * place.inset).max(0.);
+                        d.when(floating, |d| {
+                            // The panel is the docked sidebar's material, see-through to the blurred
+                            // desktop. The window's blur is only of what is behind the window, so
+                            // what is painted under the panel is erased in its exact shape: its
+                            // shadow (which is filled) too, leaving it only around the outside.
                             d.child(
                                 div()
-                                    .flex_1()
-                                    .min_w(dp(0.))
-                                    .h_full()
-                                    .child(panes::embed(&panes.reader)),
+                                    .absolute()
+                                    .left(dp(place.x))
+                                    .top(dp(place.inset))
+                                    .w(dp(self.side_w()))
+                                    .h(dp(height))
+                                    .rounded(dp(radius))
+                                    .shadow(vec![shadow(t.shadow.opacity(afloat), 10., 30., -6.)]),
                             )
                         })
-                    }
-                }
-                Status::Loading if self.waiting_for_keychain() => {
-                    d.child(self.status_screen(&t, cx))
-                }
-                Status::Loading => d.child(self.skeleton(&t, cx)),
-                _ => d.child(self.status_screen(&t, cx)),
-            })
-            .children(self.ask_slot())
-            .when(self.offline && !list_shown && place.is_none(), |d| {
-                // No list and no reload button to carry it.
-                d.child(
-                    div()
-                        .id("offline-dot")
-                        .role(gpui::Role::Image)
-                        .aria_label(self.offline_label())
-                        .absolute()
-                        .left(dp(8.))
-                        .top(dp(22.))
-                        .size(dp(6.))
-                        .rounded_full()
-                        .bg(t.amber)
-                        .tooltip(tip(t.dark, self.offline_label(), "")),
-                )
-            })
-            .when_some(place, |d, place| {
-                let floating = afloat > 0.;
-                let radius = FLOAT_RADIUS * afloat;
-                let height = viewport.1 - 2. * place.inset;
-                d.when(floating, |d| {
-                    // The panel is the docked sidebar's material, see-through to the blurred
-                    // desktop. The window's blur is only of what is behind the window, so
-                    // what is painted under the panel is erased in its exact shape: its
-                    // shadow (which is filled) too, leaving it only around the outside.
-                    d.child(
-                        div()
-                            .absolute()
-                            .left(dp(place.x))
-                            .top(dp(place.inset))
-                            .w(dp(self.side_w()))
-                            .h(dp(height))
-                            .rounded(dp(radius))
-                            .shadow(vec![shadow(t.shadow.opacity(afloat), 10., 30., -6.)]),
-                    )
-                })
-                // On Linux, docked too, while it is see-through: the window has its own colour
-                // under everything there (`ui::backdrop`), and its frame's shadow (`csd`).
-                .when(
-                    if cfg!(target_os = "linux") {
-                        t.sidebar.a < 1.
-                    } else {
-                        floating
-                    },
-                    |d| {
-                        d.child(
+                        // On Linux, docked too, while it is see-through: the window has its own colour
+                        // under everything there (`ui::backdrop`), and its frame's shadow (`csd`).
+                        .when(
+                            if cfg!(target_os = "linux") {
+                                t.sidebar.a < 1.
+                            } else {
+                                floating
+                            },
+                            |d| {
+                                d.child(
+                                    div()
+                                        .absolute()
+                                        .left(dp(place.x))
+                                        .top(dp(place.inset))
+                                        .w(dp(self.side_w()))
+                                        .h(dp(height))
+                                        .child(crate::erase::sidebar(radius, t.surface)),
+                                )
+                            },
+                        )
+                        .child(
                             div()
                                 .absolute()
                                 .left(dp(place.x))
                                 .top(dp(place.inset))
                                 .w(dp(self.side_w()))
                                 .h(dp(height))
-                                .child(crate::erase::sidebar(radius, t.surface)),
+                                .overflow_hidden()
+                                .occlude()
+                                .when(floating, |d| {
+                                    d.rounded(dp(radius)).bg(self.space_theme(t).sidebar)
+                                })
+                                // Conversations dragged over it shrink, so its rows show past them.
+                                .on_drag_move::<drag_threads::DraggedThreads>(cx.listener(
+                                    |this, event: &gpui::DragMoveEvent<_>, _, cx| {
+                                        let over = event.bounds.contains(&event.event.position);
+                                        crate::glide::over_zone(over);
+                                        this.dragged_label = None;
+                                        this.drag_over_sidebar(event, false, cx);
+                                    },
+                                ))
+                                // Its own rows too: near its top or bottom edge, it scrolls.
+                                .on_drag_move::<sidebar::DraggedView>(cx.listener(
+                                    |this,
+                                     event: &gpui::DragMoveEvent<sidebar::DraggedView>,
+                                     _,
+                                     cx| {
+                                        this.dragged_label = (event.drag(cx).row.view())
+                                            .filter(|view| matches!(view.base(), View::Label(_)));
+                                        this.drag_over_sidebar(event, true, cx);
+                                    },
+                                ))
+                                .on_drag_move::<sidebar::DraggedAccountRow>(cx.listener(
+                                    |this, event: &gpui::DragMoveEvent<_>, _, cx| {
+                                        this.dragged_label = None;
+                                        this.drag_over_sidebar(event, true, cx);
+                                    },
+                                ))
+                                // Moved up by the gap, so that docking shifts nothing vertically.
+                                .child(
+                                    div()
+                                        .absolute()
+                                        .left_0()
+                                        .top(dp(-place.inset))
+                                        .w(dp(self.side_w()))
+                                        .h(dp((viewport.1
+                                            - self.ribbon_height(viewport)
+                                            - place.inset)
+                                            .max(0.)))
+                                        .child(panes::embed(&panes.sidebar)),
+                                )
+                                // Over the contents, so it takes no width from them.
+                                .when(floating, |d| {
+                                    d.child(
+                                        div()
+                                            .absolute()
+                                            .inset_0()
+                                            .rounded(dp(radius))
+                                            .border_1()
+                                            .border_color(t.border_strong.opacity(afloat)),
+                                    )
+                                }),
                         )
-                    },
-                )
-                .child(
-                    div()
-                        .absolute()
-                        .left(dp(place.x))
-                        .top(dp(place.inset))
-                        .w(dp(self.side_w()))
-                        .h(dp(height))
-                        .overflow_hidden()
-                        .occlude()
-                        .when(floating, |d| {
-                            d.rounded(dp(radius)).bg(self.space_theme(t).sidebar)
+                        // Its right edge: drag to resize, docked or floating; double-click for the
+                        // usual width. Out here, over the sidebar and the pane beside it, where
+                        // nothing clips or covers it.
+                        // Dragging it follows the pointer over the whole window: the sidebar keeps its
+                        // moves from the window's own listeners, so shrinking would stop at once.
+                        .when(self.sidebar_grab.is_some(), |d| {
+                            d.child(self.sidebar_drag(cx))
                         })
-                        // Conversations dragged over it shrink, so its rows show past them.
-                        .on_drag_move::<drag_threads::DraggedThreads>(cx.listener(
-                            |this, event: &gpui::DragMoveEvent<_>, _, cx| {
-                                let over = event.bounds.contains(&event.event.position);
-                                crate::glide::over_zone(over);
-                                this.dragged_label = None;
-                                this.drag_over_sidebar(event, false, cx);
-                            },
-                        ))
-                        // Its own rows too: near its top or bottom edge, it scrolls.
-                        .on_drag_move::<sidebar::DraggedView>(cx.listener(
-                            |this, event: &gpui::DragMoveEvent<sidebar::DraggedView>, _, cx| {
-                                this.dragged_label = (event.drag(cx).row.view())
-                                    .filter(|view| matches!(view.base(), View::Label(_)));
-                                this.drag_over_sidebar(event, true, cx);
-                            },
-                        ))
-                        .on_drag_move::<sidebar::DraggedAccountRow>(cx.listener(
-                            |this, event: &gpui::DragMoveEvent<_>, _, cx| {
-                                this.dragged_label = None;
-                                this.drag_over_sidebar(event, true, cx);
-                            },
-                        ))
-                        // Moved up by the gap, so that docking shifts nothing vertically.
-                        .child(
+                        .when(self.pull > 0., |d| d.child(self.pull_release(cx)))
+                        // Deferred: painted after the panes, which would cover its right half.
+                        .child(gpui::deferred(
                             div()
+                                .id("sidebar-resize")
+                                // Takes the press itself: what is under it (the list, under a
+                                // floating sidebar) must not take it as a click.
+                                .occlude()
                                 .absolute()
-                                .left_0()
-                                .top(dp(-place.inset))
-                                .w(dp(self.side_w()))
-                                .h(dp(viewport.1 - place.inset))
-                                .child(panes::embed(&panes.sidebar)),
-                        )
-                        // Over the contents, so it takes no width from them.
-                        .when(floating, |d| {
-                            d.child(
-                                div()
-                                    .absolute()
-                                    .inset_0()
-                                    .rounded(dp(radius))
-                                    .border_1()
-                                    .border_color(t.border_strong.opacity(afloat)),
-                            )
-                        }),
-                )
-                // Its right edge: drag to resize, docked or floating; double-click for the
-                // usual width. Out here, over the sidebar and the pane beside it, where
-                // nothing clips or covers it.
-                // Dragging it follows the pointer over the whole window: the sidebar keeps its
-                // moves from the window's own listeners, so shrinking would stop at once.
-                .when(self.sidebar_grab.is_some(), |d| {
-                    d.child(self.sidebar_drag(cx))
-                })
-                .when(self.pull > 0., |d| d.child(self.pull_release(cx)))
-                // Deferred: painted after the panes, which would cover its right half.
-                .child(gpui::deferred(
-                    div()
-                        .id("sidebar-resize")
-                        // Takes the press itself: what is under it (the list, under a
-                        // floating sidebar) must not take it as a click.
-                        .occlude()
-                        .absolute()
-                        .left(dp(place.x + self.side_w() - 4.))
-                        .top(dp(place.inset))
-                        .w(dp(8.))
-                        .h(dp(height))
-                        .cursor(gpui::CursorStyle::ResizeLeftRight)
-                        .on_mouse_down(
-                            MouseButton::Left,
-                            cx.listener(|this, event: &gpui::MouseDownEvent, _, cx| {
-                                cx.stop_propagation();
-                                if event.click_count == 2 {
-                                    this.sidebar_grab = None;
-                                    this.settings.sidebar_width =
-                                        crate::settings::Settings::default().sidebar_width;
-                                    this.save_settings(cx);
-                                } else {
-                                    this.sidebar_grab =
-                                        Some((from_screen(event.position.x), this.side_w()));
-                                }
-                                cx.notify();
-                            }),
-                        ),
-                ))
-                .child(self.window_controls(&t, place.x, place.inset, cx))
-                .child(self.reload_control(
-                    &t,
-                    place.x,
-                    place.inset,
-                    list_shown,
-                    cx,
-                ))
-            })
+                                .left(dp(place.x + self.side_w() - 4.))
+                                .top(dp(place.inset))
+                                .w(dp(8.))
+                                .h(dp(height))
+                                .cursor(gpui::CursorStyle::ResizeLeftRight)
+                                .on_mouse_down(
+                                    MouseButton::Left,
+                                    cx.listener(|this, event: &gpui::MouseDownEvent, _, cx| {
+                                        cx.stop_propagation();
+                                        if event.click_count == 2 {
+                                            this.sidebar_grab = None;
+                                            this.settings.sidebar_width =
+                                                crate::settings::Settings::default().sidebar_width;
+                                            this.save_settings(cx);
+                                        } else {
+                                            this.sidebar_grab = Some((
+                                                from_screen(event.position.x),
+                                                this.side_w(),
+                                            ));
+                                        }
+                                        cx.notify();
+                                    }),
+                                ),
+                        ))
+                        .child(self.window_controls(&t, place.x, place.inset, cx))
+                        .child(self.reload_control(
+                            &t,
+                            place.x,
+                            place.inset,
+                            list_shown,
+                            cx,
+                        ))
+                    }),
+            )
             // A press on a row, with Swipe with the mouse on, followed anywhere in the
             // window (`swiping.rs`). Whether or not the sidebar is on screen.
             .when(self.swipes.mouse, |d| d.child(self.mouse_swipe_events(cx)))

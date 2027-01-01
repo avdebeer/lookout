@@ -1,7 +1,7 @@
 # The menu bar (macOS), its menus and their items. A key shown after an item's name, as in
 # "Reply  (R)", is added by the app.
 
-menu-app-about-nimbra = O aplikaci Nimbra
+menu-app-about-nimbra = O aplikaci Lookout Mail
 menu-app-check-for-updates = Vyhledat aktualizace…
 menu-app-settings = Nastavení…
 menu-app-hide-nimbra = Skrýt Nimbru
@@ -71,7 +71,7 @@ menu-help-keyboard-shortcuts = Klávesové zkratky
 menu-help-release-notes = Poznámky k verzi
 menu-help-diagnostics = Diagnostika…
 
-# The menu of Nimbra's icon in the Dock.
+# The menu of Lookout Mail's icon in the Dock.
 menu-dock-new-message = Nová zpráva
 menu-dock-inbox = Doručená pošta
 menu-dock-starred = S hvězdičkou

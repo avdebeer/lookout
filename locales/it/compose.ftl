@@ -62,7 +62,7 @@ compose-status-signed-out = Accedi di nuovo per inviare.
 compose-status-drop = Trascina qui i file per allegarli.
 compose-discard-draft = Elimina bozza
 compose-send-later = Invia più tardi
-compose-send-later-tip = Inviato da questo { -device } mentre Nimbra è aperto
+compose-send-later-tip = Inviato da questo { -device } mentre Lookout Mail è aperto
 compose-send = Invia
 
 # Asked when a composer with something written is closed.

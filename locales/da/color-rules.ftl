@@ -49,7 +49,7 @@ color-rules-form = Formular
 # ("Edit").
 color-rules-title-new = Ny farveregel
 color-rules-title-edit = Rediger farveregel
-# The same words and signs as in Nimbra's search, like from:dana.
+# The same words and signs as in Lookout Mail's search, like from:dana.
 color-rules-search = Søgesyntaks
 # Over the conditions: mail has to meet every one of them.
 color-rules-all = Opfylder alle disse

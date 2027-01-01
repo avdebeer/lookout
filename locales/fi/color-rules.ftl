@@ -49,7 +49,7 @@ color-rules-form = Lomake
 # ("Edit").
 color-rules-title-new = Uusi värisääntö
 color-rules-title-edit = Muokkaa värisääntöä
-# The same words and signs as in Nimbra's search, like from:dana.
+# The same words and signs as in Lookout Mail's search, like from:dana.
 color-rules-search = Hakusyntaksi
 # Over the conditions: mail has to meet every one of them.
 color-rules-all = Kaikkien näiden on täytyttävä

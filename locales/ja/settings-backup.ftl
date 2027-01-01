@@ -8,7 +8,7 @@ settings-backup-export = 書き出す…
 
 # The settings as a file someone edits by hand.
 settings-file-title = 設定ファイル
-settings-file-detail = 環境設定とショートカットをJSON形式で保存したファイルです。編集したり、ほかの構成ファイルと一緒に管理したりできます。ファイルでの変更は、Nimbraに戻ると反映されます。アカウントは含まれません。
+settings-file-detail = 環境設定とショートカットをJSON形式で保存したファイルです。編集したり、ほかの構成ファイルと一緒に管理したりできます。ファイルでの変更は、Lookout Mailに戻ると反映されます。アカウントは含まれません。
 settings-file-open = ファイルを開く
 settings-file-not-an-object = 設定が含まれていません
 settings-file-not-read = 設定ファイルを読み込めなかったため、何も変更されませんでした：{ $error }

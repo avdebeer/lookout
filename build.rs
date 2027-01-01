@@ -1,5 +1,5 @@
 //! Embeds the translations (`locales/<id>/**/*.ftl`, read by `src/i18n.rs`), builds Linux's
-//! WPE WebKit glue (`wpe_glue`), and on Windows gives nimbra.exe its icon and version
+//! WPE WebKit glue (`wpe_glue`), and on Windows gives lookout-mail.exe its icon and version
 //! details (what Explorer, the taskbar and Settings > Apps show).
 
 use std::fmt::Write as _;
@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 fn main() {
     embed_locales();
     wpe_glue();
-    println!("cargo:rerun-if-changed=assets/windows/nimbra.ico");
+    println!("cargo:rerun-if-changed=assets/windows/lookout-mail.ico");
     #[cfg(windows)]
     windows_icon();
 }
@@ -23,14 +23,14 @@ fn windows_icon() {
     }
     let mut resource = winresource::WindowsResource::new();
     resource
-        .set_icon("assets/windows/nimbra.ico")
-        .set("ProductName", "Nimbra")
-        .set("FileDescription", "Nimbra")
-        .set("InternalName", "nimbra")
-        .set("OriginalFilename", "nimbra.exe");
+        .set_icon("assets/windows/lookout-mail.ico")
+        .set("ProductName", "Lookout Mail")
+        .set("FileDescription", "Lookout Mail")
+        .set("InternalName", "lookout-mail")
+        .set("OriginalFilename", "lookout-mail.exe");
     if let Err(error) = resource.compile() {
         // A build without the SDK's tools still makes a working exe, with the default icon.
-        println!("cargo:warning=no icon in nimbra.exe: {error}");
+        println!("cargo:warning=no icon in lookout-mail.exe: {error}");
     }
 }
 

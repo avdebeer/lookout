@@ -8,7 +8,7 @@ settings-backup-export = Exportera…
 
 # The settings as a file someone edits by hand.
 settings-file-title = Inställningsfil
-settings-file-detail = Dina inställningar och kortkommandon som JSON, att redigera eller ha tillsammans med dina andra konfigurationsfiler. Det du ändrar i filen börjar gälla när du kommer tillbaka till Nimbra. Konton ingår inte.
+settings-file-detail = Dina inställningar och kortkommandon som JSON, att redigera eller ha tillsammans med dina andra konfigurationsfiler. Det du ändrar i filen börjar gälla när du kommer tillbaka till Lookout Mail. Konton ingår inte.
 settings-file-open = Öppna fil
 settings-file-not-an-object = den innehåller inga inställningar
 settings-file-not-read = Inställningsfilen kunde inte läsas och inget ändrades: { $error }

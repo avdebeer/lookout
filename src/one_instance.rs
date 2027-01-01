@@ -20,7 +20,7 @@ pub const LINK_MOST: usize = 8 * 1024;
 const MOST_LINKS: usize = 16;
 
 /// The links among a launch's arguments (or a second Nimbra's message): `mailto:` ones,
-/// links to an email (`nimbra://message/…`, `nimbra_core::links`), which only ever open it,
+/// links to an email (`lookout-mail://message/…`, `crate::links`), which only ever open it,
 /// and `.eml` files (a full path or a `file:` link, `eml_files`), which open in a window of
 /// their own. Nothing else is ever acted on.
 #[cfg(any(target_os = "windows", target_os = "linux", test))]
@@ -28,14 +28,14 @@ pub fn links_in(args: impl Iterator<Item = String>) -> Vec<String> {
     args.filter(|arg| {
         arg.len() <= LINK_MOST
             && (crate::mailto::is_mailto(arg)
-                || nimbra_core::links::parse(arg).is_some()
+                || crate::links::parse(arg).is_some()
                 || crate::eml_files::is_eml_arg(arg))
     })
     .take(MOST_LINKS)
     .collect()
 }
 
-/// Whether a launch asks only for Nimbra to run (`nimbra-mcp`'s, or the one at sign-in):
+/// Whether a launch asks only for Nimbra to run (`lookout-mail-mcp`'s, or the one at sign-in):
 /// one that already does is left as it is, not brought forward.
 #[cfg(any(target_os = "windows", target_os = "linux", test))]
 fn only_to_run(mut args: impl Iterator<Item = String>, links: &[String]) -> bool {
@@ -62,7 +62,7 @@ mod platform {
             .find(|link| crate::mailto::is_mailto(link) || crate::eml_files::is_eml_arg(link));
         // Named in this sign-in session only (`Local\`): another user on the PC runs their own.
         // SAFETY: plain Win32 calls with constant strings.
-        let mutex = unsafe { CreateMutexW(None, true, w!("Local\\Nimbra.OneInstance")) };
+        let mutex = unsafe { CreateMutexW(None, true, w!("Local\\Lookout Mail.OneInstance")) };
         // The handle is never closed: the mutex is held until the process ends, when Windows
         // lets it go.
         if mutex.is_err() || unsafe { GetLastError() } != ERROR_ALREADY_EXISTS {
@@ -284,18 +284,18 @@ mod tests {
 
     #[test]
     fn a_link_to_an_email_is_taken_too() {
-        let link = "nimbra://message/%3Ca1%40x.test%3E".to_string();
+        let link = "lookout-mail://message/%3Ca1%40x.test%3E".to_string();
         assert_eq!(
-            links_in([link.clone(), "nimbra:message/a2@x.test".into()].into_iter()),
-            vec![link, "nimbra:message/a2@x.test".to_string()]
+            links_in([link.clone(), "lookout-mail:message/a2@x.test".into()].into_iter()),
+            vec![link, "lookout-mail:message/a2@x.test".to_string()]
         );
         // Not a link to an email: a notification's (the notifications' own check takes
         // those), one that is not a Message-ID, another kind, or one too long.
-        let long = format!("nimbra://message/{}", "a".repeat(LINK_MOST));
+        let long = format!("lookout-mail://message/{}", "a".repeat(LINK_MOST));
         let args = [
-            "nimbra:notification?id=1",
-            "nimbra://message/a%20b",
-            "nimbra://thread/1",
+            "lookout-mail:notification?id=1",
+            "lookout-mail://message/a%20b",
+            "lookout-mail://thread/1",
             &long,
         ]
         .map(String::from);
@@ -313,7 +313,7 @@ mod tests {
             "mailto",
             "mailtox:a@b.c",
             " mailto:a@b.c",
-            "nimbra:notification?id=1",
+            "lookout-mail:notification?id=1",
             "https://example.com/?mailto:a@b.c",
             &too_long,
         ]

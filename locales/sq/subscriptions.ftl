@@ -30,7 +30,7 @@ subscriptions-picked =
     }
 subscriptions-pick-none = Hiq të gjitha shenjat
 # Beside a sender: how many emails it sent, how many of them were opened, or how many were
-# already read when Nimbra began to count.
+# already read when Lookout Mail began to count.
 subscriptions-emails =
     { $n ->
         [one] { $n } email
@@ -84,8 +84,8 @@ subscriptions-watch = Një dërgues që ju shkruan ende pas tri ditësh kthehet 
 subscriptions-why-page = E pranon vetëm në faqen e tij
 subscriptions-why-email = E pranon vetëm me email
 subscriptions-why-refused = Refuzoi kërkesën automatike
-subscriptions-why-unreached = Nimbra nuk e kontaktoi dot
-subscriptions-why-unsure = Nimbra u mbyll para përgjigjes
+subscriptions-why-unreached = Lookout Mail nuk e kontaktoi dot
+subscriptions-why-unsure = Lookout Mail u mbyll para përgjigjes
 subscriptions-why-still-writes = Ju shkruan ende pas çabonimit
 subscriptions-opened-page = E hapët faqen. U krye?
 subscriptions-opened-email = E përgatitët email-in. U dërgua?
