@@ -940,7 +940,7 @@ mod tests {
         );
         let name = format!("latest-tarball-{}.json", std::env::consts::ARCH);
         assert_eq!(feed, format!("{TARBALL_FEEDS}{name}"));
-        let workflow = include_str!("../.github/workflows/linux.yml");
+        let workflow = include_str!("../docs/upstream-workflows/linux.yml");
         assert!(workflow.contains("feed latest-tarball .tar.gz"));
         assert!(!workflow.contains("latest-linux-x86_64.json"));
         let _ = std::fs::remove_dir_all(&folder);
