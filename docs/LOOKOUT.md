@@ -1,5 +1,11 @@
 # Lookout Mail 1.1.0 preview
 
+[Development roadmap](ROADMAP.md)
+
+## Function menu and ribbon
+
+Choose **File** for mail accounts, Spaces, Nextcloud connections, labels and settings. **Home** groups message commands, the Nextcloud workspace and AI. **View** controls the layout, search and appearance. **Help** opens commands, shortcuts, diagnostics and app information. Use the arrows to page through commands in a smaller window. The upper chevron collapses the ribbon. Select any tab to expand it.
+
 ## First launch
 
 Use a test account while evaluating this build. Lookout Mail uses its own desktop folders and does not migrate Nimbra data. Do not point either app at the other's store. The shared mail engine still has upstream naming and credential handling, so use a separate operating system test profile for side-by-side testing with real accounts. The preview does not include private Google or Microsoft OAuth client credentials. Use a supported IMAP account for initial testing.

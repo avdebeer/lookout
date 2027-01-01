@@ -4,6 +4,8 @@
 
 A desktop email client for Windows, Linux and macOS based on [Nimbra](https://github.com/nimbra-mail/desktop). This development preview connects messages and drafts to Nextcloud Files, Contacts, Calendar, Tasks, Talk, Deck and optional AI providers.
 
+See the [development roadmap](docs/ROADMAP.md) for current priorities, Thunderbird migration and validation milestones.
+
 ## Try the Nextcloud integration
 
 Create your Spaces under **Settings → Spaces**. Add IMAP, JMAP and POP3 mailboxes under **Settings → Accounts**, then use **Nextcloud accounts & Spaces** there to connect each Nextcloud identity. Open **Nextcloud & AI** on a message or use the layers button in a draft. Enter your HTTPS Nextcloud address and approve the connection in your browser. The optional [Nextcloud companion](nextcloud/lookout) runs inside Nextcloud with your existing session. The desktop connector works independently.
