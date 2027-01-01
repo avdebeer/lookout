@@ -207,10 +207,11 @@ pub(super) enum Tab {
     Filters,
     SmartMailboxes,
     Sidebar,
+    Calendar,
 }
 
 impl Tab {
-    const ALL: [Tab; 16] = [
+    const ALL: [Tab; 17] = [
         Tab::General,
         Tab::Accounts,
         Tab::Appearance,
@@ -227,15 +228,17 @@ impl Tab {
         Tab::Filters,
         Tab::SmartMailboxes,
         Tab::Sidebar,
+        Tab::Calendar,
     ];
 
     /// The order the sections are drawn (and ↑ ↓ and the page keys go) in: Spaces after
     /// Accounts. ⌘1 to ⌘9 go by `ALL`, so they keep the sections they had.
-    const DRAWN: [Tab; 16] = [
+    const DRAWN: [Tab; 17] = [
         Tab::General,
         Tab::Accounts,
         Tab::Spaces,
         Tab::Sidebar,
+        Tab::Calendar,
         Tab::Appearance,
         Tab::Reading,
         Tab::Composing,
@@ -259,6 +262,7 @@ impl Tab {
         match self {
             Tab::General => "settings-tab-general",
             Tab::Accounts => "settings-tab-accounts",
+            Tab::Calendar => "settings-tab-calendar",
             Tab::Sidebar => "settings-sidebar",
             Tab::Appearance => "settings-tab-appearance",
             Tab::Reading => "settings-tab-reading",
@@ -280,6 +284,7 @@ impl Tab {
         match self {
             Tab::General => "zap",
             Tab::Accounts => "users",
+            Tab::Calendar => "calendar",
             Tab::Sidebar => "sidebar",
             Tab::Appearance => "sun",
             Tab::Reading => "mail",
@@ -1929,6 +1934,25 @@ impl Render for SettingsWindow {
             Tab::Appearance if self.on_color_rules() => self.color_rules_page(&t, cx),
             Tab::Appearance => self.appearance(&t, cx),
             Tab::Sidebar => self.sidebar_groups(&t, cx),
+            Tab::Calendar => {
+                let enabled = self.owner.read(cx).sidebar_prefs.auto_calendar;
+                let toggle = self
+                    .toggle_control(&t, "auto-calendar", enabled, cx, move |n| {
+                        n.sidebar_prefs.auto_calendar = !enabled;
+                        crate::sidebar_prefs::save(n.sidebar_prefs);
+                    })
+                    .aria_label("Auto Populate");
+                vec![group(
+                    &t,
+                    Some("Meeting requests"),
+                    vec![row(
+                        &t,
+                        "Auto Populate",
+                        "Show invitations from indexed mail in the global calendar. While the calendar is open, Lookout downloads recent invitation attachments from selected mail accounts. No RSVP or upload is sent. Reopen Calendar after changing this setting.",
+                        toggle,
+                    )],
+                )]
+            }
             Tab::Reading => self.reading(&t, cx),
             Tab::Composing => match self.edited_template(cx) {
                 Some(template) => self.template_page(&t, &template, cx),

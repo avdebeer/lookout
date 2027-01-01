@@ -1000,6 +1000,7 @@ settings-assistants-fact-injection = An email can try to give an assistant instr
 ## Appearance › Sidebar: which mailboxes the sidebar shows.
 
 settings-sidebar = Sidebar
+settings-tab-calendar = Calendar
 settings-sidebar-inbox-stays = With one account, this is the way to your inbox, so it stays.
 settings-sidebar-titles = Keep section titles in view
 settings-sidebar-titles-detail = Those scrolled out of view wait at the top or bottom of the sidebar. Click one to go to its section.

@@ -24,6 +24,8 @@ pub enum Row {
     Subscriptions,
     /// A smart mailbox, by its id.
     Smart(String),
+    LocalFilter(&'static str, String),
+    NewServerTag,
     /// The Space switcher, between the rows and Settings: ← and → move along its Spaces.
     Spaces,
     Settings,
@@ -74,6 +76,11 @@ impl Listed {
 pub struct Sidebar<'a> {
     pub show_mailbox: bool,
     pub show_tags: bool,
+    pub show_categories: bool,
+    pub local_sections: bool,
+    pub local_categories: Vec<String>,
+    pub local_tags: Vec<String>,
+    pub new_server_tag: bool,
     /// The accounts' ids, in the sidebar's order.
     pub accounts: Vec<String>,
     /// The account shown.
@@ -390,13 +397,21 @@ impl Sidebar<'_> {
     pub fn titled(&self, section: &str) -> bool {
         match section {
             "accounts" => self.several(),
-            "split" => (self.demo || !self.split.is_empty()) && !self.every,
+            "split" => {
+                self.show_categories
+                    && (self.demo
+                        || !self.local_categories.is_empty()
+                        || (!self.split.is_empty() && !self.every)
+                        || self.local_sections)
+            }
             "mailbox" => self.show_mailbox,
             "labels" => true,
             "smart" => !self.smart.is_empty(),
             "tags" => {
                 self.show_tags
-                    && (self.proton() || (!self.demo && (self.has_tags() || self.keeps_tags)))
+                    && (self.local_sections
+                        || self.proton()
+                        || (!self.demo && (self.has_tags() || self.keeps_tags)))
             }
             "shared" => !self.demo && !self.shared_groups().is_empty(),
             _ => false,
@@ -1077,7 +1092,10 @@ impl Sidebar<'_> {
         };
         let inbox_kept = holds.is_some() && self.inbox_kept();
         for key in ["split", "mailbox", "smart", "labels", "tags"] {
-            if (key == "mailbox" && !self.show_mailbox) || (key == "tags" && !self.show_tags) {
+            if (key == "split" && !self.show_categories)
+                || (key == "mailbox" && !self.show_mailbox)
+                || (key == "tags" && !self.show_tags)
+            {
                 continue;
             }
             if tree && key == "labels" {
@@ -1085,6 +1103,17 @@ impl Sidebar<'_> {
             }
             if self.titled(key) {
                 rows.push(Row::Section(key));
+            }
+            if self.local_sections && open(key) && matches!(key, "split" | "tags") {
+                let names = if key == "tags" {
+                    &self.local_tags
+                } else {
+                    &self.local_categories
+                };
+                rows.extend(names.iter().map(|name| Row::LocalFilter(key, name.clone())));
+                if key == "tags" && self.new_server_tag {
+                    rows.push(Row::NewServerTag)
+                }
             }
             let of = |(view, kept)| (Row::Mailbox(view), kept);
             let listed: Vec<(Row, bool)> = if key == "smart" {
@@ -1429,6 +1458,11 @@ mod tests {
         Sidebar {
             show_mailbox: true,
             show_tags: true,
+            show_categories: true,
+            local_sections: false,
+            local_categories: vec![],
+            local_tags: vec![],
+            new_server_tag: false,
             accounts: accounts.to_vec(),
             shown: "",
             mailbox,

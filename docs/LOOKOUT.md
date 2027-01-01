@@ -1,10 +1,22 @@
-# Lookout Mail 1.1.4 preview
+# Lookout Mail 2.0.0 preview
 
 [Development roadmap](ROADMAP.md)
 
 ## Function menu and ribbon
 
 Choose **File → Accounts** to manage mail and Nextcloud. File also provides Spaces, labels and settings. **Home** groups message commands, the Nextcloud workspace and AI. **View** controls the layout, search and appearance. **Help** opens commands, shortcuts, diagnostics and app information. Use the arrows to page through commands in a smaller window. The upper chevron collapses the ribbon. Select any tab to expand it.
+
+## Global views
+
+Open a global view from the icons next to the sidebar button in the ribbon. A browser tab connects to Lookout on this device. On narrow windows, open any visible global icon and select the desired view inside the workspace. Expand the window if all global icons are hidden.
+
+**All Accounts** includes accounts across Spaces. Clear it to select individual accounts. The name, server or email address, Space and colour identify each source. These views span Spaces by design. Use the regular Nextcloud workspace for a single Space. Close global tabs when finished, especially on shared computers.
+
+- **Calendar** shows an agenda and day, week, multiweek and month date ranges. The calendar uses the server's returned event components. Recurring series are not fully expanded. **Settings → Calendar → Auto Populate** is off by default. Reopen Calendar after changing it. When enabled, the open, visible Calendar checks every five minutes for up to 50 recent indexed invitations per selected connected mailbox. It reads attachments up to 1 MiB, with an 8 MiB batch threshold per mailbox. It shows a preview without accepting the invitation or writing it into Nextcloud. The mailbox needs an available local index and connection. Open the original email to review meeting details.
+- **Tasks & notes** filters by status and due date. Choose **Manage** in the relevant account to update a task or edit its notes. Calendar and task changes use the server revision. Refresh after editing. Personal events without guests or recurrence offer completion, snooze and reminder controls. Nextcloud client support for displaying alarms varies.
+- **Contacts** reads address books. **Chat** lists Talk rooms and recent previews. **Files** shows the root of each selected account. Use Manage for subfolders. **Favourites** lists starred indexed mail, favourite files and favourite Talk rooms.
+- **Unified search** queries available local mail indexes (up to 200 hits per account), calendars from the previous 30 through the next 365 days, tasks, contacts, Talk room names and latest previews, and file names and paths (up to 100 folders per account). It does not read arbitrary file contents or full chat history. **Suggest keywords** sends only the query to the configured local Ollama endpoint after confirmation, using qwen2.5:1.5b. Suggestions never run automatically. No hosted fallback is used.
+- **Manage** opens the selected account in another tab. Verify its identity before saving. Refresh global results to check for changes or revoked access. Results are held in page memory and are limited to 500 displayed rows.
 
 ## First launch
 
@@ -36,7 +48,7 @@ Use **+** next to **Inbox Categories** to edit the four defaults or add filters 
 
 Select a mailbox to see its account name above **Inbox**. Use the arrow beside Inbox to show or hide standard folders and the folders supplied by the account. Expand a parent folder to see its subfolders. The current folder and its parents stay visible when you collapse a branch. Shortcuts such as Snoozed and Reminders follow the tree. **All inboxes** keeps its combined view. POP3 folders are local.
 
-Ordinary startup uses an empty mailbox until connected. Test fixtures require an explicit developer preview or a test build. Inbox categories filter the current inbox list. Calendar uses invitation metadata, Newsletters uses list or promotion signals, Team matches the account domain and Other holds the remainder. Open a message and choose **Local labels · Manage** to apply or remove a tag. Add, rename or delete tags there. Select a tag in the sidebar to filter the inbox, then select it again to clear the filter. Local labels remain separate from server folders and provider labels.
+Ordinary startup uses an empty mailbox until connected. Test fixtures require an explicit developer preview or a test build. Inbox categories filter the current inbox list. Calendar uses invitation metadata, Newsletters uses list or promotion signals, Team matches the account domain and Other holds the remainder. Open a message and choose **+** beside **Tags** or **File → Labels** to apply or remove a tag. Add, rename or delete tags there. Select a tag in the sidebar to filter the inbox, then select it again to clear the filter. Local labels remain separate from server folders and provider labels.
 
 Windows installations normally use these locations. Paste a folder path into Win + R.
 
@@ -84,7 +96,7 @@ Extract the archive into your configured custom apps directory as `lookout/` and
 ```sh
 set -e
 docker exec nextcloud-aio-nextcloud test ! -e /var/www/html/custom_apps/lookout
-docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-1.1.4.tar.gz
+docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-2.0.0.tar.gz
 docker exec -u www-data nextcloud-aio-nextcloud php occ app:enable lookout
 ```
 

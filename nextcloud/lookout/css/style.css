@@ -44,3 +44,17 @@ body:has(>main#lookout){margin:0;background:#edf1f6}
   padding: .5rem;
 }
 #lo-aiInfo[hidden] { display: none; }
+
+#lookout .lo-accounts label{display:flex;align-items:center;gap:7px;margin:9px 0;padding:5px 7px;overflow-wrap:anywhere}
+#lookout .lo-accounts input{width:16px;flex:none}
+#lookout .lo-row .grow>*{display:block;margin:3px 0}
+#lookout .lo-row .grow small{color:var(--muted)}
+#lookout [class*="lo-tint-"]{border-inline-start:4px solid var(--tint);padding-inline-start:10px}
+.lo-tint-0{--tint:#2460ae}.lo-tint-1{--tint:#aa470b}.lo-tint-2{--tint:#077756}.lo-tint-3{--tint:#984d90}
+.lo-tint-4{--tint:#ab2b48}.lo-tint-5{--tint:#337281}.lo-tint-6{--tint:#835909}.lo-tint-7{--tint:#655aa5}
+
+#lookout .lo-month:not(:empty){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0}
+#lookout .lo-month strong{text-align:center;color:var(--muted);font-size:12px}
+#lookout .lo-month button{display:block;min-width:0;text-align:left;min-height:68px;padding:5px;border-radius:5px;font-size:13px;overflow:hidden}
+#lookout .lo-month .lo-today{box-shadow:inset 0 0 0 2px var(--blue)}
+#lookout .lo-month span{display:block;font-size:11px;font-weight:500;margin-top:3px;padding-inline-start:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

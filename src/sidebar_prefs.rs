@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct SidebarPrefs {
+    pub auto_calendar: bool,
     pub categories: bool,
     pub mailbox: bool,
     pub tags: bool,
@@ -25,6 +26,7 @@ pub struct SidebarPrefs {
 impl Default for SidebarPrefs {
     fn default() -> Self {
         SidebarPrefs {
+            auto_calendar: false,
             categories: true,
             mailbox: true,
             tags: true,

@@ -610,6 +610,18 @@ impl Nimbra {
                     t!("palette-all-inboxes").to_string(),
                     String::new(),
                 ),
+                SidebarRow::LocalFilter(key, name) => {
+                    if *key == "tags" {
+                        ("tag", name.clone(), t!("sidebar-section-tags").to_string())
+                    } else {
+                        (
+                            "funnel",
+                            name.clone(),
+                            t!("sidebar-section-split").to_string(),
+                        )
+                    }
+                }
+                SidebarRow::NewServerTag => continue,
                 SidebarRow::Smart(id) => {
                     let mut all = crate::smart_mailboxes::all().into_iter();
                     let Some(mailbox) = all.find(|m| m.id == *id) else {

@@ -4,6 +4,12 @@ Updated 1 January 2027 · [Preview setup and limitations](LOOKOUT.md)
 
 The **Thunderbird Functionality Summary** proposal supplies the five phases below. They describe the order for completing and testing features. The earlier Phase 2 Nextcloud connector and AI work continues as the preview for phases 3 and 5. Keep the native mail client usable without Nextcloud or AI. Offline users should be able to read downloaded messages, search, draft and queue outgoing mail.
 
+## 2.0.0 preview status
+
+The desktop sidebar now combines local and server tags and uses the same native controls for Inbox Categories. The ribbon launches [global views](LOOKOUT.md#global-views) with account selection. Account-specific editing stays in separate, pinned workspaces.
+
+Open release work includes embedded native groupware tabs, complete recurrence and invitation reconciliation, recoverable calendar Trash, offline groupware edits, deeper content search, enterprise policy enforcement and the exit tests below. Keep publication and release signing separate from producing preview artifacts.
+
 **Current priority** is to verify the Windows preview with two mail accounts and two Nextcloud accounts across separate Spaces. Resolve incoming authentication errors and prove that POP3 messages survive restarts before moving real archives.
 
 ## 1. Core mail and storage — active
@@ -41,7 +47,7 @@ The **Thunderbird Functionality Summary** proposal supplies the five phases belo
 
 ## 4. Enterprise and security — planned
 
-Validate Keycloak sign-in where supported, directory lookup, delegated and shared mailboxes, policy management and central configuration. Audit credential separation, update signing and recovery. Test OpenPGP and S/MIME by provider and document unsupported combinations. POP3 encrypted or signed sending remains outside this preview.
+Keep Keycloak and SSO in web and Nextcloud apps only. Validate directory lookup, delegated and shared mailboxes, policy management and central configuration. Audit credential separation, update signing and recovery. Test OpenPGP and S/MIME by provider and document unsupported combinations. POP3 encrypted or signed sending remains outside this preview.
 
 **Exit test.** Verify delegation and revocation with separate users, reject a prohibited action, recover keys on a clean installation and test signed and encrypted message round trips.
 

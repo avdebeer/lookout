@@ -164,6 +164,270 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       sources: [],
       providers: []
     }
+    // Global tabs are available only from an explicitly opened desktop window.
+    // Per-account operations are handled in a new, pinned session.
+    async function globalView() {
+      const sections = {calendar:'Calendar',tasks:'Tasks & notes',contacts:'Contacts',talk:'Chat',files:'Files',favourites:'Favourites',search:'Unified search'}
+      const accounts = [...ctx.cloud, ...ctx.mail.map(a=>({...a,mail:true}))]
+      const selected = new Set(accounts.map(a=>a.id))
+      const I = window.ICAL
+      const el = (tag, text, cls) => {
+        const e = document.createElement(tag)
+        if (text != null) e.textContent = text
+        if (cls) e.className = cls
+        return e
+      }
+      const name = a => a.name || a.uid || a.email
+      const profile = a => [name(a),a.mail ? a.email : a.uid+'@'+new URL(a.base).host,ctx.spaces.find(s=>s.id===a.space)?.name].filter(Boolean).join(' · ')
+      const tint = a => 'lo-tint-' + accounts.indexOf(a)%8
+      let mode = ctx.global, generation = 0, records = [], failures = []
+      const grid = root.querySelector('.lo-grid')
+      grid.replaceChildren()
+      const aside = el('aside'), page = el('article'), nav = el('nav')
+      grid.append(aside,page)
+      aside.append(nav,el('h3','Accounts'))
+      const filters = el('div',null,'lo-accounts')
+      aside.append(filters)
+      $('user').textContent = 'All Spaces · Global workspace'
+      const title = el('h2'), bar = el('div',null,'lo-line'), list = el('div'), summary = el('p')
+      const input = el('input'), task = el('select'), suggestions = el('div',null,'lo-line')
+      const tools = el('div',null,'lo-line'), actions = el('div',null,'lo-line')
+      input.type='search'
+      input.setAttribute('aria-label','Search')
+      input.maxLength=300
+      input.onkeydown=e=>{if(e.key==='Enter') reload.click()}
+      const reload = button('Refresh',load)
+      const expand = button('Suggest keywords',async()=>{
+        const query = requireValue(input.value.trim(),'Enter a search term.')
+        if (!confirm('Send only these search words to Qwen via Ollama on this computer? No results or messages are sent.')) return
+        const ticket=generation
+        const answer=await api('expand',{query})
+        if(ticket!==generation || query!==input.value.trim())return
+        suggestions.replaceChildren()
+        for(const term of answer.text.split('\n').map(t=>t.replace(/^[-*\d. ]+/,'').trim()).filter(Boolean).slice(0,3)){
+          suggestions.append(button(term.slice(0,80),()=>{input.value=term.slice(0,80);return load()}))
+        }
+      })
+      for(const label of ['All tasks','Open','Due today','Next seven days','Overdue','Not started','Completed']) task.add(new Option(label,label))
+      task.setAttribute('aria-label','Task status')
+      task.onchange=draw
+      input.oninput=()=>{suggestions.replaceChildren();if(mode==='search'){generation++;records=[];list.replaceChildren();summary.textContent='Press Enter to search.'}else draw()}
+      bar.append(input,task,reload,expand)
+      const month=el('div',null,'lo-month')
+      page.append(title,bar,suggestions,tools,actions,summary,month,list)
+      const mailEnabled=()=>['search','favourites'].includes(mode)||(mode==='calendar'&&ctx.autoCalendar)
+      const date = el('input'), period = el('select')
+      date.type='date';date.setAttribute('aria-label','Calendar date')
+      const ymd = d=>dateInput(d).slice(0,10)
+      date.value=ymd(new Date())
+      for(const p of ['Day','Week','Multiweek','Month'])period.add(new Option(p,p))
+      period.value='Month';period.setAttribute('aria-label','View')
+      function interval(){
+        const from=new Date((date.value||ymd(new Date()))+'T00:00:00')
+        if(period.value==='Month')from.setDate(1)
+        if(['Week','Multiweek'].includes(period.value))from.setDate(from.getDate()-from.getDay())
+        const end=new Date(from)
+        if(period.value==='Month')end.setMonth(end.getMonth()+1)
+        else end.setDate(end.getDate()+({Day:1,Week:7,Multiweek:28})[period.value])
+        return [from,end]
+      }
+      function step(n){
+        const [from,end]=interval()
+        if(n===0) date.value=ymd(new Date())
+        else if(n===1) date.value=ymd(end)
+        else {from.setDate(from.getDate()-1); date.value=ymd(from)}
+        return load()
+      }
+      tools.append(button('Previous',()=>step(-1)),button('Today',()=>step(0)),button('Next',()=>step(1)),date,period)
+      date.onchange=period.onchange=()=>reload.click()
+      const source = (a,tab)=>async()=>{
+        await api('open-account',{id:a.id,tab})
+        return 'Opened '+name(a)+' · '+sections[tab]
+      }
+      function choices(){
+        filters.replaceChildren();actions.replaceChildren()
+        const eligible=accounts.filter(a=>!a.mail || mailEnabled())
+        const add=(a)=>{
+          const label=el('label',null,a?tint(a):''),box=el('input')
+          box.type='checkbox';box.checked=a?selected.has(a.id):eligible.every(b=>selected.has(b.id))
+          box.indeterminate=!a&&!box.checked&&eligible.some(b=>selected.has(b.id))
+          box.onchange=()=>{for(const p of a?[a]:eligible)box.checked?selected.add(p.id):selected.delete(p.id);choices();load()}
+          label.append(box,el('span',a?profile(a):'All Accounts'));filters.append(label)
+        }
+        if(eligible.length)add(null)
+        else filters.append(el('p','Add an account in Settings → Accounts.'))
+        for(const a of eligible){
+          add(a)
+          if(!a.mail && selected.has(a.id) && !['search','favourites'].includes(mode)){
+            const b=button('Manage · '+name(a),source(a,mode));b.title=profile(a);actions.append(b)
+          }
+        }
+      }
+      function show(k){
+        mode=k;title.textContent=sections[k];document.title=sections[k]+' · Lookout Mail'
+        for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===sections[k]))
+        input.value='';input.placeholder=k==='search'?'Search mail and Nextcloud':'Filter this view'
+        task.hidden=k!=='tasks';tools.hidden=k!=='calendar';expand.hidden=k!=='search'
+        reload.textContent=k==='search'?'Search':'Refresh';suggestions.replaceChildren()
+        choices();return load()
+      }
+      for(const [k,v] of Object.entries(sections)) nav.append(button(v,()=>show(k)))
+      const tags=(node,key)=>Array.from(node.getElementsByTagNameNS('*',key))
+      const txt=(node,key)=>tags(node,key)[0]?.textContent||''
+      const read=(a,path,method='GET',query='')=>local('global-read',new Blob([query]),{'X-Account':a.id,'X-Path':path,'X-Method':method})
+      async function dav(a,path,query,method='PROPFIND'){
+        const body=await (await read(a,path,method,query)).text()
+        const doc=new DOMParser().parseFromString(body,'application/xml')
+        requireValue(!doc.querySelector('parsererror'),'Invalid DAV response')
+        const rows=[]
+        for(const node of tags(doc,'response')){
+          const href=new URL(txt(node,'href'),new URL(path,a.base))
+          if(!href.href.startsWith(a.base+path)||href.search||href.hash)continue
+          for(const prop of tags(node,'propstat')){
+            if(!/^HTTP\/\S+ 2\d\d(?: |$)/.test(txt(prop,'status')))continue
+            rows.push({node:prop,path:href.href.slice(a.base.length),name:txt(prop,'displayname')||decodeURIComponent(href.pathname.split('/').filter(Boolean).pop())})
+          }
+        }
+        return rows
+      }
+      const properties='<d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns"><d:prop><d:displayname/><d:resourcetype/><oc:favorite/></d:prop></d:propfind>'
+      const instant=d=>I.Time.fromJSDate(d,true).toICALString()
+      const prop=(c,key)=>String(c.getFirstPropertyValue(key)||'')
+      async function collect(a,k,q,ticket){
+        const push=r=>{if(ticket===generation)records.push({...r,a,k})}
+        if(a.mail){
+          if(k==='calendar'){
+            const [from,end]=interval()
+            const result=await api('mail-calendar',{id:a.id})
+            for(const event of result.events){
+              const when=new Date(event.start)
+              if(when>=from&&when<end)push({...event,when,detail:[when.toLocaleString(),event.cancelled?'Cancelled':'Invitation',event.detail].join(' · ')})
+            }
+            if(result.skipped)throw Error(result.skipped+' invitations unavailable or over size limit')
+            return
+          }
+          const hits=await api('local-search',{id:a.id,query:k==='favourites'?'is:starred':q})
+          for(const h of hits) if(k!=='favourites'||h.star)push(h)
+          return
+        }
+        if(k==='talk'){
+          const out=await (await read(a,'ocs/v2.php/apps/spreed/api/v4/room?format=json')).json()
+          requireValue(out.ocs?.meta?.status==='ok','Talk unavailable')
+          for(const r of out.ocs.data)push({name:r.displayName||r.token,detail:r.lastMessage?.message||'',link:new URL('index.php/call/'+enc(r.token),a.base).href,star:r.isFavorite})
+          return
+        }
+        if(k==='files'){
+          const home='remote.php/dav/files/'+enc(a.uid)+'/',todo=[home],seen=new Set()
+          while(todo.length && ticket===generation){
+            const path=todo.shift()
+            if(seen.has(path))continue
+            if(seen.size>=100)throw Error('100-folder browsing limit reached')
+            seen.add(path)
+            for(const f of await dav(a,path,properties)){
+              if(f.path===path)continue
+              const dir=!!tags(f.node,'collection').length
+              const rel=decodeURIComponent(f.path.slice(home.length))
+              if(dir && f.path.endsWith('/') && mode!=='files')todo.push(f.path)
+              push({name:f.name,detail:rel,star:txt(f.node,'favorite')==='1',link:new URL('index.php/apps/files/?dir='+enc('/'+(dir?rel:rel.slice(0,rel.lastIndexOf('/')+1))),a.base).href})
+            }
+          }
+          return
+        }
+        const contact=k==='contacts',todo=k==='tasks',kind=todo?'VTODO':'VEVENT'
+        const home='remote.php/dav/'+(contact?'addressbooks/users/':'calendars/')+enc(a.uid)+'/'
+        const [from,end]=mode==='calendar'?interval():[new Date(Date.now()-30*86400000),new Date(Date.now()+365*86400000)]
+        const range=todo?'':'<c:time-range start="'+instant(from)+'" end="'+instant(end)+'"/>'
+        const report=contact?'<a:addressbook-query xmlns:d="DAV:" xmlns:a="urn:ietf:params:xml:ns:carddav"><d:prop><a:address-data/></d:prop><a:filter/></a:addressbook-query>':
+          '<c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><c:calendar-data/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="'+kind+'">'+range+'</c:comp-filter></c:comp-filter></c:filter></c:calendar-query>'
+        for(const book of await dav(a,home,properties)){
+          if(ticket!==generation)return
+          if(!tags(book.node,contact?'addressbook':'calendar').length)continue
+          for(const r of await dav(a,book.path,report,'REPORT')){
+            const doc=new I.Component(I.parse(txt(r.node,contact?'address-data':'calendar-data')))
+            if(contact){
+              push({name:prop(doc,'fn'),detail:[book.name,...['email','tel','org','categories'].flatMap(x=>doc.getAllProperties(x).map(v=>v.getValues().join(', ')))].join(' · ')})
+              continue
+            }
+            for(const c of doc.getAllSubcomponents(kind.toLowerCase())){
+              const when=c.getFirstPropertyValue(todo?'due':'dtstart')?.toJSDate()
+              const state=prop(c,'x-lookout-completed')==='yes'?'COMPLETED':prop(c,'status')
+              push({name:prop(c,'summary'),when,state,detail:[when?.toLocaleString(),book.name,state,prop(c,'location'),prop(c,'description')].filter(Boolean).join(' · ')})
+            }
+          }
+        }
+      }
+      function draw(){
+        list.replaceChildren()
+        const q=input.value.trim().toLowerCase()
+        const today=ymd(new Date()), next=new Date();next.setDate(next.getDate()+7)
+        const visible=records.filter(r=>{
+          if(mode==='favourites'&&!r.star)return false
+          if(mode==='tasks'){
+            const d=r.when&&ymd(r.when),done=r.state==='COMPLETED'
+            if(!({'All tasks':true,Open:!done,'Due today':!done&&d===today,'Next seven days':!done&&d>=today&&d<ymd(next),Overdue:!done&&d<today,'Not started':!r.state||r.state==='NEEDS-ACTION',Completed:done})[task.value])return false
+          }
+          return (mode==='search'&&r.a.mail)||[r.name,r.detail].join(' ').toLowerCase().includes(q)
+        }).sort((a,b)=>(a.when||Infinity)-(b.when||Infinity)||a.name.localeCompare(b.name))
+        summary.textContent=visible.length+' items'+(failures.length?' · Incomplete results. '+failures.join(' · '):'')
+        month.replaceChildren()
+        if(mode==='calendar' && period.value!=='Day'){
+          const [start,end]=interval()
+          for(const day of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])month.append(el('strong',day))
+          for(let i=0;i<start.getDay();i++)month.append(el('div'))
+          const byDay=new Map()
+          for(const r of visible)if(r.when){
+            const key=ymd(r.when)
+            if(!byDay.has(key))byDay.set(key,[])
+            byDay.get(key).push(r)
+          }
+          for(const d=new Date(start);d<end;d.setDate(d.getDate()+1)){
+            const key=ymd(d)
+            const cell=button(String(d.getDate()),()=>{date.value=key;period.value='Day';return load()})
+            cell.setAttribute('aria-label',d.toLocaleDateString())
+            if(key===today)cell.classList.add('lo-today')
+            const entries=byDay.get(key)||[]
+            for(const r of entries.slice(0,3))cell.append(el('span',r.name,tint(r.a)))
+            if(entries.length>3)cell.append(el('small','+'+(entries.length-3)))
+            month.append(cell)
+          }
+        }
+        for(const r of visible.slice(0,500)){
+          const item=el('div',null,'lo-row '+tint(r.a)), info=el('div',null,'grow')
+          info.append(el('small',profile(r.a)+' · '+(r.a.mail?'Mail':sections[r.k])),el('strong',r.name||'(Untitled)'),el('span',r.detail))
+          item.append(info)
+          if(r.link && (r.a.mail?r.link.startsWith('lookout-mail:'):r.link.startsWith(r.a.base))){
+            const link=el('a',r.k==='files'?'Show folder':'Open')
+            link.href=r.link;link.target='_blank';link.rel='noopener noreferrer';item.append(link)
+          }
+          if(!r.a.mail)item.append(button('Manage',source(r.a,r.k)))
+          list.append(item)
+        }
+        if(visible.length>500)list.append(el('p','Showing 500 items. Narrow the filter.'))
+      }
+      async function load(){
+        const ticket=++generation
+        records=[];failures=[];month.replaceChildren();list.replaceChildren();summary.textContent=''
+        const q=input.value.trim()
+        if(mode==='search'&&!q){status('Search local mail indexes, contacts, events, tasks, file names and recent Talk previews. Up to 200 mail results per account and 100 folders per server.');return}
+        status('Refreshing selected accounts…')
+        for(const a of accounts){
+          if(!selected.has(a.id))continue
+          const kinds=a.mail?(mailEnabled()?[mode]:[]):mode==='search'?['contacts','calendar','tasks','talk','files']:mode==='favourites'?['talk','files']:[mode]
+          for(const k of kinds){
+            if(ticket!==generation)return
+            try{await collect(a,k,q,ticket)}catch(e){if(ticket===generation)failures.push(name(a)+' / '+sections[k]+' · '+e.message)}
+          }
+        }
+        if(ticket!==generation)return
+        draw()
+        status('Choose Manage to edit in one account. '+(mode==='files'?'Showing the top level. Open a folder to browse in Nextcloud.':'Refresh to check for changes.'))
+      }
+      await show(mode)
+      if(ctx.autoCalendar)setInterval(()=>{
+        if(!document.hidden && mode==='calendar' && !$('status').textContent.startsWith('Refreshing')) load()
+      },300000)
+    }
+    if(native && ctx.global)return globalView()
     let uid, base, rootPath
 
     function session(s) {
@@ -285,7 +549,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       }
     }
     for (const id in tabs) $('tab-' + id).onclick = () => tab(id)
-    tab(ctx.manage?'manage':'files')
+    tab(ctx.manage?'manage':ctx.tab||'files')
     for (const [key, v] of Object.entries({
         subject: ctx.subject,
         sender: ctx.from,
@@ -381,9 +645,14 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       })
       const doc = new DOMParser().parseFromString(await response.text(), 'application/xml')
       requireValue(!doc.querySelector('parsererror'), 'Malformed DAV response')
-      return all(doc, 'response').map(node => {
+      return all(doc, 'response').filter(node=>{
+        for(const block of all(node,'propstat')){
+          if(!/^HTTP\/\S+ 2\d\d(?: |$)/.test(text(block,'status')))block.remove()
+        }
+        return all(node,'propstat').length && text(node,'href')
+      }).map(node => {
         const href = new URL(text(node, 'href'), new URL(path, base))
-        requireValue(href.href.startsWith(base + 'remote.php/dav/'), 'Unexpected DAV resource')
+        requireValue(href.href.startsWith(base + path) && !href.hash && !href.search, 'Unexpected DAV resource')
         return {
           node,
           path: href.href.slice(base.length),
@@ -408,9 +677,10 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       let p = clean(val('folder'));
       set('folder', p);
       set('item', p)
-      const rows = await xml(files(p).replace(/\/?$/, '/'), props)
       clear('filesList')
-      for (const f of rows.slice(1)) {
+      const parent=files(p).replace(/\/?$/, '/')
+      const rows=(await xml(parent,props)).filter(f=>f.path!==parent&&!f.path.slice(parent.length).replace(/\/$/,'').includes('/'))
+      for (const f of rows) {
         let n = decodeURIComponent(f.path.split('/').filter(Boolean).pop()),
           path = child(p, n)
         row('filesList', (f.dir ? 'Folder · ' : '') + n, button(f.dir ? 'Open' : 'Select', async () => {
@@ -422,7 +692,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
           return path
         }))
       }
-      return Math.max(0, rows.length - 1) + ' items · ' + p
+      return rows.length + ' items · ' + p
     }
     on('browse', browse);
     on('up', () => {
@@ -710,6 +980,12 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
             await put(r.path, copy, 'text/calendar', r.etag);
             return calendar(task)
           }
+          if (task) item.append(button('Edit notes',()=>{
+            const note=prompt('Task notes',prop(c,'description'))
+            if(note===null)return 'Cancelled.'
+            if(c.hasProperty('attendee')&&!confirm('Assigned task. Changes may be sent to participants. Save?'))return 'Cancelled.'
+            return update(p=>p.updatePropertyWithValue('description',note))
+          }))
           if (task) item.append(button(done ? 'Reopen' : 'Complete', () => update(p => {
             p.updatePropertyWithValue('status', done ? 'NEEDS-ACTION' : 'COMPLETED');
             p.updatePropertyWithValue('percent-complete', done ? 0 : 100)
@@ -717,6 +993,23 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
             else p.updatePropertyWithValue('completed', stamp(new Date()))
           })))
           else {
+            if (!c.hasProperty('attendee') && !c.hasProperty('organizer') && !c.hasProperty('rrule') && container.getAllSubcomponents('vevent').length===1) {
+              const finished=prop(c,'x-lookout-completed')==='yes'
+              item.append(button(finished?'Reopen':'Complete',()=>update(p=>p.updatePropertyWithValue('x-lookout-completed',finished?'no':'yes'))))
+              const alarm=(minutes,snooze)=>update(p=>{
+                const a=new I.Component('valarm')
+                a.addPropertyWithValue('action','DISPLAY')
+                a.addPropertyWithValue('description',prop(c,'summary')||'Reminder')
+                a.addPropertyWithValue('trigger',snooze?stamp(new Date(Date.now()+minutes*60000)):I.Duration.fromSeconds(-minutes*60))
+                p.addSubcomponent(a)
+              })
+              item.append(button('Snooze 15 min',()=>alarm(15,true)),button('Add reminder',()=>{
+                const minutes=prompt('Minutes before the event','30')
+                if(minutes===null)return 'Cancelled.'
+                requireValue(/^\d{1,5}$/.test(minutes),'Enter minutes as a whole number.')
+                return alarm(Number(minutes),false)
+              }))
+            }
             const mine = p => p.getAllProperties('attendee').find(a => String(a.getFirstValue()).toLowerCase() === 'mailto:' + myEmail.toLowerCase())
             if (myEmail && mine(c))
               for (let [label, answer] of [
@@ -1052,6 +1345,14 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         tab('tasks')
       }))
     })
+    if(ctx.pin){
+      $('context').hidden=true
+      $('profiles').hidden=true
+      if(!uid){status('Account disconnected. Reconnect it in Settings → Accounts.',true);return}
+      const control={calendar:'syncCal',tasks:'syncTasks',files:'browse',contacts:'syncContacts',talk:'rooms'}[ctx.tab]
+      if(control)$(control).click()
+      return
+    }
     status(ctx.oversize ? 'Large attachment selected. Upload a file and create a link, or keep the originals. Nothing has been uploaded.' : ctx.draft ? 'Choose a file, link or recipient to return to your draft.' : 'Review message details before sharing. Nothing is sent automatically.')
   }
   const boot = () => launch().catch(e => {

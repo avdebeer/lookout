@@ -420,7 +420,15 @@ impl Nimbra {
     /// What the sidebar shows now, for the keyboard.
     pub(super) fn sidebar_now(&self) -> keyboard::Sidebar<'_> {
         let every = self.every_mode();
+        let (local_categories, local_tags) = self.local_sidebar_names();
         keyboard::Sidebar {
+            local_sections: !self.is_demo(),
+            show_categories: self.sidebar_prefs.categories,
+            local_categories,
+            local_tags,
+            new_server_tag: !every
+                && self.connection.is_some()
+                && (self.keeps_tags(&self.account_id) || keyboard::on_bridge(&self.labels)),
             show_mailbox: self.sidebar_prefs.mailbox,
             show_tags: self.sidebar_prefs.tags,
             // The Space shown's: its rows, and ⌘1 to ⌘9.
@@ -776,6 +784,25 @@ impl Nimbra {
             SidebarRow::AllInboxes => self.select_mailbox(View::ALL_INBOXES, cx),
             SidebarRow::Mailbox(view) => self.select_mailbox(view, cx),
             SidebarRow::Subscriptions => self.show_subscriptions(cx),
+            SidebarRow::LocalFilter(section, name) => {
+                let filter = local_filter(section, &name);
+                let next = (self.lookout_filter.as_ref() != Some(&filter)).then_some(filter);
+                self.go_to(View::Inbox, cx);
+                self.lookout_filter = next;
+                self.list_changed(cx);
+                cx.notify();
+            }
+            SidebarRow::NewServerTag => {
+                if self.sidebar_now().proton() {
+                    self.open_label_sheet_in(
+                        LabelSheet::New { apply: false },
+                        Some(keyboard::Proton::Labels.holder().to_string()),
+                        cx,
+                    )
+                } else {
+                    self.open_new_tag(cx)
+                }
+            }
             SidebarRow::Smart(id) => self.open_smart(&id, cx),
             SidebarRow::Account(id) => self.show_account(id, cx),
             SidebarRow::Spaces => self.open_band_item(cx),
@@ -2054,6 +2081,66 @@ impl Nimbra {
                 self.fold_row("smart", open, 2000 + at, row.into_any_element())
             })
             .collect();
+        let local_rows = |section: &'static str, names: &[String], cx: &mut Context<Self>| {
+            let tags = section == "tags";
+            let mut rows = Vec::new();
+            for (i, name) in names.iter().enumerate() {
+                let of = SidebarRow::LocalFilter(section, name.clone());
+                let same_name = if tags {
+                    bar.label_names
+                        .iter()
+                        .zip(&bar.label_tags)
+                        .any(|(n, tag)| *tag && n.eq_ignore_ascii_case(name))
+                } else {
+                    bar.split
+                        .iter()
+                        .any(|v| self.title(*v).eq_ignore_ascii_case(name))
+                };
+                let label = if same_name {
+                    format!("{name} (local)")
+                } else {
+                    name.clone()
+                };
+                let active = self.lookout_filter.as_ref() == Some(&local_filter(section, name));
+                let row = nav(
+                    t,
+                    if tags { "tag" } else { "funnel" },
+                    &label,
+                    None,
+                    active,
+                    None,
+                )
+                .id((if tags { "local-tag" } else { "local-category" }, i))
+                .map(|d| tree_item(d, label, 2, active, None))
+                .map(|d| self.keyed_row(d, &cursor, &of))
+                .press(t);
+                let row = self
+                    .cursor_on(row, t, &cursor, of.clone(), active, NAV_RADIUS)
+                    .on_click(cx.listener(move |this, _, _, cx| this.go_to_row(of.clone(), cx)));
+                rows.extend(self.fold_row(section, false, 4000 + i, row.into_any_element()));
+            }
+            rows
+        };
+        let categories = local_rows("split", &bar.local_categories, cx);
+        let mut local_tags = local_rows("tags", &bar.local_tags, cx);
+        if bar.new_server_tag {
+            let of = SidebarRow::NewServerTag;
+            let title = if bar.proton() {
+                "New server label"
+            } else {
+                "New server tag"
+            };
+            let row = nav(t, "plus", title, None, false, None)
+                .id("new-tag-sidebar")
+                .map(|d| tree_item(d, title, 2, false, None))
+                .map(|d| self.keyed_row(d, &cursor, &of))
+                .press(t)
+                .on_click(
+                    cx.listener(|this, _, _, cx| this.go_to_row(SidebarRow::NewServerTag, cx)),
+                );
+            let row = self.cursor_on(row, t, &cursor, of, false, NAV_RADIUS);
+            local_tags.extend(self.fold_row("tags", false, 3900, row.into_any_element()));
+        }
         let account_tree = bar.account_tree();
         let heading: SharedString = self
             .account_ref(&self.account_id)
@@ -2561,8 +2648,27 @@ impl Nimbra {
                 .children(accounts_toggle)
                 .children(account_rows)
             })
-            .when(split_titled, |d| d.child(split_toggle))
-            .children(split_rows)
+            .when(split_titled, |d| {
+                d.child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .child(split_toggle.flex_1())
+                        .when(!demo, |d| {
+                            d.child(self.new_label_button(
+                                t,
+                                "manage-categories",
+                                "Add or manage inbox categories".into(),
+                                |this, cx| this.manage_lookout("categories", cx),
+                                cx,
+                            ))
+                        }),
+                )
+                .children(categories)
+            })
+            .when(bar.show_categories, |d| {
+                d.children(split_rows).children(split_hidden)
+            })
             .when(demo, |d| {
                 d.children(demo_row(
                     910,
@@ -2597,8 +2703,6 @@ impl Nimbra {
                     None,
                 ))
             })
-            .children(split_hidden)
-            .when(!demo, |d| d.child(self.lookout_sidebar(t, cx)))
             // The first smart mailbox is made here; then they have a section, with its own +.
             .when(bar.show_mailbox, |d| {
                 d.child(
@@ -2674,35 +2778,16 @@ impl Nimbra {
             // Proton Mail Bridge's labels: a section of their own, under its folders.
             .when_some(tags_toggle, |d, toggle| {
                 let flat = tag_lines.iter().all(|(row, ..)| row.label.depth == 0);
-                d.child(div().flex().items_center().child(toggle.flex_1()).when(
-                    self.connection.is_some(),
-                    |d| {
-                        d.child(if proton {
-                            self.new_label_button(
-                                t,
-                                "new-proton-label-sidebar",
-                                t!("sidebar-new-label"),
-                                |this, cx| {
-                                    let labels = keyboard::Proton::Labels.holder().to_string();
-                                    this.open_label_sheet_in(
-                                        LabelSheet::New { apply: false },
-                                        Some(labels),
-                                        cx,
-                                    )
-                                },
-                                cx,
-                            )
-                        } else {
-                            self.new_label_button(
-                                t,
-                                "new-tag-sidebar",
-                                t!("sidebar-new-tag"),
-                                Self::open_new_tag,
-                                cx,
-                            )
-                        })
-                    },
+                d.child(div().flex().items_center().child(toggle.flex_1()).child(
+                    self.new_label_button(
+                        t,
+                        "manage-local-tags",
+                        "Add or manage local tags".into(),
+                        |this, cx| this.manage_lookout("labels", cx),
+                        cx,
+                    ),
                 ))
+                .children(local_tags)
                 .children(tag_lines.into_iter().filter_map(|line| {
                     self.label_in_view(t, line, flat, false, &cursor, "tags", 2, cx)
                 }))
@@ -3608,6 +3693,14 @@ fn draggable(
 /// page's, which no mailbox or label can have.
 fn row_key(row: Listed) -> usize {
     row.view().map_or(usize::MAX, view_key)
+}
+
+fn local_filter(section: &str, name: &str) -> String {
+    if section == "tags" {
+        format!("label:{name}")
+    } else {
+        format!("category:{name}")
+    }
 }
 
 pub(super) fn view_key_for_section(key: &str) -> usize {

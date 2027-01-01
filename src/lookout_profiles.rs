@@ -138,103 +138,17 @@ impl Nimbra {
             })
         })
     }
-    pub(in crate::app) fn lookout_sidebar(&self, t: &Theme, cx: &mut Context<Self>) -> AnyElement {
-        let mut group = div()
-            .flex()
-            .flex_col()
-            .gap(dp(2.))
-            .px(dp(8.))
-            .py(dp(5.))
-            .text_size(dp(13.))
-            .text_color(t.text2);
-        let mut names = Vec::new();
-        for (key, title, visible) in [
+    pub(in crate::app) fn local_sidebar_names(&self) -> (Vec<String>, Vec<String>) {
+        if self.is_demo() {
+            return Default::default();
+        }
+        data(|d| {
             (
-                "lookout-categories",
-                "Inbox Categories",
-                self.sidebar_prefs.categories,
-            ),
-            ("lookout-tags", "Tags", self.sidebar_prefs.tags),
-        ] {
-            if !visible {
-                continue;
-            }
-            let open = !self.settings.collapsed.iter().any(|s| s == key);
-            names.push((
-                format!("{} {title}", if open { "▾" } else { "▸" }),
-                None,
-                key,
-            ));
-            if !open {
-                continue;
-            }
-            if key == "lookout-categories" {
-                for name in data(|d| {
-                    d.categories
-                        .iter()
-                        .map(|r| r.name.clone())
-                        .collect::<Vec<_>>()
-                })
-                .unwrap_or_default()
-                {
-                    names.push((name.clone(), Some(format!("category:{name}")), key));
-                }
-            } else {
-                for name in data(|d| d.labels.clone()).unwrap_or_default() {
-                    names.push((name.clone(), Some(format!("label:{name}")), key));
-                }
-            }
-        }
-        for (i, (name, filter, key)) in names.into_iter().enumerate() {
-            let active = filter.is_some() && self.lookout_filter == filter;
-            let manager = filter.is_none() && key == "lookout-categories";
-            let row = div()
-                .flex_1()
-                .id(("lookout-row", i))
-                .role(gpui::Role::Button)
-                .aria_label(SharedString::from(name.clone()))
-                .cursor_pointer()
-                .rounded(dp(5.))
-                .px(dp(8.))
-                .py(dp(4.))
-                .when(active, |d| d.bg(t.hover))
-                .hover(|d| d.bg(t.hover))
-                .child(if active { format!("✓ {name}") } else { name })
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    if filter.is_none() {
-                        this.toggle_fold(key, cx);
-                        return;
-                    }
-                    let next = filter
-                        .clone()
-                        .filter(|k| Some(k) != this.lookout_filter.as_ref());
-                    this.go_to(View::Inbox, cx);
-                    this.lookout_filter = next;
-                    this.list_changed(cx);
-                    cx.notify()
-                }));
-            let line = div().flex().items_center().child(row);
-            group = group.child(if manager {
-                line.child(
-                    div()
-                        .id("manage-categories")
-                        .role(gpui::Role::Button)
-                        .aria_label("Add or manage inbox categories")
-                        .cursor_pointer()
-                        .rounded(dp(5.))
-                        .px(dp(8.))
-                        .py(dp(4.))
-                        .hover(|d| d.bg(t.hover))
-                        .child("+")
-                        .on_click(
-                            cx.listener(|this, _, _, cx| this.manage_lookout("categories", cx)),
-                        ),
-                )
-            } else {
-                line
-            });
-        }
-        group.into_any_element()
+                d.categories.iter().map(|r| r.name.clone()).collect(),
+                d.labels.clone(),
+            )
+        })
+        .unwrap_or_default()
     }
 }
 impl WindowData {
@@ -259,7 +173,7 @@ impl WindowData {
             return data(|d| json!({"categories":d.categories}));
         }
         data(
-            |d| json!({"profiles":d.profiles.iter().filter(|p|!self.management() && p.space==self.space()).collect::<Vec<_>>(),"labels":d.labels,"assigned":d.assignments.get(self.meta["thread"].as_str().unwrap_or(""))}),
+            |d| json!({"profiles":d.profiles.iter().filter(|p|!self.management() && p.space==self.space() && self.meta["pin"].as_str().is_none_or(|id|id==p.id)).collect::<Vec<_>>(),"labels":d.labels,"assigned":d.assignments.get(self.meta["thread"].as_str().unwrap_or(""))}),
         )
     }
     fn bind(&mut self, id: &str) -> Result<V> {
@@ -270,23 +184,10 @@ impl WindowData {
             "Account belongs to another Space"
         );
         ensure!(
-            id.starts_with("c10d") && id.len() == 16 && mail::is_account_id(id),
-            "Invalid profile"
+            self.meta["pin"].as_str().is_none_or(|pin| pin == id),
+            "Wrong account"
         );
-        let secret = crate::servers::stored_password(id)?.context("Reconnect this account")?;
-        let v: V = serde_json::from_str(&secret)?;
-        ensure!(
-            v["base"] == p.base && v["uid"] == p.uid,
-            "Reconnect this account"
-        );
-        let base = crate::nextcloud::server(&p.base).context("Invalid server")?;
-        self.bound = Some(Session {
-            base,
-            uid: p.uid.clone(),
-            auth: field(&v, "auth")?.into(),
-            id: p.id.clone(),
-            space: p.space,
-        });
+        self.bound = Some(profile_session(&p)?);
         Ok(json!({"base":p.base,"uid":p.uid,"id":p.id}))
     }
     fn label_update(&self, v: V) -> Result<Reply> {
@@ -343,4 +244,26 @@ impl WindowData {
         let _ = self.tx.unbounded_send(("refresh".into(), vec![], tx));
         ok(self.profiles()?)
     }
+}
+
+fn profile_session(p: &Profile) -> Result<Session> {
+    let id = p.id.as_str();
+    ensure!(
+        id.starts_with("c10d") && id.len() == 16 && mail::is_account_id(id),
+        "Invalid profile"
+    );
+    let secret = crate::servers::stored_password(id)?.context("Reconnect this account")?;
+    let v: V = serde_json::from_str(&secret)?;
+    ensure!(
+        v["base"] == p.base && v["uid"] == p.uid,
+        "Reconnect this account"
+    );
+    let base = crate::nextcloud::server(&p.base).context("Invalid server")?;
+    Ok(Session {
+        base,
+        uid: p.uid.clone(),
+        auth: field(&v, "auth")?.into(),
+        id: p.id.clone(),
+        space: p.space.clone(),
+    })
 }

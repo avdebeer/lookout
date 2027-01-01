@@ -380,3 +380,55 @@ fn account_name_heads_the_folder_tree_and_keeps_the_address() {
     assert_eq!(item(&tree, "Business").level(), Some(1));
     assert_eq!(item(&tree, &t!("app-view-inbox")).level(), Some(2));
 }
+
+#[test]
+fn native_categories_and_tags_share_one_dropdown_each() {
+    let mut app = gpui::TestAppContext::single();
+    let (_one, nimbra, cx) = launched_accessible(&mut app);
+    cx.simulate_resize(gpui::size(px(1280.), px(1800.)));
+    redraw(cx);
+    let tags = t!("sidebar-section-tags");
+    let categories = t!("sidebar-section-split");
+    let tree = A11yTree::of(cx);
+    for title in [&tags, &categories] {
+        assert_eq!(
+            tree.with_role("TreeItem")
+                .iter()
+                .filter(|n| n.label() == Some(title.as_ref()))
+                .count(),
+            1,
+            "{}",
+            tree.dump()
+        );
+        assert_eq!(item(&tree, title).expanded(), Some(true));
+    }
+    assert!(tree.by_element_id("manage-categories").is_some());
+    assert!(tree.by_element_id("manage-local-tags").is_some());
+    assert_eq!(item(&tree, "Personal").level(), Some(2));
+    press(cx, &item(&tree, &tags));
+    past_the_fold(cx);
+    let tree = A11yTree::of(cx);
+    assert_eq!(item(&tree, &tags).expanded(), Some(false));
+    assert!(tree.find("TreeItem", "Personal").is_none());
+    assert_eq!(item(&tree, "Team").level(), Some(2));
+    press(cx, &item(&tree, &tags));
+    past_the_fold(cx);
+    let tree = A11yTree::of(cx);
+    press(cx, &item(&tree, "Personal"));
+    redraw(cx);
+    assert_eq!(
+        nimbra
+            .read_with(cx, |n, _| n.lookout_filter.clone())
+            .as_deref(),
+        Some("label:Personal")
+    );
+    let tree = A11yTree::of(cx);
+    press(cx, &item(&tree, "Team"));
+    redraw(cx);
+    assert_eq!(
+        nimbra
+            .read_with(cx, |n, _| n.lookout_filter.clone())
+            .as_deref(),
+        Some("category:Team")
+    );
+}

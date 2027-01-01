@@ -12,7 +12,7 @@ registry={'profiles':profiles,'labels':['Personal','Business','Meeting','Account
 mode=None
 rules=[]
 def dav(rows):
- return '<d:multistatus xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav" xmlns:a="urn:ietf:params:xml:ns:carddav">'+''.join('<d:response><d:href>/group/remote.php/dav/'+p+'</d:href><d:propstat><d:prop><d:getetag>"v1"</d:getetag>'+s+'</d:prop></d:propstat></d:response>' for p,s in rows)+'</d:multistatus>'
+ return '<d:multistatus xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav" xmlns:a="urn:ietf:params:xml:ns:carddav">'+''.join('<d:response><d:href>/group/remote.php/dav/'+p+'</d:href><d:propstat><d:prop><d:getetag>"v1"</d:getetag>'+s+'</d:prop><d:status>HTTP/1.1 '+('403 Forbidden' if p.endswith('/hidden') else '200 OK')+'</d:status></d:propstat></d:response>' for p,s in rows)+'</d:multistatus>'
 def route(r):
  q=r.request
  u=q.url.split('?')[0]
@@ -26,6 +26,12 @@ def route(r):
   assert q.headers['x-lookout']=='example'
   path=q.headers.get('x-path',f);method=q.headers.get('x-method',q.method)
  calls.append((method,path,data,q.headers))
+ if path=='context' and mode=='global':
+  return r.fulfill(json={'global':'calendar','autoCalendar':True,'mail':[{'name':'Archive','id':'mail1','email':'ada@home.test','space':'home'}],'cloud':profiles,'spaces':[{'id':'work','name':'Work'},{'id':'home','name':'Home'}]})
+ if path=='mail-calendar':return r.fulfill(json={'events':[],'skipped':0})
+ if path=='open-account':return r.fulfill(json=True)
+ if path=='local-search':return r.fulfill(json=[{'name':'Invoice','star':True,'detail':'Local hit'}])
+ if path=='expand':return r.fulfill(json={'text':'Bill\nStatement'})
  if path=='context' and mode=='categories':
   return r.fulfill(json={'manage':mode,'registry':{'categories':rules}})
  if path=='categories':
@@ -47,10 +53,20 @@ def route(r):
  if path=='source':return r.fulfill(body=b'example bytes')
  if path=='ai':return r.fulfill(json={'text':'Summarised locally'})
  if path=='billing':return r.fulfill(json={'id':44,'email':'ada@example.org'})
+ if mode=='global' and method in ['PROPFIND','REPORT']:
+  who={'one':'me','two':'bob'}[q.headers['x-account']]
+  assert '/'+who+'/' in path
+  if 'calendars/' in path:
+   kind='VTODO' if b'VTODO' in data else 'VEVENT'
+   rows=[('calendars/'+who+'/work/','<c:calendar/>')] if method=='PROPFIND' else [('calendars/'+who+'/work/item.ics','<c:calendar-data>'+ical.format(kind)+'</c:calendar-data>')]
+  elif 'addressbooks/' in path:
+   rows=[('addressbooks/users/'+who+'/personal/','<a:addressbook/>')] if method=='PROPFIND' else [('addressbooks/users/'+who+'/personal/ada.vcf','<a:address-data>'+card+'</a:address-data>')]
+  else:rows=[('files/'+who+'/Test%20file.pdf','<favorite>1</favorite>'),('files/'+who+'/hidden','')]
+  return r.fulfill(status=207,body=dav(rows))
  if method=='PROPFIND':
   if 'addressbooks/' in path:rows=[('addressbooks/users/me/personal/','<a:addressbook/>')]
   elif 'calendars/' in path:rows=[('calendars/me/work/','<c:calendar/>')]
-  else:rows=[('files/me/','<d:collection/>'),('files/me/Test%20file.pdf','')]
+  else:rows=[('files/me/','<d:collection/>'),('files/me/Test%20file.pdf',''),('files/me/hidden','')]
   return r.fulfill(status=207,body=dav(rows))
  if method=='REPORT':
   if 'addressbooks/' in path:rows=[('addressbooks/users/me/personal/ada.vcf','<a:address-data>'+card+'</a:address-data>')]
@@ -80,7 +96,7 @@ with sync_playwright() as pw:
   assert not el('status').evaluate('e=>e.classList.contains("error")'),(name,el('status').inner_text())
  page.goto('http://127.0.0.1:8089/#example');el('browse').wait_for()
  assert len(calls)==1
- click('browse');action('filesList','Select');click('attach');click('share');action('result','Insert in draft');click('listShares');action('shares','Revoke');click('upload');click('archive');click('sendLink')
+ click('browse');assert 'hidden' not in el('filesList').inner_text();action('filesList','Select');click('attach');click('share');action('result','Insert in draft');click('listShares');action('shares','Revoke');click('upload');click('archive');click('sendLink')
  assert any(m=='PUT' and p.endswith('Mail.eml') and d==b'example bytes' for m,p,d,h in calls)
  click('tab-contacts');click('syncContacts');action('cards','Edit');el('person').fill('Ada M');click('saveContact');click('addGroup')
  assert any(m=='PUT' and b'FN:Ada M' in d and h.get('x-match')=='"v1"' for m,p,d,h in calls)
@@ -123,6 +139,34 @@ with sync_playwright() as pw:
  action('ruleList','Edit');el('ruleKind').select_option('calendar');assert not el('ruleValue').is_visible()
  click('cancelRule');assert rules[0]['kind']=='domain'
  action('ruleList','Delete');assert not rules and not errors
+ mode='global'
+ page.goto('about:blank');page.goto('http://127.0.0.1:8089/#example')
+ def results(n):
+  page.wait_for_function('n=>document.querySelectorAll("#lookout .lo-row").length===n',arg=n)
+  assert 'Incomplete results' not in page.locator('article').inner_text()
+ def nav(title):
+  page.locator('nav').get_by_role('button',name=title,exact=True).click()
+ results(2)
+ assert page.locator('.lo-month button').count()>=28 and any(path=='mail-calendar' for _,path,_,_ in calls)
+ assert 'Business Cloud' in page.locator('article').inner_text()
+ page.get_by_role('checkbox',name='Business Cloud',exact=False).uncheck()
+ results(1)
+ page.locator('.lo-row button').first.click()
+ page.wait_for_function('()=>document.querySelector("#lo-status").textContent.includes("Opened")')
+ assert json.loads(calls[-1][2])=={'id':'two','tab':'calendar'}
+ page.get_by_role('checkbox',name='All Accounts').check();results(2)
+ nav('Tasks & notes');results(2)
+ page.get_by_label('Task status').select_option('Completed');results(0)
+ nav('Contacts');results(2);assert 'Ada' in page.locator('article').inner_text()
+ nav('Chat');results(2)
+ nav('Files');results(2)
+ assert 'hidden' not in page.locator('article').inner_text()
+ nav('Favourites');results(3)
+ nav('Unified search');page.get_by_role('searchbox').fill('Invoice');page.get_by_role('searchbox').press('Enter');results(1)
+ page.get_by_role('button',name='Suggest keywords').click()
+ page.get_by_role('button',name='Statement').wait_for()
+ assert json.loads(calls[-1][2])=={'query':'Invoice'} and not errors
+ mode=None
  print(len(calls),'desktop requests checked')
  page.route(BASE+'app',lambda r:r.fulfill(content_type='text/html',body='<div id="lookout" data-uid="me" data-base="'+BASE+'"></div>'))
  page.goto(BASE+'app');page.add_script_tag(path=str(APP/'js/ical.js'));page.add_script_tag(path=str(APP/'js/workspace.js'))

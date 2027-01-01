@@ -23,6 +23,7 @@ type Book = Vec<nimbra_core::system_contacts::Match>;
 include!("lookout_categories.rs");
 include!("lookout_profiles.rs");
 include!("cloud_accounts.rs");
+include!("global.rs");
 static CONTACTS: RwLock<Option<(String, String, Book)>> = RwLock::new(None);
 pub(super) fn matches(q: &str, space: &str) -> Book {
     let q = q.to_lowercase();
@@ -51,6 +52,8 @@ struct WindowData {
     local: Vec<std::path::PathBuf>,
     tx: mpsc::UnboundedSender<Action>,
     bound: Option<Session>,
+    invitation_clients: HashMap<String, std::sync::Weak<mail::Client>>,
+    indexes: HashMap<String, std::sync::Weak<nimbra_core::mailstore::MailStore>>,
 }
 #[derive(Clone)]
 struct Session {
@@ -187,6 +190,10 @@ impl WindowData {
         );
         r.as_reader().take(MAX as u64 + 1).read_to_end(&mut buf)?;
         ensure!(buf.len() <= MAX, "Request too large");
+        if self.meta["global"].is_string() {
+            ensure!(buf.len() <= 65536, "Global query too large");
+            return self.global_read(r, &buf);
+        }
         let route = r.url();
         let input = || serde_json::from_slice::<V>(&buf);
         match route {
@@ -363,7 +370,9 @@ fn ai(v: V) -> Result<Reply> {
         "Specify a model and use less than 100 KB of text"
     );
     ensure!(
-        !crate::ai::settings::cloud_model(model) || v["externalConsent"] == true,
+        (matches!(name, "Ollama" | "LocalAI" | "LM Studio")
+            && !crate::ai::settings::cloud_model(model))
+            || v["externalConsent"] == true,
         "Confirm external processing first"
     );
     let key = var(&format!("{}_KEY", name.to_uppercase()));
@@ -570,6 +579,22 @@ impl Nimbra {
             spaces.push(json!({"id":"","name":"Default"}))
         }
         meta["spaces"] = json!(spaces);
+        let mut indexes = HashMap::new();
+        let mut invitation_clients = HashMap::new();
+        if let Some(tab) = manage.and_then(|s| s.strip_prefix("global:")) {
+            ensure!(GLOBAL_TABS.contains(&tab), "Unknown global view");
+            let accounts=self.settings.accounts.iter().map(|a|{
+                if self.sidebar_prefs.auto_calendar && let Some(client)=self.client_for(Some(&a.id)){invitation_clients.insert(a.id.clone(),Arc::downgrade(&client));}
+                if let Some(db)=self.db_of(&a.id){indexes.insert(a.id.clone(),Arc::downgrade(&db));}
+                json!({"id":a.id,"name":a.shown_name(),"email":a.email,"space":self.settings.space_of(&a.id)})
+            }).collect::<Vec<_>>();
+            meta = json!({"global":tab,"autoCalendar":self.sidebar_prefs.auto_calendar,"cloud":profiles_for_settings()?,"mail":accounts,"spaces":meta["spaces"]});
+        } else if let Some(route) = manage.and_then(|s| s.strip_prefix("pinned:")) {
+            let (tab, id) = route.split_once(':').context("Missing account")?;
+            let p = data(|d| d.profiles.iter().find(|p| p.id == id).cloned())?
+                .context("Account removed")?;
+            meta = json!({"pin":id,"tab":tab,"space":p.space,"spaces":meta["spaces"],"sources":[]});
+        }
         let listener = tiny_http::Server::http("127.0.0.1:0")
             .map_err(|_| anyhow::anyhow!("Cannot open the local workspace"))?;
         let host = listener.server_addr().to_ip().unwrap().to_string();
@@ -586,6 +611,8 @@ impl Nimbra {
             local,
             tx,
             bound: None,
+            indexes,
+            invitation_clients,
         };
         std::thread::Builder::new()
             .name("lookout-workspace".into())
@@ -594,6 +621,9 @@ impl Nimbra {
             while let Some((action, bytes, ack)) = rx.next().await {
                 let result = this
                     .update(cx, |this, cx| {
+                        if action.starts_with("pinned:") {
+                            return this.cloud_open(None, vec![], Some(&action), cx).is_ok();
+                        }
                         if action == "refresh" {
                             this.lookout_filter = None;
                             this.list_changed(cx);

@@ -230,6 +230,30 @@ impl Nimbra {
                     .on_click(cx.listener(|this, _, _, cx| this.toggle_sidebar(cx))),
             );
         }
+        let apps = [
+            ("calendar", "Calendar", "global:calendar"),
+            ("circle-check", "Tasks and notes", "global:tasks"),
+            ("users", "Contacts", "global:contacts"),
+            ("send", "Chat", "global:talk"),
+            ("folder", "Files", "global:files"),
+            ("star", "Favourites", "global:favourites"),
+            ("search", "Unified search", "global:search"),
+        ];
+        let slots = ((room - 296.) / 28.).floor().clamp(0., apps.len() as f32) as usize;
+        for (glyph, title, route) in apps.into_iter().take(slots) {
+            tabs = tabs.child(
+                div()
+                    .id(route)
+                    .role(gpui::Role::Button)
+                    .labelled_tip(t.dark, title, "")
+                    .cursor_pointer()
+                    .p(dp(6.))
+                    .rounded(dp(4.))
+                    .hover(|d| d.bg(t.hover))
+                    .child(icon(glyph, 16., t.text2))
+                    .on_click(cx.listener(move |this, _, _, cx| this.manage_lookout(route, cx))),
+            );
+        }
         for i in [1, 0, 2, 3] {
             let active = i == self.ribbon.tab;
             tabs = tabs.child(
