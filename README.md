@@ -6,6 +6,10 @@
   <p><a href="https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail">Preview downloads</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md">Setup guide</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/avdebeer/lookout/tree/lookout-mail">Source code</a></p>
 </div>
 
+<!-- lookout-build -->
+**Latest preview build** · [Live build status and downloads](https://github.com/avdebeer/lookout/actions/workflows/lookout.yml?query=branch%3Alookout-mail)
+<!-- /lookout-build -->
+
 ## Try the Lookout Mail 2.0.0 preview
 
 Lookout Mail is an independent fork of [Nimbra](https://github.com/nimbra-mail/desktop). You can use it as a standalone mail client or connect Nextcloud accounts to turn an email into a calendar event, save attachments to Files or share a discussion in Talk.
@@ -24,13 +28,13 @@ Windows setup offers an optional local AI download. Read the [installation and p
 
 ### Download a test build
 
-Sign in to GitHub, select a successful 2.0.0 job in [preview builds](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
+Sign in to GitHub, select a run with a successful job for your platform in [preview builds](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
 
 | Package | What to do |
 | --- | --- |
 | Windows | Run `LookoutMail-Setup-2.0.0.exe` from the extracted folder. |
 | Linux | Choose the package for your distribution. |
-| macOS | Check the build for `LookoutMail-macOS` after the macOS job succeeds. |
+| macOS (Intel x86_64) | Download `LookoutMail-macOS` and extract `LookoutMail-macOS.zip`. This preview uses ad hoc signing and is not notarized. |
 | Nextcloud companion | Optional web app for Nextcloud administrators. The desktop connector works independently. |
 
 Build artifacts expire. For newer packages, check [GitHub Actions](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and select a run with a successful job for your platform.

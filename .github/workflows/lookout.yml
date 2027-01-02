@@ -11,6 +11,30 @@ concurrency:
   group: lookout-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  build-readme:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/lookout-mail' && github.repository == 'avdebeer/lookout'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+      - name: Record preview version and link to live build
+        run: |
+          python3 scripts/update-build-readme.py
+          git diff --exit-code --quiet -- README.md && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md
+          git commit -m "Document Lookout build #$GITHUB_RUN_NUMBER (attempt $GITHUB_RUN_ATTEMPT)"
+          # A normal fast-forward push protects concurrent developer edits.
+          if [[ "$(git ls-remote origin refs/heads/lookout-mail | cut -f1)" == "$GITHUB_SHA" ]]; then
+            git push origin HEAD:refs/heads/lookout-mail
+          else
+            echo "Branch has advanced, keeping its newer README."
+          fi
   nextcloud:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -34,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2025, macos-15]
+        os: [ubuntu-24.04, windows-2025, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     steps:
@@ -50,6 +74,9 @@ jobs:
       - name: Select Xcode 26 for Icon Composer
         if: runner.os == 'macOS'
         run: |
+          test "$(uname -m)" = x86_64
+          echo "CARGO_PROFILE_TEST_DEBUG=0" >> "$GITHUB_ENV"
+          echo "CARGO_INCREMENTAL=0" >> "$GITHUB_ENV"
           sudo xcode-select --switch /Applications/Xcode_26.3.app/Contents/Developer
           xcodebuild -version
       - name: Prepare Windows assembler
@@ -150,7 +177,10 @@ jobs:
       - name: macOS preview
         if: runner.os == 'macOS'
         run: |
-          scripts/bundle-macos.sh
+          NIMBRA_SKIP_SIGN=1 scripts/bundle-macos.sh
+          for binary in lookout-mail lookout-mail-mcp; do
+            lipo "target/bundle/Lookout Mail.app/Contents/MacOS/$binary" -verify_arch x86_64
+          done
           codesign --force --deep --sign - "target/bundle/Lookout Mail.app"
           mkdir -p dist
           ditto -c -k --keepParent "target/bundle/Lookout Mail.app" dist/LookoutMail-macOS.zip
