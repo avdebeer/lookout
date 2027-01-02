@@ -15,6 +15,7 @@ pub(super) struct WorkTab {
     visible: bool,
     room: Option<String>,
     ready: bool,
+    summary_ready: bool,
 }
 #[derive(serde::Deserialize)]
 struct WorkspaceRequest {
@@ -83,6 +84,16 @@ impl WindowData {
     }
 }
 impl Nimbra {
+    pub(super) fn summary_view(&self) -> Option<&crate::editor::EditorView> {
+        let current = self.work.current.as_ref()?;
+        self.work
+            .tabs
+            .iter()
+            .find(|t| &t.route == current && t.summary_ready)?
+            .view
+            .as_deref()
+    }
+
     fn mount_workspace(
         &mut self,
         route: &str,
@@ -123,10 +134,23 @@ impl Nimbra {
             visible: false,
             room: None,
             ready: false,
+            summary_ready: false,
         });
         self.work.current = Some(route.into());
         cx.spawn(async move |this, cx| {
             while let Some(msg) = rx.next().await {
+                if matches!(msg.as_str(), "summary:on" | "summary:off") {
+                    let _ = this.update(cx, |n, cx| {
+                        if let Some(tab) = n.work.tabs.iter_mut().find(|t| t.focus == handle)
+                            && (tab.route == "global:search"
+                                || tab.route.starts_with("pinned:talk:"))
+                        {
+                            tab.summary_ready = msg == "summary:on";
+                            cx.notify();
+                        }
+                    });
+                    continue;
+                }
                 if !this
                     .update(cx, |n, _| n.work.tabs.iter().any(|t| t.focus == handle))
                     .unwrap_or(false)
@@ -256,6 +280,12 @@ impl WindowData {
         };
         ensure!(s.ready(), "Enable and configure this AI in Settings → AI.");
         let value: V = serde_json::from_slice(body)?;
+        if value["automatic"] == true {
+            ensure!(
+                path == "/result-summary" && s.auto_summary && self.meta["global"] == "search",
+                "Automatic summary is off"
+            );
+        }
         let name = format!("{:?} · {}", s.provider, s.model_name());
         let destination = match s.provider {
             settings::Provider::Custom => s.custom_service().unwrap_or_default(),

@@ -184,6 +184,8 @@ with sync_playwright() as pw:
  pane=b.new_page()
  pane.set_default_timeout(5000)
  pane.on('pageerror',lambda e:errors.append(str(e)))
+ prefs={'enabled':False,'external':False}
+ local_rows={}
  def ipc(message):
   packet=json.loads(message)
   req=packet['request'];h=req['headers'];path=h.get('X-Path',req['route']);method=h.get('X-Method','POST')
@@ -193,7 +195,23 @@ with sync_playwright() as pw:
   if path=='/context':
    result={'pin':'one','id':'one','uid':'me','tab':active,'registry':{'profiles':profiles[:1],'labels':[]},'sources':[],'providers':[],'spaces':[],'base':BASE,'space':'work'}
    if active=='summary':result={'global':'summary','subjects':['Invoice','Sales report']}
-  elif path=='/ai-route':result={'model':'test','destination':'localhost','external':False}
+   if active in ['search','tasks','contacts','agenda']:
+    result={'global':'calendar' if active=='agenda' else active,'autoCalendar':False,'cloud':[],'mail':[{'id':key,'name':key,'space':'work','email':key+'@example.org'} for key in ['Office','Lab']],'spaces':[{'id':'work','name':'Work'}]}
+  elif path=='/auto-summary':
+   prefs.update(json.loads(data))
+   result=prefs
+  elif path=='/mail-items':
+   item=json.loads(data)
+   rows=local_rows.setdefault((item['id'],item['kind']),{})
+   if item.get('op')=='save':rows[item['uid']]=item
+   if item.get('op')=='delete':rows.pop(item['uid'])
+   result=list(rows.values())
+  elif path=='/mail-calendar':result={'events':[],'skipped':0}
+  elif path=='/local-search':
+   v=json.loads(data)
+   result=[] if v['query']=='empty' else [{'name':v['id']+' invoice','detail':'June','star':True}]
+  elif path=='/result-summary':result={'text':'Invoice digest'}
+  elif path=='/ai-route':result={'model':'test','destination':'localhost','external':prefs['external']}
   elif path=='/mail-summary':result={'text':'Selected messages summarised'}
   elif method=='PROPFIND':
    result=dav([('calendars/me/work/','<c:calendar/>')]) if 'calendars/' in path else dav([('addressbooks/users/me/personal/','<a:addressbook/>')])
@@ -216,7 +234,7 @@ with sync_playwright() as pw:
   active=name
   pane.goto('about:blank')
   html='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'nonce-abc123\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'"><style>'+(APP/'css/style.css').read_text()+'</style><main id="lookout" class="embedded"></main>'
-  scripts=['window.ipc={postMessage: msg=>nativeRequest(msg).then(args=>window.nimbra.reply(...args))}',(APP/'js/ical.js').read_text(),(APP.parents[1]/'src/workspace_ipc.js').read_text(),(APP/'js/workspace.js').read_text()]
+  scripts=['window.ipc={postMessage: msg=>msg.startsWith("summary:")?(window.readyStateAI=msg):nativeRequest(msg).then(args=>window.nimbra.reply(...args))}',(APP/'js/ical.js').read_text(),(APP.parents[1]/'src/workspace_ipc.js').read_text(),(APP/'js/workspace.js').read_text()]
   pane.set_content(html+''.join('<script nonce="abc123">'+s+'</script>' for s in scripts))
  def control(k):return pane.locator('#lo-'+k)
  def press(k):control(k).click()
@@ -244,6 +262,45 @@ with sync_playwright() as pw:
  control('chatText').fill('Hello Ada');press('send')
  control('history').get_by_text('Hello Ada').wait_for()
  assert any('/chat/room1' in p and m=='POST' and json.loads(d).get('replyTo')==1 for m,p,d,h in embedded_calls)
+ pane.wait_for_function('()=>window.readyStateAI==="summary:on"')
+ for tab,kind in [('agenda','event'),('tasks','task'),('contacts','contact')]:
+  launch_tab(tab)
+  pane.get_by_role('checkbox',name='Lab',exact=False).uncheck()
+  assert pane.get_by_label('All Accounts').evaluate('e=>e.indeterminate')
+  assert not pane.get_by_text('New local '+kind+' · Lab').count()
+  pane.get_by_text('New local '+kind+' · Office').click()
+  pane.locator('dialog input').first.fill('Local item')
+  if tab=='agenda':pane.locator('dialog input').last.fill(pane.evaluate('()=>new Date().toISOString().slice(0,16)'))
+  if tab=='contacts':pane.locator('dialog input').last.fill('a@example.org')
+  pane.get_by_text('Save',exact=True).click()
+  pane.locator('article .lo-row strong').get_by_text('Local item').wait_for()
+  pane.get_by_label('All Accounts').check()
+  pane.get_by_label('All Accounts').uncheck()
+  pane.locator('article .lo-row').first.wait_for(state='detached')
+  pane.get_by_label('All Accounts').check()
+  pane.locator('article .lo-row strong').get_by_text('Local item').wait_for()
+  pane.locator('article .lo-row').get_by_text('Delete',exact=True).click();approve()
+  pane.locator('article .lo-row strong').get_by_text('Local item').wait_for(state='detached')
+ assert not any(p=='/mail-calendar' for m,p,d,h in embedded_calls)
+ launch_tab('search')
+ query=pane.get_by_role('searchbox')
+ query.fill('invoice');query.press('Enter')
+ pane.wait_for_function('()=>window.readyStateAI==="summary:on"')
+ pane.evaluate('window.nimbra.summarise()');approve()
+ pane.get_by_text('Invoice digest',exact=False).wait_for()
+ pane.get_by_label('Automatic AI Summary').check()
+ pane.get_by_role('checkbox',name='Lab',exact=False).uncheck()
+ pane.get_by_text('1 result',exact=False).wait_for()
+ payload=json.loads([d for m,p,d,h in embedded_calls if p=='/result-summary'][-1])
+ assert payload['automatic'] and 'Lab' not in payload['text']
+ prefs['external']=True
+ query.fill('new term');query.press('Enter')
+ pane.locator('dialog').get_by_text('External processing',exact=False).wait_for()
+ approve(False)
+ query.fill('empty');query.press('Enter')
+ pane.wait_for_function('()=>window.readyStateAI==="summary:off"')
+ assert len([p for m,p,d,h in embedded_calls if p=='/result-summary'])==2
+ prefs['external']=False
  launch_tab('summary')
  pane.get_by_text('Summarise selected mail').click();approve()
  pane.get_by_text('Selected messages summarised').wait_for()

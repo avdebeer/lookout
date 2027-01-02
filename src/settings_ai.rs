@@ -179,6 +179,16 @@ impl SettingsWindow {
                 ai_settings::change(|s|if s.missing().is_none() && !s.provider.is_cli(){s.assign_search()});
                 cx.notify()
             }))));
+        roles.push(row(
+            t, "Automatic AI Summary", "Summarise new search results. External services still require confirmation each time.",
+            switch(t, "ai-auto-summary", settings.auto_summary)
+                .aria_label("Automatic AI Summary")
+                .stop(self.stops.get("ai-auto-summary", cx).round(10.5), t)
+                .on_click(cx.listener(|_, _, _, cx| {
+                    ai_settings::change(|s| s.auto_summary = !s.auto_summary);
+                    cx.notify()
+                })),
+        ));
         if assigned && !search.stays_local() {
             roles.push(div().p(dp(10.)).text_color(t.rose).child("ⓘ External service. Search words or result excerpts may leave your computer. You will be asked before each request.").into_any_element());
         }

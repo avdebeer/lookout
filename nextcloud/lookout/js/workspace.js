@@ -193,10 +193,12 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         modal.showModal()
       })
     }
-    async function aiAction(action,description,payload){
+    async function aiAction(action,description,payload,current=()=>true){
       const route=await api('ai-route')
       const where=route.external?'External processing. The provider may retain this content.':'Local endpoint.'
-      if(!await ask(where+' Send '+description+' to '+route.model+' ('+route.destination+')?'))return
+      if(!current())return
+      if((!payload.automatic||route.external)&&!await ask(where+' Send '+description+' to '+route.model+' ('+route.destination+')?'))return
+      if(!current())return
       return api(action,{...payload,route,confirmed:true})
     }
     if(ctx.global==='summary'){
@@ -262,19 +264,43 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       for(const label of ['All tasks','Open','Due today','Next seven days','Overdue','Not started','Completed']) task.add(new Option(label,label))
       task.setAttribute('aria-label','Task status')
       task.onchange=draw
-      input.oninput=()=>{suggestions.replaceChildren();if(mode==='search'){generation++;excerpts=[];records=[];list.replaceChildren();summary.textContent='Press Enter to search.'}else draw()}
-      let excerpts=[]
-      const digest=button('Summarise results',async()=>{
+      input.oninput=()=>{suggestions.replaceChildren();if(mode==='search'){generation++;excerpts=[];ready();records=[];list.replaceChildren();summary.textContent='Press Enter to search.'}else draw()}
+      let excerpts=[],manualInvites=false
+      const auto=el('input'),option=el('label')
+      auto.type='checkbox'
+      option.append(auto,' Automatic AI Summary')
+      async function syncAuto(body={}){
+        if(!embedded||mode!=='search')return
+        try{auto.checked=(await api('auto-summary',body)).enabled===true}
+        catch(e){auto.checked=false;status(e.message,true)}
+      }
+      auto.onchange=()=>syncAuto({enabled:auto.checked})
+      const digest=button('Summarise results',()=>summarise(false))
+      function ready(){
+        digest.disabled=mode!=='search'||!excerpts.length||busy
+        if(embedded&&mode==='search')window.nimbra.summaryReady(!digest.disabled)
+      }
+      let busy=false
+      async function summarise(automatic){
         const ticket=generation
-        requireValue(excerpts.length,'Run a search with matching results first.')
-        const answer=await aiAction('result-summary','the first '+excerpts.length+' matching titles and excerpts',{text:excerpts.join('\n')})
-        if(!answer||ticket!==generation)return
-        suggestions.replaceChildren(el('div','AI summary · '+excerpts.length+' results · Verify against the sources.\n'+answer.text,'lo-answer'))
-      })
+        const current=()=>ticket===generation&&(!automatic||auto.checked)&&window.nimbra?.active!==false
+        if(!current()||busy||!excerpts.length)return
+        busy=true;ready()
+        try{
+          const answer=await aiAction('result-summary','the first '+excerpts.length+' matching titles and excerpts',{text:excerpts.join('\n'),automatic},current)
+          if(answer&&current())suggestions.replaceChildren(el('div','AI summary · '+excerpts.length+(excerpts.length===1?' result':' results')+' · Verify against the sources.\n'+answer.text,'lo-answer'))
+        }catch(e){if(current())status(e.message,true)}
+        finally{
+          busy=false;ready()
+          if(ticket!==generation&&auto.checked&&!digest.disabled)void summarise(true)
+        }
+      }
+      digest.onclick=()=>summarise(false)
+      if(embedded&&mode==='search')window.nimbra.onSummary=()=>digest.click()
       bar.append(input,task,reload,expand,digest)
       const month=el('div',null,'lo-month')
-      page.append(title,bar,suggestions,tools,actions,summary,month,list)
-      const mailEnabled=()=>(mode==='search')||(mode==='calendar'&&ctx.autoCalendar)
+      page.append(title,bar,option,suggestions,tools,actions,summary,month,list)
+      const mailEnabled=()=>['search','tasks','contacts','calendar'].includes(mode)
       const date = el('input'), period = el('select')
       date.type='date';date.setAttribute('aria-label','Calendar date')
       const ymd = d=>dateInput(d).slice(0,10)
@@ -298,10 +324,46 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         return load()
       }
       tools.append(button('Previous',()=>step(-1)),button('Today',()=>step(0)),button('Next',()=>step(1)),date,period)
+      if(!ctx.autoCalendar&&ctx.mail.length){
+        const check=el('input'),label=el('label')
+        check.type='checkbox';label.append(check,' Show mail invitations this session')
+        check.onchange=()=>{manualInvites=check.checked;load()}
+        tools.append(label)
+      }
       date.onchange=period.onchange=()=>reload.click()
       const source = (a,tab,room)=>async()=>{
         await api('open-account',{id:a.id,tab,room})
         return 'Opened '+name(a)+' · '+sections[tab]
+      }
+      async function saveLocal(a,entry){
+        await api('mail-items',{id:a.id,kind:mode,...entry})
+        await load()
+      }
+      function editLocal(a,row={}){
+        const dialog=el('dialog'),form=el('form'),nameField=el('input'),detail=el('input'),start=el('input')
+        form.append(el('h3',name(a)+' · On this device'))
+        function field(input,label,value){
+          const line=el('label',label,'lo-line')
+          input.value=value||'';line.append(input);form.append(line)
+        }
+        nameField.required=true
+        field(nameField,mode==='contacts'?'Name':'Title',row.name)
+        if(mode==='contacts'){detail.type='email';detail.required=true}
+        field(detail,mode==='contacts'?'Email':'Notes',row.detail)
+        if(mode!=='contacts'){
+          start.type='datetime-local';start.required=mode==='calendar'
+          field(start,mode==='tasks'?'Due':'Starts',row.start)
+        }
+        const save=el('button','Save','primary')
+        form.append(button('Cancel',()=>dialog.close()),save)
+        form.onsubmit=async e=>{
+          e.preventDefault();save.disabled=true
+          try{
+            await saveLocal(a,{op:'save',uid:row.uid||uuid(),name:nameField.value,detail:detail.value,start:start.value,done:row.state==='COMPLETED'})
+            dialog.close()
+          }catch(err){save.disabled=false;status(err.message,true)}
+        }
+        dialog.append(form);root.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal()
       }
       function choices(){
         filters.replaceChildren();actions.replaceChildren()
@@ -317,6 +379,10 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         else filters.append(el('p','Add an account in Settings → Accounts.'))
         for(const a of eligible){
           add(a)
+          if(embedded&&a.mail&&selected.has(a.id)&&mode!=='search'){
+            const type={calendar:'event',tasks:'task',contacts:'contact'}[mode]
+            actions.append(button('New local '+type+' · '+name(a),()=>editLocal(a)))
+          }
           if(!a.mail && selected.has(a.id) && !(mode==='search')){
             const b=button((mode==='calendar'?'New event · ':mode==='talk'?'Open Chat · ':'Manage · ')+name(a),source(a,mode));b.title=profile(a);actions.append(b)
           }
@@ -326,6 +392,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         mode=k;title.textContent=sections[k];document.title=sections[k]+' · Lookout Mail'
         for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===sections[k]))
         input.value='';input.placeholder=k==='search'?'Search mail and Nextcloud':'Filter this view'
+        option.hidden=!embedded||k!=='search'
         task.hidden=k!=='tasks';tools.hidden=k!=='calendar';digest.hidden=expand.hidden=k!=='search'
         reload.textContent=k==='search'?'Search':'Refresh';suggestions.replaceChildren()
         choices();return load()
@@ -355,9 +422,28 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       async function collect(a,k,q,ticket){
         const push=r=>{if(ticket===generation)records.push({...r,a,k})}
         if(a.mail){
+          if(embedded&&k!=='search'){
+            const items=await api('mail-items',{id:a.id,kind:k})
+            for(const item of items){
+              const when=item.start?new Date(item.start):null
+              if(k==='calendar'){
+                const [from,end]=interval()
+                if(!when||!(when>=from&&when<end))continue
+              }
+              push({...item,when,local:item.uid?item:null,detail:[when?.toLocaleString(),item.state==='COMPLETED'?'Completed':'',item.detail].filter(Boolean).join(' · ')})
+            }
+          }
+          if(k==='contacts')return
+          if(k==='tasks'){
+            if(embedded)for(const h of await api('local-search',{id:a.id,query:'is:starred'})){
+              if(h.star)push({...h,detail:'Flagged email · '+h.detail})
+            }
+            return
+          }
           if(k==='calendar'){
+            if(!ctx.autoCalendar&&!manualInvites)return
             const [from,end]=interval()
-            const result=await api('mail-calendar',{id:a.id})
+            const result=await api('mail-calendar',{id:a.id,manual:manualInvites})
             for(const event of result.events){
               const when=new Date(event.start)
               if(when>=from&&when<end)push({...event,when,detail:[when.toLocaleString(),event.cancelled?'Cancelled':'Invitation',event.detail].join(' · ')})
@@ -454,6 +540,13 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
           const item=el('div',null,'lo-row '+tint(r.a)), info=el('div',null,'grow')
           info.append(el('small',profile(r.a)+' · '+(r.a.mail?'Mail':sections[r.k])),el('strong',r.name||'(Untitled)'),el('span',r.detail))
           item.append(info)
+          if(r.local){
+            const {uid,state}=r.local,done=state==='COMPLETED'
+            if(mode==='tasks')item.append(button(done?'Reopen':'Complete',()=>saveLocal(r.a,{...r.local,op:'save',done:!done})))
+            item.append(button('Edit',()=>editLocal(r.a,r.local)),button('Delete',async()=>{
+              if(await ask('Delete '+r.name+' from this device?'))await saveLocal(r.a,{uid,op:'delete'})
+            }))
+          }
           if(embedded && r.a.mail && r.link?.startsWith('lookout-mail:'))item.append(button('Open email',()=>api('open-message',{link:r.link})))
           if(!embedded && r.link && (r.a.mail?r.link.startsWith('lookout-mail:'):r.link.startsWith(r.a.base))){
             const link=el('a',r.k==='files'?'Show folder':'Open')
@@ -465,8 +558,10 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         if(visible.length>500)list.append(el('p','Showing 500 items. Narrow the filter.'))
       }
       async function load(){
-        excerpts=[];suggestions.replaceChildren()
+        excerpts=[];ready();suggestions.replaceChildren()
         const ticket=++generation
+        await syncAuto()
+        if(ticket!==generation)return
         records=[];failures=[];month.replaceChildren();list.replaceChildren();summary.textContent=''
         const q=input.value.trim()
         if(mode==='search'&&!q){status('Search local mail indexes, contacts, events, tasks, file names and recent Talk previews. Up to 200 mail results per account and 100 folders per server.');return}
@@ -480,11 +575,12 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
           }
         }
         if(ticket!==generation)return
-        draw()
+        draw();ready()
+        if(!digest.disabled&&auto.checked)void summarise(true)
         status('Choose Manage to edit in one account. '+(mode==='files'?'Showing the top level. Open a folder to browse in Nextcloud.':'Refresh to check for changes.'))
       }
       await show(mode)
-      if(embedded) window.addEventListener('lookout-resume',()=>{if(mode!=='search')load()})
+      if(embedded) window.addEventListener('lookout-resume',()=>{if(mode!=='search')load();else syncAuto()})
       if(ctx.autoCalendar)setInterval(()=>{
         if(!document.hidden && mode==='calendar' && !$('status').textContent.startsWith('Refreshing')) load()
       },300000)
@@ -1311,7 +1407,9 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
     const history=new Map(), drafts=new Map()
     const messageText=m=>String(m.message||'').replace(/\{([^{}]+)\}/g,(placeholder,key)=>m.messageParameters?.[key]?.name||placeholder)
     const historyList=() => [...history.values()].sort((a,b)=>a.id-b.id)
+    if(embedded&&ctx.tab==='talk')window.nimbra.onSummary=()=>$('digestChat').click()
     function drawHistory(older=false){
+      if(embedded&&ctx.tab==='talk')window.nimbra.summaryReady(history.size>0)
       const panel=$('history'), previous=panel.scrollHeight, y=panel.scrollTop
       const bottom=previous-panel.clientHeight-y<60
       clear('history')
@@ -1378,6 +1476,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         if(currentRoom)drafts.set(currentRoom,$('chatText').value)
         set('chatText',drafts.get(token)??(currentRoom?'':$('chatText').value))
         currentRoom=token;chatEpoch++;chatBusy=false;history.clear()
+        if(embedded)window.nimbra.summaryReady(false)
         clear('history');clear('transcript');cancelReply();clear('call')
         $('live').textContent=token?'Loading messages…':'Choose a conversation'
         if(token)showLink('call',callLink(token))

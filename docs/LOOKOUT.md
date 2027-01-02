@@ -1,4 +1,4 @@
-# Lookout Mail 2.0.1 preview
+# Lookout Mail 2.0.2 preview
 
 ## Function menu and ribbon
 
@@ -12,7 +12,9 @@ The tabs use the embedded system view on Windows and macOS, and WPE WebKit on Li
 
 **All Accounts** includes accounts across Spaces. Clear it to select individual accounts. The name, server or email address, Space and colour identify each source. These views span Spaces by design. Use the regular Nextcloud workspace for a single Space. Close global tabs when finished, especially on shared computers.
 
-- **Calendar** shows an agenda and day, week, multiweek and month date ranges. The calendar uses the server's returned event components. Recurring series are not fully expanded. **Settings → Calendar → Auto Populate** is off by default. Reopen Calendar after changing it. When enabled, the open, visible Calendar checks every five minutes for up to 50 recent indexed invitations per selected connected mailbox. It reads attachments up to 1 MiB, with an 8 MiB batch threshold per mailbox. It shows a preview without accepting the invitation or writing it into Nextcloud. The mailbox needs an available local index and connection. Open the original email to review meeting details.
+Mail and Nextcloud accounts both appear in Calendar, Tasks and Contacts. Use **New local event**, **New local task** or **New local contact** to save entries in the selected mailbox’s encrypted device store. Edit or delete these rows directly. Local deletions are permanent. Back up local entries before clearing account data. IMAP and POP3 do not sync these records. Use Nextcloud for shared calendars and address books. Tasks also lists up to 200 flagged mail matches per account. Open the email to change its flag. Contacts includes saved mail correspondents, excluding automated addresses.
+
+- **Calendar** shows an agenda and day, week, multiweek and month date ranges. The calendar uses the server's returned event components. Recurring series are not fully expanded. **Settings → Calendar → Auto Populate** is off by default. Reopen Calendar after changing it. When it is off, tick **Show mail invitations this session** to preview invitations manually. When enabled, the open, visible Calendar checks every five minutes for up to 50 recent indexed invitations per selected connected mailbox. It reads attachments up to 1 MiB, with an 8 MiB batch threshold per mailbox. It shows a preview without accepting the invitation or writing it into Nextcloud. The mailbox needs an available local index and connection. Open the original email to review meeting details.
 - **Tasks & notes** filters by status and due date. Choose **Manage** in the relevant account to update a task or edit its notes. Calendar and task changes use the server revision. Refresh after editing. Personal events without guests or recurrence offer completion, snooze and reminder controls. Nextcloud client support for displaying alarms varies.
 - **Contacts** reads address books. **Chat** lists Talk rooms and recent previews. Choose **Open Chat** to view history, search loaded messages and reply. The active conversation checks for updates every five seconds and refreshes its room list every 30 seconds. Use Shift+Enter for a new line. **Files** shows the root of each selected account. Use Manage for subfolders.
 - **Unified search** queries available local mail indexes (up to 200 hits per account), calendars from the previous 30 through the next 365 days, tasks, contacts, Talk room names and latest previews, and file names and paths (up to 100 folders per account). It does not read arbitrary file contents or full chat history. **Suggest keywords** sends only your query. **Summarise results** uses the first 30 matching titles and excerpts, up to 450 characters each. Check the displayed source rows and any incomplete-results warning.
@@ -31,6 +33,8 @@ Edit the title and timing of single timed events you organise. Deletion uses the
 ### AI assignments
 
 In **Settings → AI**, choose a provider and model, then **Assign to Search**. Search saves its own model and endpoint selection. Change the provider or model for Writing afterwards if desired. The two switches operate independently. Search supports local and API models. Command-line assistants are available only for mail. Verify the destination before each request. **Reset approvals** clears saved mail processing permissions and keeps credentials.
+
+In Search, **Home → Summarise** and **Summarise results** use the same matching excerpts. **Automatic AI Summary** is off by default. Turning it on here or in Settings → AI requests a summary after a new search or an account filter change with matches. Local automatic requests skip the confirmation. External services require confirmation each time. Editing the query clears the previous results and summary.
 
 Select one or more rows in a mailbox and choose **Home → Summarise**. Check the subjects and confirm the model before submitting. Lookout reads the selected message bodies, including visible messages in a conversation, from local storage or the connected mailbox. Attachments are excluded. Up to 50 rows are supported. Long conversations may be shortened to fit. This action uses Writing AI.
 
@@ -114,7 +118,7 @@ Extract the archive into your configured custom apps directory as `lookout/` and
 ```sh
 set -e
 docker exec nextcloud-aio-nextcloud test ! -e /var/www/html/custom_apps/lookout
-docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-2.0.1.tar.gz
+docker exec -i -u www-data nextcloud-aio-nextcloud tar -xzf - -C /var/www/html/custom_apps < Lookout-Nextcloud-2.0.2.tar.gz
 docker exec -u www-data nextcloud-aio-nextcloud php occ app:enable lookout
 ```
 

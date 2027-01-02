@@ -55,6 +55,11 @@ impl Nimbra {
             Snooze => self.open_snooze(None, w, cx),
             Print => self.print_selected(crate::print::Scope::Conversation, cx),
             Undo => self.undo(cx),
+            Summary if self.work.current.is_some() => {
+                if let Some(view) = self.summary_view() {
+                    view.call("summarise", &[]);
+                }
+            }
             Summary => self.manage_lookout("global:summary", cx),
             Workspace => self.cloud_workspace(self.menu_state().open.then_some(0), vec![], cx),
             Sidebar => self.toggle_sidebar(cx),
@@ -510,7 +515,13 @@ impl Nimbra {
                     Archive,
                     m.done,
                 ),
-                ("AI", "Summarise", "sparkles", Summary, m.targets),
+                (
+                    "AI",
+                    "Summarise",
+                    "sparkles",
+                    Summary,
+                    self.summary_view().is_some() || (self.work.current.is_none() && m.targets),
+                ),
                 ("Report", "Junk", "ban", Junk, m.spam),
                 (
                     "Respond",
@@ -575,7 +586,7 @@ impl Nimbra {
             for &(_, name, glyph, cmd, enabled) in group {
                 let enabled = enabled
                     && (self.work.current.is_none()
-                        || matches!(cmd, Settings(_) | Compose(_) | Shortcut(_)));
+                        || matches!(cmd, Summary | Settings(_) | Compose(_) | Shortcut(_)));
                 let ink = match glyph {
                     "trash" | "ban" => t.rose,
                     "archive" => t.mint,

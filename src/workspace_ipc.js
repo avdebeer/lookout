@@ -4,6 +4,12 @@
   let serial = 0
   window.nimbra = {
     active: true,
+    summaryReady(value) {
+      window.ipc.postMessage(value ? 'summary:on' : 'summary:off')
+    },
+    summarise() {
+      if (this.active) this.onSummary?.()
+    },
     openRoom(token) {
       this.room=token
       window.dispatchEvent(new Event('lookout-room'))

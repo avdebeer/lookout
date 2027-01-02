@@ -129,6 +129,8 @@ impl Provider {
 pub struct Settings {
     /// Off until the user turns it on.
     pub on: bool,
+    #[serde(default)]
+    pub auto_summary: bool,
     pub search_terms: bool,
     pub search_provider: Provider,
     pub search_model: String,
@@ -183,6 +185,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             on: false,
+            auto_summary: false,
             search_terms: false,
             search_provider: Provider::Local,
             search_model: String::new(),
@@ -1061,7 +1064,7 @@ fn cloud_model_via_localhost_needs_warning() {
 #[test]
 fn workspace_ai_is_opt_in() {
     let mut s: Settings = serde_json::from_str("{}").unwrap();
-    assert!(!s.chat_summary && !s.search_terms);
+    assert!(!s.auto_summary && !s.chat_summary && !s.search_terms);
     s.provider = Provider::OpenAi;
     s.acknowledged.push(s.provider);
     assert!(!s.needs_notice());

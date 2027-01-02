@@ -1,4 +1,4 @@
-// A global window has a read-only capability. Writes require opening a separate
+// Global Nextcloud access is read-only. Remote writes require a separate
 // workspace pinned to the chosen account. Credentials never enter its page.
 const GLOBAL_TABS: [&str; 7] = [
     "calendar", "tasks", "contacts", "talk", "files", "search", "summary",
@@ -38,12 +38,86 @@ impl WindowData {
     fn global_read(&self, r: &WorkspaceRequest, buf: &[u8]) -> Result<Reply> {
         match r.route.as_str() {
             "/context" => return ok(self.meta.clone()),
-            "/mail-calendar" => {
+            "/auto-summary" => {
+                ensure!(self.meta["global"] == "search", "Search only");
+                let v: V = serde_json::from_slice(buf)?;
+                let s = match v["enabled"].as_bool() {
+                    Some(enabled) => crate::ai::settings::change(|s| s.auto_summary = enabled),
+                    None => crate::ai::settings::load(),
+                };
+                return ok(json!({"enabled":s.auto_summary}));
+            }
+            "/mail-items" => {
+                let v: V = serde_json::from_slice(buf)?;
+                let id = field(&v, "id")?;
+                let kind = field(&v, "kind")?;
                 ensure!(
-                    self.meta["autoCalendar"] == true && crate::sidebar_prefs::load().auto_calendar,
+                    matches!(kind, "contacts" | "calendar" | "tasks")
+                        && self.meta["global"] == kind,
+                    "Wrong workspace"
+                );
+                let store = self
+                    .local_books
+                    .get(id)
+                    .and_then(std::sync::Weak::upgrade)
+                    .context("Local account unavailable. Reopen the tab.")?;
+                let key = format!("lookout-{kind}");
+                let mut rows = if let Some(op) = v["op"].as_str() {
+                    let uid = field(&v, "uid")?;
+                    ensure!(!uid.is_empty() && uid.len() <= 64, "Invalid item");
+                    let item = match op {
+                        "save" => {
+                            let name = field(&v, "name")?.trim();
+                            let detail = v["detail"].as_str().unwrap_or("");
+                            let start = v["start"].as_str().unwrap_or("");
+                            ensure!(
+                                !name.is_empty()
+                                    && name.len() <= 512
+                                    && detail.len() <= 4096
+                                    && start.len() <= 32,
+                                "Check item fields"
+                            );
+                            ensure!(kind != "calendar" || !start.is_empty(), "Choose a date");
+                            Some(
+                                json!({"uid":uid,"name":name,"detail":detail,"start":start,"state":if kind=="tasks" && v["done"]==true {"COMPLETED"} else {"NEEDS-ACTION"}}),
+                            )
+                        }
+                        "delete" => None,
+                        _ => anyhow::bail!("Unknown operation"),
+                    };
+                    store.update(&key, |rows: &mut Vec<V>| {
+                        rows.retain(|r| r["uid"] != uid);
+                        if let Some(item) = item {
+                            rows.push(item);
+                        }
+                    })?
+                } else {
+                    store.load::<Vec<V>>(&key).unwrap_or_default()
+                };
+                // Read the engine's saved address book without ever rewriting it.
+                if kind == "contacts"
+                    && let Some(book) = store.load::<V>("contacts")
+                    && let Some(people) = book["people"].as_object()
+                {
+                    for (address, person) in people {
+                        if !nimbra_core::contacts::automated(address) {
+                            let name = person["name"]
+                                .as_str()
+                                .filter(|n| !n.is_empty())
+                                .unwrap_or(address);
+                            rows.push(json!({"name":name,"detail":address}));
+                        }
+                    }
+                }
+                return ok(json!(rows));
+            }
+            "/mail-calendar" => {
+                let v: V = serde_json::from_slice(buf)?;
+                ensure!(
+                    self.meta["global"] == "calendar"
+                        && (v["manual"] == true || crate::sidebar_prefs::load().auto_calendar),
                     "Auto Populate is off"
                 );
-                let v: V = serde_json::from_slice(buf)?;
                 let id = field(&v, "id")?;
                 let db = self
                     .indexes

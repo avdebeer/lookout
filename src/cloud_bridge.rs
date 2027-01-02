@@ -54,6 +54,7 @@ struct WindowData {
     local: Vec<std::path::PathBuf>,
     tx: mpsc::UnboundedSender<Action>,
     bound: Option<Session>,
+    local_books: HashMap<String, std::sync::Weak<crate::store::Store>>,
     invitation_clients: HashMap<String, std::sync::Weak<mail::Client>>,
     indexes: HashMap<String, std::sync::Weak<nimbra_core::mailstore::MailStore>>,
 }
@@ -613,12 +614,14 @@ impl Nimbra {
             spaces.push(json!({"id":"","name":"Default"}))
         }
         meta["spaces"] = json!(spaces);
+        let mut local_books = HashMap::new();
         let mut indexes = HashMap::new();
         let mut invitation_clients = HashMap::new();
         if let Some(tab) = manage.and_then(|s| s.strip_prefix("global:")) {
             ensure!(GLOBAL_TABS.contains(&tab), "Unknown global view");
             let accounts=self.settings.accounts.iter().map(|a|{
-                if self.sidebar_prefs.auto_calendar && let Some(client)=self.client_for(Some(&a.id)){invitation_clients.insert(a.id.clone(),Arc::downgrade(&client));}
+                if let Some(store)=self.store_of(&a.id){local_books.insert(a.id.clone(),Arc::downgrade(&store));}
+                if let Some(client)=self.client_for(Some(&a.id)){invitation_clients.insert(a.id.clone(),Arc::downgrade(&client));}
                 if let Some(db)=self.db_of(&a.id){indexes.insert(a.id.clone(),Arc::downgrade(&db));}
                 json!({"id":a.id,"name":a.shown_name(),"email":a.email,"space":self.settings.space_of(&a.id)})
             }).collect::<Vec<_>>();
@@ -661,6 +664,7 @@ impl Nimbra {
             local,
             tx,
             bound: None,
+            local_books,
             indexes,
             invitation_clients,
         };
