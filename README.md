@@ -1,8 +1,8 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/avdebeer/lookout/29636dbaae224f92efc6cd41986caf945247f769/assets/LookoutMail.png" width="128" height="128" alt="Lookout Mail lighthouse and envelope">
-  <h1>Lookout Mail</h1>
+  <h1>Lookout Mail v2.0</h1>
   <p><strong>Desktop email for Windows, Linux and macOS</strong><br>
-  Multiple mailboxes, optional Nextcloud integration and AI-assisted drafts.</p>
+  Organise mailboxes into Spaces and open Calendar, Tasks and Contacts across accounts.</p>
   <p><a href="https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail">Preview downloads</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md">Setup guide</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/avdebeer/lookout/tree/lookout-mail">Source code</a></p>
 </div>
 
@@ -20,11 +20,11 @@ Lookout Mail is an independent fork of [Nimbra](https://github.com/nimbra-mail/d
 
 One native **Tags** dropdown now holds local tags and available server tags. Its **+** opens the local tag editor. **Inbox Categories** uses the same dropdown style and has its own **+** for filters. Both work with the mouse or keyboard.
 
-The ribbon opens [global views](docs/LOOKOUT.md#global-views) in a local browser workspace. Choose accounts across Spaces for Calendar, Tasks and notes, Contacts, Chat, Files, Favourites and search. **Settings → Calendar → Auto Populate** is optional. This preview needs live testing before production use.
+The ribbon opens [global views](https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md#global-views) in a local browser workspace. Choose accounts across Spaces for Calendar, Tasks and notes, Contacts, Chat, Files, Favourites and search. **Settings → Calendar → Auto Populate** is optional. This preview needs live testing before production use.
 
 Open **Settings → Sidebar** to choose whether Inbox Categories, Mailbox and Tags appear. Use the arrows to collapse sections. **About** links to [Bear Metal Software](https://www.BearMetalSoftware.com), GitHub releases and the Nimbra contributors.
 
-Windows setup offers an optional local AI download. Read the [installation and privacy notes](docs/LOOKOUT.md#ai-and-privacy) before enabling it. Each desktop artifact includes a SHA256SUMS file for checking downloaded packages. Release signing and production approval are pending.
+Windows setup offers an optional local AI download. Read the [installation and privacy notes](https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md#ai-and-privacy) before enabling it. Each desktop artifact includes a SHA256SUMS file for checking downloaded packages. Release signing and production approval are pending.
 
 ### Download a test build
 
@@ -52,7 +52,7 @@ Build artifacts expire. For newer packages, check [GitHub Actions](https://githu
 | Area | Features |
 | --- | --- |
 | Mail | Compose, reply, forward, archive, snooze and print from the collapsible File, Home, View and Help ribbon. |
-| Organisation | Filter the loaded inbox by Team, Calendar, Newsletters or Other. Create, rename, apply and delete local labels. |
+| Organisation | Filter the loaded inbox by Team, Calendar, Newsletters or Other. Use **+** beside Inbox Categories to edit filters or beside Tags to manage local tags. |
 | Files | Save attachments, archive messages as EML, attach cloud files or insert a sharing link. |
 | Contacts and calendars | Look up CardDAV contacts, create CalDAV events and tasks, and add Talk meeting links. |
 | Collaboration | Share selected correspondence in Talk or create a Deck card from a message. |
