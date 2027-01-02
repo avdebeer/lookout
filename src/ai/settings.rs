@@ -129,6 +129,11 @@ impl Provider {
 pub struct Settings {
     /// Off until the user turns it on.
     pub on: bool,
+    pub search_terms: bool,
+    pub search_provider: Provider,
+    pub search_model: String,
+    pub search_base: String,
+    pub chat_summary: bool,
     pub provider: Provider,
     /// The local runtime's address (`OLLAMA`, `LM_STUDIO`, or another on this machine).
     pub local_base: String,
@@ -178,6 +183,11 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             on: false,
+            search_terms: false,
+            search_provider: Provider::Local,
+            search_model: String::new(),
+            search_base: String::new(),
+            chat_summary: false,
             provider: Provider::Local,
             local_base: OLLAMA.into(),
             local_model: String::new(),
@@ -1046,4 +1056,54 @@ fn cloud_model_via_localhost_needs_warning() {
     };
     assert!(!s.stays_local());
     assert!(s.needs_notice());
+}
+
+#[test]
+fn workspace_ai_is_opt_in() {
+    let mut s: Settings = serde_json::from_str("{}").unwrap();
+    assert!(!s.chat_summary && !s.search_terms);
+    s.provider = Provider::OpenAi;
+    s.acknowledged.push(s.provider);
+    assert!(!s.needs_notice());
+    s.acknowledged.clear();
+    assert!(s.needs_notice());
+}
+
+impl Settings {
+    pub fn assign_search(&mut self) {
+        self.search_provider = self.provider;
+        self.search_model = self.model_name().to_owned();
+        self.search_base = if self.provider == Provider::Custom {
+            self.custom_base.clone()
+        } else {
+            self.local_base.clone()
+        };
+        self.search_terms = true;
+    }
+    pub fn search_settings(&self) -> Self {
+        let mut s = self.clone();
+        s.on = self.search_terms;
+        s.provider = self.search_provider;
+        s.set_model(s.provider, self.search_model.clone());
+        match s.provider {
+            Provider::Local => s.local_base = self.search_base.clone(),
+            Provider::Custom => s.set_custom_base(self.search_base.clone()),
+            _ => {}
+        }
+        s
+    }
+}
+#[test]
+fn workspace_ai_routes_are_independent() {
+    let mut s = Settings {
+        local_model: "first".into(),
+        ..Default::default()
+    };
+    s.assign_search();
+    s.local_model = "second".into();
+    assert!(!s.on && s.search_settings().ready());
+    assert_eq!(s.search_settings().model_name(), "first");
+    s.on = true;
+    s.search_terms = false;
+    assert!(s.ready() && !s.search_settings().ready());
 }

@@ -293,6 +293,9 @@ impl Nimbra {
         if !self.settings.spaces.iter().any(|s| s.id == id) {
             return;
         }
+        self.work.current=None;
+        self.work.hidden.remove(id);
+        cx.notify();
         if id == self.settings.active_space_id() {
             return;
         }

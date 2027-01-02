@@ -31,6 +31,8 @@ def route(r):
  if path=='mail-calendar':return r.fulfill(json={'events':[],'skipped':0})
  if path=='open-account':return r.fulfill(json=True)
  if path=='local-search':return r.fulfill(json=[{'name':'Invoice','star':True,'detail':'Local hit'}])
+ if path=='ai-route':return r.fulfill(json={'external':False,'model':'local','destination':'localhost'})
+ if path=='result-summary':return r.fulfill(json={'text':'Summary of invoice'})
  if path=='expand':return r.fulfill(json={'text':'Bill\nStatement'})
  if path=='context' and mode=='categories':
   return r.fulfill(json={'manage':mode,'registry':{'categories':rules}})
@@ -161,11 +163,13 @@ with sync_playwright() as pw:
  nav('Chat');results(2)
  nav('Files');results(2)
  assert 'hidden' not in page.locator('article').inner_text()
- nav('Favourites');results(3)
  nav('Unified search');page.get_by_role('searchbox').fill('Invoice');page.get_by_role('searchbox').press('Enter');results(1)
  page.get_by_role('button',name='Suggest keywords').click()
  page.get_by_role('button',name='Statement').wait_for()
- assert json.loads(calls[-1][2])=={'query':'Invoice'} and not errors
+ assert json.loads(calls[-1][2])['query']=='Invoice' and not errors
+ page.get_by_role('button',name='Summarise results').click()
+ page.get_by_text('Summary of invoice',exact=False).wait_for()
+ assert 'Invoice' in json.loads(calls[-1][2])['text']
  mode=None
  print(len(calls),'desktop requests checked')
  page.route(BASE+'app',lambda r:r.fulfill(content_type='text/html',body='<div id="lookout" data-uid="me" data-base="'+BASE+'"></div>'))
@@ -173,4 +177,76 @@ with sync_playwright() as pw:
  click('browse');click('tab-tasks');click('syncTasks');click('tab-ai');assert el('provider').input_value()=='Nextcloud Assistant'
  assert not errors,errors
  print('Nextcloud web mode passed')
+ # Render the same local document as the native control. Mock only the
+ # platform's message transport. Real tokens, providers and mail never load.
+ embedded_calls=[]
+ from base64 import b64decode,b64encode
+ pane=b.new_page()
+ pane.set_default_timeout(5000)
+ pane.on('pageerror',lambda e:errors.append(str(e)))
+ def ipc(message):
+  packet=json.loads(message)
+  req=packet['request'];h=req['headers'];path=h.get('X-Path',req['route']);method=h.get('X-Method','POST')
+  data=b64decode(packet['data'])
+  embedded_calls.append((method,path,data,h))
+  result={}
+  if path=='/context':
+   result={'pin':'one','id':'one','uid':'me','tab':active,'registry':{'profiles':profiles[:1],'labels':[]},'sources':[],'providers':[],'spaces':[],'base':BASE,'space':'work'}
+   if active=='summary':result={'global':'summary','subjects':['Invoice','Sales report']}
+  elif path=='/ai-route':result={'model':'test','destination':'localhost','external':False}
+  elif path=='/mail-summary':result={'text':'Selected messages summarised'}
+  elif method=='PROPFIND':
+   result=dav([('calendars/me/work/','<c:calendar/>')]) if 'calendars/' in path else dav([('addressbooks/users/me/personal/','<a:addressbook/>')])
+  elif method=='REPORT':
+   result=dav([('calendars/me/work/item.ics','<c:calendar-data>'+ical.format('VEVENT')+'</c:calendar-data>')]) if 'calendars/' in path else dav([('addressbooks/users/me/personal/ada.vcf','<a:address-data>'+card+'</a:address-data>')])
+  elif path.startswith('ocs/'):
+   v={'email':'me@example.org'}
+   if '/room' in path:
+    v={'token':'room1','displayName':'Finance'}
+    if method=='GET':v=[v]
+   if '/chat/' in path:
+    v={'message':'Welcome','actorDisplayName':'Ada','timestamp':1700000000,'id':1}
+    if method=='GET':v=[v]
+    else:v.update(id=2,message=json.loads(data)['message'])
+   result={'ocs':{'meta':{'status':'ok'},'data':v}}
+  return [packet['id'],200,b64encode((result if isinstance(result,str) else json.dumps(result)).encode()).decode()]
+ pane.expose_function('nativeRequest',ipc)
+ def launch_tab(name):
+  global active
+  active=name
+  pane.goto('about:blank')
+  html='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'nonce-abc123\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'"><style>'+(APP/'css/style.css').read_text()+'</style><main id="lookout" class="embedded"></main>'
+  scripts=['window.ipc={postMessage: msg=>nativeRequest(msg).then(args=>window.nimbra.reply(...args))}',(APP/'js/ical.js').read_text(),(APP.parents[1]/'src/workspace_ipc.js').read_text(),(APP/'js/workspace.js').read_text()]
+  pane.set_content(html+''.join('<script nonce="abc123">'+s+'</script>' for s in scripts))
+ def control(k):return pane.locator('#lo-'+k)
+ def press(k):control(k).click()
+ def approve(accept=True):pane.locator('dialog').get_by_text('Continue' if accept else 'Cancel',exact=True).click()
+ launch_tab('calendar')
+ control('events').get_by_text('Check in',exact=False).first.wait_for()
+ press('pickGuests');control('guestBook').get_by_text('Add',exact=True).click()
+ control('delivery').select_option('both')
+ pane.get_by_label('Talk ID for Ada',exact=False).fill('ada')
+ control('event').fill('Lab meeting')
+ press('schedule');approve(False)
+ pane.locator("#lo-schedule:enabled").wait_for()
+ assert not any(m=='PUT' or '/room' in p for m,p,d,h in embedded_calls)
+ press('schedule');approve()
+ pane.locator("#lo-schedule:enabled").wait_for()
+ assert any(m=='PUT' and b'mailto:ada@example.org' in d and b'/call/room1' in d for m,p,d,h in embedded_calls),control('status').inner_text()
+ assert any('/chat/room1' in p and 'Lab meeting' in json.loads(d)['message'] for m,p,d,h in embedded_calls)
+ assert any('/room?' in p and json.loads(d)['roomType']==2 for m,p,d,h in embedded_calls)
+ control('events').get_by_text('Delete event').click();approve()
+ pane.locator("#lo-events .lo-row").wait_for(state="detached")
+ assert any(m=='DELETE' and h.get('X-Match')=='"v1"' for m,p,d,h in embedded_calls)
+ launch_tab('talk')
+ control('history').get_by_text('Welcome').wait_for()
+ control('history').get_by_text('Reply').click()
+ control('chatText').fill('Hello Ada');press('send')
+ control('history').get_by_text('Hello Ada').wait_for()
+ assert any('/chat/room1' in p and m=='POST' and json.loads(d).get('replyTo')==1 for m,p,d,h in embedded_calls)
+ launch_tab('summary')
+ pane.get_by_text('Summarise selected mail').click();approve()
+ pane.get_by_text('Selected messages summarised').wait_for()
+ assert not errors,errors
+ print('Embedded calendar, invitation, Talk and summary tests passed')
  b.close()

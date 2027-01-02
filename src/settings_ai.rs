@@ -119,10 +119,70 @@ impl SettingsWindow {
                     })),
             )],
         )];
-        if !settings.on {
-            out.push(self.ai_facts(t));
-            return out;
+        let search = settings.search_settings();
+        let role = |s: &ai_settings::Settings| {
+            format!(
+                "{} · {} · {}",
+                provider_name(s.provider),
+                if s.model_name().is_empty() {
+                    "choose a model"
+                } else {
+                    s.model_name()
+                },
+                if s.stays_local() {
+                    "on this computer"
+                } else {
+                    "external processing"
+                }
+            )
+        };
+        let writing = format!("Writing and selected email summaries · {}", role(&settings));
+        let mut roles = vec![
+            div()
+                .p(dp(10.))
+                .text_color(if settings.stays_local() {
+                    t.text2
+                } else {
+                    t.rose
+                })
+                .child(writing)
+                .into_any_element(),
+        ];
+        let assigned = !settings.search_model.is_empty();
+        let name = if assigned {
+            role(&search)
+        } else {
+            "No model assigned".into()
+        };
+        roles.push(row(
+            t,
+            "Search AI",
+            &name,
+            switch(t, "ai-search-terms", settings.search_terms)
+                .aria_label("Search AI")
+                .stop(self.stops.get("ai-search-terms", cx).round(10.5), t)
+                .on_click(cx.listener(move |_, _, _, cx| {
+                    ai_settings::change(|s| {
+                        if assigned {
+                            s.search_terms = !s.search_terms
+                        } else if s.missing().is_none() && !s.provider.is_cli() {
+                            s.assign_search()
+                        }
+                    });
+                    cx.notify()
+                })),
+        ));
+        roles.push(row(t,"Use current model for Search","Choose a provider and model below, then assign it. You can change Writing afterwards. Search supports local and API models.",
+            button(t,ButtonKind::Secondary,"Assign to Search",None).id("ai-assign-search").a11y_button("Assign to Search")
+            .when(settings.missing().is_some()||settings.provider.is_cli(),|d|d.opacity(0.45))
+            .on_click(cx.listener(|_,_,_,cx|{
+                ai_settings::change(|s|if s.missing().is_none() && !s.provider.is_cli(){s.assign_search()});
+                cx.notify()
+            }))));
+        if assigned && !search.stays_local() {
+            roles.push(div().p(dp(10.)).text_color(t.rose).child("ⓘ External service. Search words or result excerpts may leave your computer. You will be asked before each request.").into_any_element());
         }
+        out.push(group(t, Some("AI assignments"), roles));
         let provider = settings.provider;
         // On, but it can't answer yet: say what's missing. Until it's fixed, none of it shows
         // in the mail.
@@ -296,6 +356,58 @@ impl SettingsWindow {
             )],
         ));
 
+        let mut privacy = Vec::new();
+        for (id, label, detail, value) in [(
+            "ai-chat-summary",
+            "Summarise Chat",
+            "Allow on-demand summaries of the last 50 loaded messages using the local model.",
+            settings.chat_summary,
+        )] {
+            privacy.push(row(
+                t,
+                label,
+                detail,
+                switch(t, id, value)
+                    .aria_label(label)
+                    .aria_description(detail)
+                    .stop(self.stops.get(id, cx).round(10.5), t)
+                    .on_click(cx.listener(move |_, _, _, cx| {
+                        ai_settings::change(|s| match id {
+                            "ai-chat-summary" => s.chat_summary = !s.chat_summary,
+                            _ => unreachable!(),
+                        });
+                        cx.notify()
+                    })),
+            ));
+        }
+        let approved = !settings.acknowledged.is_empty()
+            || !settings.ask_acknowledged.is_empty()
+            || !settings.voice_acknowledged.is_empty();
+        privacy.push(row(t,"External processing approvals",if approved{"Forget past mail, voice and Ask approvals on this device. Provider keys are retained."}else{"No saved approvals on this device."},
+            button(t,ButtonKind::Secondary,"Reset approvals",None).id("ai-reset").a11y_button("Reset approvals")
+            .on_click(cx.listener(|_,_,_,cx|{
+                ai_settings::change(|s|{s.acknowledged.clear();s.ask_acknowledged.clear();s.voice_acknowledged.clear()});
+                cx.notify()
+            }))));
+        let local = if settings.provider == Provider::Local
+            && settings.stays_local()
+            && settings.ready()
+        {
+            format!(
+                "Chat uses {} on this computer. The Nextcloud & AI message tool has its own provider selector.",
+                settings.model_name()
+            )
+        } else {
+            "Select a local provider and an installed offline model to use Chat AI. The Nextcloud & AI message tool has its own provider selector.".into()
+        };
+        privacy.push(
+            div()
+                .p(dp(12.))
+                .text_color(t.text2)
+                .child(local)
+                .into_any_element(),
+        );
+        out.push(group(t, Some("Workspace AI and privacy"), privacy));
         out.push(self.ai_try_group(t, cx));
         out.push(self.ai_facts(t));
         out

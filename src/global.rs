@@ -1,13 +1,7 @@
 // A global window has a read-only capability. Writes require opening a separate
 // workspace pinned to the chosen account. Credentials never enter its page.
 const GLOBAL_TABS: [&str; 7] = [
-    "calendar",
-    "tasks",
-    "contacts",
-    "talk",
-    "files",
-    "favourites",
-    "search",
+    "calendar", "tasks", "contacts", "talk", "files", "search", "summary",
 ];
 
 fn global_path(path: &str, method: &str, uid: &str) -> bool {
@@ -41,8 +35,8 @@ fn global_path(path: &str, method: &str, uid: &str) -> bool {
 }
 
 impl WindowData {
-    fn global_read(&self, r: &Request, buf: &[u8]) -> Result<Reply> {
-        match r.url() {
+    fn global_read(&self, r: &WorkspaceRequest, buf: &[u8]) -> Result<Reply> {
+        match r.route.as_str() {
             "/context" => return ok(self.meta.clone()),
             "/mail-calendar" => {
                 ensure!(
@@ -118,13 +112,21 @@ impl WindowData {
                 return ok(json!(hits.iter().map(|m| json!({"name":m.subject,"detail":format!("{} · {}",m.sender,m.snippet),"star":m.starred,
                     "link":m.latest_message_id.as_deref().and_then(crate::links::message_link)})).collect::<Vec<_>>()));
             }
-            "/expand" => {
+            "/ai-route" | "/expand" | "/result-summary" | "/mail-summary" => {
+                return self.ai_request(&r.route, buf);
+            }
+            "/open-message" => {
                 let v: V = serde_json::from_slice(buf)?;
-                let q = field(&v, "query")?;
-                ensure!(!q.is_empty() && q.len() <= 512, "Enter a shorter search");
-                return ai(
-                    json!({"provider":"Ollama","model":"qwen2.5:1.5b","prompt":format!("Suggest three short alternative search terms, one per line, for this search. Do not answer the question. Search: {q}")}),
+                let link = field(&v, "link")?;
+                ensure!(
+                    crate::links::parse(link).is_some(),
+                    "Invalid message reference"
                 );
+                let (tx, _) = oneshot::channel();
+                self.tx
+                    .unbounded_send((format!("message:{link}"), vec![], tx))
+                    .map_err(|_| anyhow::anyhow!("Tab closed"))?;
+                return ok(json!(true));
             }
             "/open-account" => {
                 let v: V = serde_json::from_slice(buf)?;
@@ -135,9 +137,19 @@ impl WindowData {
                         && self.allowed_profile(id).is_ok(),
                     "Account or tab unavailable"
                 );
+                let room = v["room"].as_str().unwrap_or_default();
+                ensure!(
+                    room.is_empty()
+                        || (tab == "talk"
+                            && room.len() <= 128
+                            && room
+                                .bytes()
+                                .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')),
+                    "Invalid room ID"
+                );
                 let (tx, rx) = oneshot::channel();
                 self.tx
-                    .unbounded_send((format!("pinned:{tab}:{id}"), vec![], tx))
+                    .unbounded_send((format!("pinned:{tab}:{id}"), room.as_bytes().to_vec(), tx))
                     .map_err(|_| anyhow::anyhow!("Window closed"))?;
                 ensure!(
                     futures::executor::block_on(rx).unwrap_or(false),

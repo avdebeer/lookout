@@ -2,7 +2,7 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
  <id>lookout</id><name>Lookout Mail</name><summary>Turn correspondence into Nextcloud work</summary>
  <description>Work with files, contacts, invitations, tasks, Talk, Deck and Assistant in a shared workspace with Lookout Mail desktop.</description>
- <version>2.0.0</version><licence>agpl</licence><author>Lookout Mail contributors</author><namespace>Lookout</namespace><category>office</category>
+ <version>2.0.1</version><licence>agpl</licence><author>Lookout Mail contributors</author><namespace>Lookout</namespace><category>office</category>
  <dependencies><nextcloud min-version="30" max-version="35"/></dependencies>
  <navigations><navigation><name>Lookout Mail</name><route>lookout.page.index</route><icon>app.svg</icon><order>25</order></navigation></navigations>
 </info>

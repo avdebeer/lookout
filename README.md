@@ -1,28 +1,29 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/avdebeer/lookout/29636dbaae224f92efc6cd41986caf945247f769/assets/LookoutMail.png" width="128" height="128" alt="Lookout Mail lighthouse and envelope">
-  <h1>Lookout Mail v2.0</h1>
+  <h1>Lookout Mail v2.0.1</h1>
   <p><strong>Desktop email for Windows, Linux and macOS</strong><br>
   Organise mailboxes into Spaces and open Calendar, Tasks and Contacts across accounts.</p>
   <p><a href="https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail">Preview downloads</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md">Setup guide</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/avdebeer/lookout/tree/lookout-mail">Source code</a></p>
 </div>
 
 <!-- lookout-build -->
-**Latest preview build** · 2.0.0 · [Build #21, attempt 1](https://github.com/avdebeer/lookout/actions/runs/53268660080) · [Source `7ee1ecd`](https://github.com/avdebeer/lookout/commit/7ee1ecdfcc847c8652e297e48ba400181ae074d7)
+[Current preview status and downloads](https://github.com/avdebeer/lookout/actions/workflows/lookout.yml?query=branch%3Alookout-mail)
 <!-- /lookout-build -->
 
-## Try the Lookout Mail 2.0.0 preview
+## Try the Lookout Mail 2.0.1 preview
 
 Lookout Mail is an independent fork of [Nimbra](https://github.com/nimbra-mail/desktop). You can use it as a standalone mail client or connect Nextcloud accounts to turn an email into a calendar event, save attachments to Files or share a discussion in Talk.
 
 > **Development preview.** The Lookout Mail application is on the [`lookout-mail` branch](https://github.com/avdebeer/lookout/tree/lookout-mail), pending [pull request #1](https://github.com/avdebeer/lookout/pull/1). The application code on `main` still reflects the upstream version. Use a test mailbox and back up important data before trying the preview.
 
-### What changed in 2.0.0
+### What changed in 2.0.1
 
-One native **Tags** dropdown now holds local tags and available server tags. Its **+** opens the local tag editor. **Inbox Categories** uses the same dropdown style and has its own **+** for filters. Both work with the mouse or keyboard.
+- **Desktop tabs.** Calendar, Tasks and notes, Contacts, Chat, Files and Search open below the ribbon. Close a tab with ×. The first Space stays open. The layers button restores hidden Spaces without changing account assignments.
+- **Meetings.** Open Calendar, choose **New event** for an account and select contacts. Send invitations by email, Talk direct message or both. Generate a private video link or explicitly enable guest access. Nextcloud handles email delivery.
+- **Chat.** Open a conversation to load history, reply, search loaded messages and check for new messages. Chat summaries require a local model and explicit opt-in.
+- **AI controls.** In **Settings → AI**, assign a configured model to Search, then select the model for Writing. Each can be switched off independently. Summarise matching excerpts in Search or select up to 50 mail rows and choose **Home → Summarise**. Review the processing destination before continuing.
 
-The ribbon opens [global views](https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md#global-views) in a local browser workspace. Choose accounts across Spaces for Calendar, Tasks and notes, Contacts, Chat, Files, Favourites and search. **Settings → Calendar → Auto Populate** is optional. This preview needs live testing before production use.
-
-Open **Settings → Sidebar** to choose whether Inbox Categories, Mailbox and Tags appear. Use the arrows to collapse sections. **About** links to [Bear Metal Software](https://www.BearMetalSoftware.com), GitHub releases and the Nimbra contributors.
+See the [desktop guide](https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md#global-views) for account filtering, meeting permissions and AI limits. Global tabs use embedded web views. The separate message and draft integration still uses a browser.
 
 Windows setup offers an optional local AI download. Read the [installation and privacy notes](https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md#ai-and-privacy) before enabling it. Each desktop artifact includes a SHA256SUMS file for checking downloaded packages. Release signing and production approval are pending.
 
@@ -32,7 +33,7 @@ Sign in to GitHub, select a run with a successful job for your platform in [prev
 
 | Package | What to do |
 | --- | --- |
-| Windows | Run `LookoutMail-Setup-2.0.0.exe` from the extracted folder. |
+| Windows | Run `LookoutMail-Setup-2.0.1.exe` from the extracted folder. |
 | Linux | Choose the package for your distribution. |
 | macOS (Intel x86_64) | Download `LookoutMail-macOS` and extract `LookoutMail-macOS.zip`. This preview uses ad hoc signing and is not notarized. |
 | Nextcloud companion | Optional web app for Nextcloud administrators. The desktop connector works independently. |

@@ -5,8 +5,10 @@
     const root = document.getElementById('lookout')
     if (!root) return
     const native = !root.dataset.uid
+    const embedded = !!window.nimbra?.request && root.classList.contains('embedded')
+    const uuid = () => crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), v=>v.toString(16).padStart(2,'0')).join('')
     const secret = location.hash.slice(1)
-    if (native) history.replaceState(null, '', location.pathname)
+    if (native && !embedded) window.history.replaceState(null, '', location.pathname)
     const $ = id => root.querySelector('#lo-' + id),
       val = id => $(id).value.trim(),
       set = (id, v) => $(id).value = v ?? ''
@@ -69,13 +71,23 @@ ${field('find','Search names, addresses and groups','search')}<div id="lo-cards"
 <h3>Contact editor</h3>${line(field('person','Full name'),field('address','Email','email'))+field('groups','Groups, comma separated')+field('picture','Photo · JPEG or PNG','file')+line(btn('from','Use email sender'),btn('saveContact','Create contact',true))}
 ${line(select('group','Distribution group'),btn('addGroup','Use group in draft'))}`)}
 ${panel('calendar','Calendar',`${line(btn('syncCal','Sync calendars',true),select('cal','Calendar'),btn('importInvite','Import selected .ics'))}
-${field('event','Event title')+line(field('start','Starts','datetime-local'),field('end','Ends','datetime-local'))+line(field('attendees','Invitees, comma separated'),field('alarm','Reminder in minutes','number'))+field('meeting','Meeting link','url')+line(btn('newEvent','Create event',true),btn('schedule','Create Talk meeting and event'))}
-<h3>Invitations and events</h3><p>Responses update your attendee entry. Your calendar server handles delivery.</p><div id="lo-events"></div>`)}
+${field('event','Event title')+line(field('start','Starts','datetime-local'),field('end','Ends','datetime-local'))+line(field('attendees','Additional email addresses, comma separated'),field('alarm','Reminder in minutes','number'))+field('place','Location')+area('agenda','Agenda',3)+line(btn('pickGuests','Select contacts'),field('findGuest','Find a contact','search'),select('delivery','Invite via'))}
+<div id="lo-guestBook"></div><div id="lo-guests"></div>
+<label class="lo-check"><input type="checkbox" id="lo-guestLink"> Allow guests with the video link</label>
+${field('meeting','Meeting link','url')+line(btn('newEvent','Create event',true),btn('schedule','Create Talk meeting and event'))}
+<div id="lo-savedLink"></div><h3>Invitations and events</h3><p>Responses update your attendee entry. Your calendar server handles delivery.</p><div id="lo-events"></div>`)}
 ${panel('tasks','Tasks',`${line(btn('syncTasks','Sync task lists',true),select('list','Task list'))}
 ${field('task','Task title')+line(field('due','Due','datetime-local'),field('remind','Reminder in minutes','number'))+field('assign','Assign to email (optional)','email')+area('notes','Notes')+btn('newTask','Create linked task',true)}
 <h3>Open and completed tasks</h3><div id="lo-todos"></div>`)}
-${panel('talk','Talk',`${line(btn('rooms','Load conversations',true),select('room','Conversation'))+line(field('peer','Nextcloud user ID'),btn('chat','Start conversation'))+line(field('roomName','Meeting name'),btn('meet','Create public meeting'))}
-<div id="lo-call"></div>${area('chatText','Review before sending',6)+line(btn('send','Send message',true),btn('sendFile','Share selected cloud file'),btn('sendSource','Upload and share source'))}`)}
+${panel('talk','Chat',`<div class="lo-chat"><aside>
+${line(btn('rooms','Refresh',true),select('room','Conversation'))+field('filterRooms','Find conversation','search')}
+<div id="lo-roomList"></div>
+${field('peer','Nextcloud user ID')+btn('chat','Start conversation')+field('roomName','Meeting name')+btn('meet','Create public meeting')}
+</aside><div>
+${line(field('chatFilter','Search loaded messages','search'),btn('older','Earlier messages'),btn('digestChat','AI summary'))}
+<small id="lo-live"></small><div class="lo-answer" id="lo-transcript"></div><div id="lo-history" role="log"></div>
+<span id="lo-reply"></span>${btn('cancelReply','Cancel reply')+area('chatText','Message',3)+line(btn('send','Send message',true),btn('sendFile','Share selected cloud file'),btn('sendSource','Upload and share source'))}
+<div id="lo-call"></div></div></div>`)}
 ${panel('deck','Deck',`${line(btn('boards','Load boards',true),select('board','Board'),select('stack','Stack'))}
 ${field('title','Card title')+area('description','Description')+line(field('member','Assignee user ID'),field('follow','Follow-up due','datetime-local'))+line(btn('newCard','Create linked card',true),btn('cardFile','Add source to created card'))}<div id="lo-created"></div>`)}
 ${panel('ai','AI assistant',`<p id="lo-aiNote" role="status"></p><button type="button" id="lo-aiInfo" hidden>ⓘ External service</button>
@@ -124,11 +136,12 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       if ([...$(id).options].some(x => x.value === before)) set(id, before)
     }
     const copy = async s => {
+      if(embedded){await ask('Select and copy this link',s);return ''}
       await navigator.clipboard.writeText(s);
       return 'Copied.'
     }
     async function checked(res) {
-      if (!res.ok) {
+      if (!res.ok && res.status!==304) {
         const msg = res.status === 400 && native ? await res.clone().text() : ''
         throw Error((msg && !msg.includes('<') && msg.length < 240 ? msg : 'HTTP ' + res.status + ' · ' + ({
           401: 'Sign in again.',
@@ -141,7 +154,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       }
       return res
     }
-    const local = async (path, body = {}, headers = {}) => checked(await fetch('/' + path, {
+    const local = async (path, body = {}, headers = {}) => checked(embedded ? await window.nimbra.request(path, body instanceof Blob ? body : JSON.stringify(body), headers) : await fetch('/' + path, {
       method: 'POST',
       headers: {
         'X-Lookout': secret,
@@ -164,10 +177,48 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       sources: [],
       providers: []
     }
+    const ask = (message,initial) => {
+      if (!embedded) return Promise.resolve(initial===undefined ? confirm(message) : prompt(message,initial))
+      return new Promise(resolve=>{
+        const modal=document.createElement('dialog'), label=document.createElement('p')
+        const field=document.createElement('input'),cancel=document.createElement('button'),ok=document.createElement('button')
+        label.textContent=message
+        cancel.textContent='Cancel';ok.textContent='Continue';ok.className='primary'
+        modal.append(label)
+        if(initial!==undefined){field.value=initial;modal.append(field)}
+        modal.append(cancel,ok);root.append(modal)
+        cancel.onclick=()=>modal.close('no')
+        ok.onclick=()=>modal.close('yes')
+        modal.onclose=()=>{modal.remove();resolve(initial===undefined ? modal.returnValue==='yes' : modal.returnValue==='yes'?field.value:null)}
+        modal.showModal()
+      })
+    }
+    async function aiAction(action,description,payload){
+      const route=await api('ai-route')
+      const where=route.external?'External processing. The provider may retain this content.':'Local endpoint.'
+      if(!await ask(where+' Send '+description+' to '+route.model+' ('+route.destination+')?'))return
+      return api(action,{...payload,route,confirmed:true})
+    }
+    if(ctx.global==='summary'){
+      const grid=root.querySelector('.lo-grid'), box=document.createElement('article'),result=document.createElement('p')
+      const title=document.createElement('h2')
+      title.textContent='Email summary · '+ctx.subjects.length+' selected'
+      result.className='lo-answer'
+      grid.replaceChildren(box);grid.style.gridTemplateColumns='1fr'
+      box.append(title,button('Summarise selected mail',async()=>{
+        const answer=await aiAction('mail-summary','the text of these selected messages or conversations',{})
+        if(answer)result.textContent=(answer.partial?'Some long messages were shortened.\n':'')+answer.text
+      }),result)
+      for(const subject of ctx.subjects){
+        const line=document.createElement('p');line.textContent=subject;box.append(line)
+      }
+      status('Uses Writing AI. Attachments are excluded. Verify generated summaries.')
+      return
+    }
     // Global tabs are available only from an explicitly opened desktop window.
     // Per-account operations are handled in a new, pinned session.
     async function globalView() {
-      const sections = {calendar:'Calendar',tasks:'Tasks & notes',contacts:'Contacts',talk:'Chat',files:'Files',favourites:'Favourites',search:'Unified search'}
+      const sections = {calendar:'Calendar',tasks:'Tasks & notes',contacts:'Contacts',talk:'Chat',files:'Files',search:'Unified search'}
       const accounts = [...ctx.cloud, ...ctx.mail.map(a=>({...a,mail:true}))]
       const selected = new Set(accounts.map(a=>a.id))
       const I = window.ICAL
@@ -199,9 +250,9 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       const reload = button('Refresh',load)
       const expand = button('Suggest keywords',async()=>{
         const query = requireValue(input.value.trim(),'Enter a search term.')
-        if (!confirm('Send only these search words to Qwen via Ollama on this computer? No results or messages are sent.')) return
+
         const ticket=generation
-        const answer=await api('expand',{query})
+        const answer=await aiAction('expand','only your search words',{query});if(!answer)return
         if(ticket!==generation || query!==input.value.trim())return
         suggestions.replaceChildren()
         for(const term of answer.text.split('\n').map(t=>t.replace(/^[-*\d. ]+/,'').trim()).filter(Boolean).slice(0,3)){
@@ -211,11 +262,19 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       for(const label of ['All tasks','Open','Due today','Next seven days','Overdue','Not started','Completed']) task.add(new Option(label,label))
       task.setAttribute('aria-label','Task status')
       task.onchange=draw
-      input.oninput=()=>{suggestions.replaceChildren();if(mode==='search'){generation++;records=[];list.replaceChildren();summary.textContent='Press Enter to search.'}else draw()}
-      bar.append(input,task,reload,expand)
+      input.oninput=()=>{suggestions.replaceChildren();if(mode==='search'){generation++;excerpts=[];records=[];list.replaceChildren();summary.textContent='Press Enter to search.'}else draw()}
+      let excerpts=[]
+      const digest=button('Summarise results',async()=>{
+        const ticket=generation
+        requireValue(excerpts.length,'Run a search with matching results first.')
+        const answer=await aiAction('result-summary','the first '+excerpts.length+' matching titles and excerpts',{text:excerpts.join('\n')})
+        if(!answer||ticket!==generation)return
+        suggestions.replaceChildren(el('div','AI summary · '+excerpts.length+' results · Verify against the sources.\n'+answer.text,'lo-answer'))
+      })
+      bar.append(input,task,reload,expand,digest)
       const month=el('div',null,'lo-month')
       page.append(title,bar,suggestions,tools,actions,summary,month,list)
-      const mailEnabled=()=>['search','favourites'].includes(mode)||(mode==='calendar'&&ctx.autoCalendar)
+      const mailEnabled=()=>(mode==='search')||(mode==='calendar'&&ctx.autoCalendar)
       const date = el('input'), period = el('select')
       date.type='date';date.setAttribute('aria-label','Calendar date')
       const ymd = d=>dateInput(d).slice(0,10)
@@ -240,8 +299,8 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       }
       tools.append(button('Previous',()=>step(-1)),button('Today',()=>step(0)),button('Next',()=>step(1)),date,period)
       date.onchange=period.onchange=()=>reload.click()
-      const source = (a,tab)=>async()=>{
-        await api('open-account',{id:a.id,tab})
+      const source = (a,tab,room)=>async()=>{
+        await api('open-account',{id:a.id,tab,room})
         return 'Opened '+name(a)+' · '+sections[tab]
       }
       function choices(){
@@ -258,8 +317,8 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         else filters.append(el('p','Add an account in Settings → Accounts.'))
         for(const a of eligible){
           add(a)
-          if(!a.mail && selected.has(a.id) && !['search','favourites'].includes(mode)){
-            const b=button('Manage · '+name(a),source(a,mode));b.title=profile(a);actions.append(b)
+          if(!a.mail && selected.has(a.id) && !(mode==='search')){
+            const b=button((mode==='calendar'?'New event · ':mode==='talk'?'Open Chat · ':'Manage · ')+name(a),source(a,mode));b.title=profile(a);actions.append(b)
           }
         }
       }
@@ -267,11 +326,11 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         mode=k;title.textContent=sections[k];document.title=sections[k]+' · Lookout Mail'
         for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===sections[k]))
         input.value='';input.placeholder=k==='search'?'Search mail and Nextcloud':'Filter this view'
-        task.hidden=k!=='tasks';tools.hidden=k!=='calendar';expand.hidden=k!=='search'
+        task.hidden=k!=='tasks';tools.hidden=k!=='calendar';digest.hidden=expand.hidden=k!=='search'
         reload.textContent=k==='search'?'Search':'Refresh';suggestions.replaceChildren()
         choices();return load()
       }
-      for(const [k,v] of Object.entries(sections)) nav.append(button(v,()=>show(k)))
+      if(!embedded)for(const [k,v] of Object.entries(sections)) nav.append(button(v,()=>show(k)))
       const tags=(node,key)=>Array.from(node.getElementsByTagNameNS('*',key))
       const txt=(node,key)=>tags(node,key)[0]?.textContent||''
       const read=(a,path,method='GET',query='')=>local('global-read',new Blob([query]),{'X-Account':a.id,'X-Path':path,'X-Method':method})
@@ -306,14 +365,14 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
             if(result.skipped)throw Error(result.skipped+' invitations unavailable or over size limit')
             return
           }
-          const hits=await api('local-search',{id:a.id,query:k==='favourites'?'is:starred':q})
-          for(const h of hits) if(k!=='favourites'||h.star)push(h)
+          const hits=await api('local-search',{id:a.id,query:q})
+          for(const h of hits) push(h)
           return
         }
         if(k==='talk'){
           const out=await (await read(a,'ocs/v2.php/apps/spreed/api/v4/room?format=json')).json()
           requireValue(out.ocs?.meta?.status==='ok','Talk unavailable')
-          for(const r of out.ocs.data)push({name:r.displayName||r.token,detail:r.lastMessage?.message||'',link:new URL('index.php/call/'+enc(r.token),a.base).href,star:r.isFavorite})
+          for(const r of out.ocs.data)push({room:r.token,name:r.displayName||r.token,detail:[r.unreadMessages?r.unreadMessages+' unread':'',r.lastMessage?.message].filter(Boolean).join(' · '),link:new URL('index.php/call/'+enc(r.token),a.base).href,star:r.isFavorite})
           return
         }
         if(k==='files'){
@@ -361,13 +420,13 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         const q=input.value.trim().toLowerCase()
         const today=ymd(new Date()), next=new Date();next.setDate(next.getDate()+7)
         const visible=records.filter(r=>{
-          if(mode==='favourites'&&!r.star)return false
           if(mode==='tasks'){
             const d=r.when&&ymd(r.when),done=r.state==='COMPLETED'
             if(!({'All tasks':true,Open:!done,'Due today':!done&&d===today,'Next seven days':!done&&d>=today&&d<ymd(next),Overdue:!done&&d<today,'Not started':!r.state||r.state==='NEEDS-ACTION',Completed:done})[task.value])return false
           }
           return (mode==='search'&&r.a.mail)||[r.name,r.detail].join(' ').toLowerCase().includes(q)
         }).sort((a,b)=>(a.when||Infinity)-(b.when||Infinity)||a.name.localeCompare(b.name))
+        excerpts=visible.slice(0,30).map((r,i)=>('['+(i+1)+'] '+r.name+' — '+r.detail).slice(0,450))
         summary.textContent=visible.length+' items'+(failures.length?' · Incomplete results. '+failures.join(' · '):'')
         month.replaceChildren()
         if(mode==='calendar' && period.value!=='Day'){
@@ -395,16 +454,18 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
           const item=el('div',null,'lo-row '+tint(r.a)), info=el('div',null,'grow')
           info.append(el('small',profile(r.a)+' · '+(r.a.mail?'Mail':sections[r.k])),el('strong',r.name||'(Untitled)'),el('span',r.detail))
           item.append(info)
-          if(r.link && (r.a.mail?r.link.startsWith('lookout-mail:'):r.link.startsWith(r.a.base))){
+          if(embedded && r.a.mail && r.link?.startsWith('lookout-mail:'))item.append(button('Open email',()=>api('open-message',{link:r.link})))
+          if(!embedded && r.link && (r.a.mail?r.link.startsWith('lookout-mail:'):r.link.startsWith(r.a.base))){
             const link=el('a',r.k==='files'?'Show folder':'Open')
             link.href=r.link;link.target='_blank';link.rel='noopener noreferrer';item.append(link)
           }
-          if(!r.a.mail)item.append(button('Manage',source(r.a,r.k)))
+          if(!r.a.mail)item.append(button(r.room?'Open Chat':'Manage',source(r.a,r.k,r.room)))
           list.append(item)
         }
         if(visible.length>500)list.append(el('p','Showing 500 items. Narrow the filter.'))
       }
       async function load(){
+        excerpts=[];suggestions.replaceChildren()
         const ticket=++generation
         records=[];failures=[];month.replaceChildren();list.replaceChildren();summary.textContent=''
         const q=input.value.trim()
@@ -412,7 +473,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         status('Refreshing selected accounts…')
         for(const a of accounts){
           if(!selected.has(a.id))continue
-          const kinds=a.mail?(mailEnabled()?[mode]:[]):mode==='search'?['contacts','calendar','tasks','talk','files']:mode==='favourites'?['talk','files']:[mode]
+          const kinds=a.mail?(mailEnabled()?[mode]:[]):mode==='search'?['contacts','calendar','tasks','talk','files']:[mode]
           for(const k of kinds){
             if(ticket!==generation)return
             try{await collect(a,k,q,ticket)}catch(e){if(ticket===generation)failures.push(name(a)+' / '+sections[k]+' · '+e.message)}
@@ -423,6 +484,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         status('Choose Manage to edit in one account. '+(mode==='files'?'Showing the top level. Open a folder to browse in Nextcloud.':'Refresh to check for changes.'))
       }
       await show(mode)
+      if(embedded) window.addEventListener('lookout-resume',()=>{if(mode!=='search')load()})
       if(ctx.autoCalendar)setInterval(()=>{
         if(!document.hidden && mode==='calendar' && !$('status').textContent.startsWith('Refreshing')) load()
       },300000)
@@ -516,7 +578,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         if (!active) item.append(button('Use account', async () => {
           if (!confirm('Switch accounts and reset this workspace? Unsaved edits will be lost.')) return
           await api('select',{id:p.id})
-          history.replaceState(null,'',location.pathname+'#'+secret)
+          window.history.replaceState(null,'',location.pathname+'#'+secret)
           location.reload()
         }))
       }
@@ -537,7 +599,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       if(ctx.manage){
         root.querySelector('nav').hidden=true
         root.querySelector('.lo-grid').style.gridTemplateColumns='1fr'
-        $('context').hidden=true
+      $('context').hidden=true
         $('connect').hidden=ctx.manage==='labels'
       }
     }
@@ -725,7 +787,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
     on('upload', async () => 'Saved ' + await upload())
     on('archive', async () => 'Archived ' + await upload(0))
     on('bundle', async () => {
-      const dir = child(val('folder'), (val('subject').replace(/[\\/:*?"<>|]/g, '-').slice(0, 72) || 'Email') + ' ' + crypto.randomUUID().slice(0, 8))
+      const dir = child(val('folder'), (val('subject').replace(/[\\/:*?"<>|]/g, '-').slice(0, 72) || 'Email') + ' ' + uuid().slice(0, 8))
       await cloud(files(dir), 'MKCOL')
       set('folder', dir)
       for (let i = 0; i < ctx.sources.length; i++) {
@@ -753,6 +815,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       const link = safeURL(url),
         a = document.createElement('a');
       a.href = link;
+      if(embedded)a.onclick=e=>{e.preventDefault();ask('Copy this link',link)}
       a.textContent = link;
       a.target = '_blank';
       a.rel = 'noreferrer'
@@ -764,14 +827,14 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
     $('sendLink').hidden = !ctx.draft
     on('sendLink', async () => {
       const f = requireValue($('source').selectedOptions[0], 'Select a source file')
-      if (!confirm('Upload ' + f.text + ' to ' + val('folder') + ' and insert a public read link in this draft?')) return 'Cancelled.'
+      if (!await ask('Upload ' + f.text + ' to ' + val('folder') + ' and insert a public read link in this draft?')) return 'Cancelled.'
       await upload()
       return share(false, true)
     })
     async function share(drop, insert = false) {
       const path = selected();
       requireValue(path !== '/', 'Choose a specific item first')
-      if (!insert && !confirm('Create a public ' + (drop ? 'upload-only' : 'read') + ' link for ' + path + '?')) return 'Cancelled.'
+      if (!insert && !await ask('Create a public ' + (drop ? 'upload-only' : 'read') + ' link for ' + path + '?')) return 'Cancelled.'
       const data = {
         path,
         shareType: 3,
@@ -791,7 +854,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       clear('shares');
       for (const s of await json(shares))
         if (Number(s.share_type) === 3) row('shares', s.path + ' · ' + (s.expiration || 'No expiry'), button('Show', () => showLink('result', s.url)), button('Revoke', async () => {
-          if (confirm('Revoke link ' + s.id + ' for ' + s.path + '?')) {
+          if (await ask('Revoke link ' + s.id + ' for ' + s.path + '?')) {
             await json(shares + '/' + enc(s.id), 'DELETE');
             clear('result');
             clear('shares');
@@ -905,7 +968,7 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       requireValue(validEmail(email), 'Invalid email')
       const name = must('person', 'Name'),
         book = must('book', 'Address book'),
-        id = crypto.randomUUID()
+        id = uuid()
       if (editing) requireValue(editing.book === book && editing.etag, 'Refresh the original address book first')
       const c = editing ? new I.Component(I.parse(editing.card.toString())) : new I.Component('vcard')
       if (!editing) {
@@ -980,10 +1043,10 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
             await put(r.path, copy, 'text/calendar', r.etag);
             return calendar(task)
           }
-          if (task) item.append(button('Edit notes',()=>{
-            const note=prompt('Task notes',prop(c,'description'))
+          if (task) item.append(button('Edit notes',async()=>{
+            const note=await ask('Task notes',prop(c,'description'))
             if(note===null)return 'Cancelled.'
-            if(c.hasProperty('attendee')&&!confirm('Assigned task. Changes may be sent to participants. Save?'))return 'Cancelled.'
+            if(c.hasProperty('attendee')&&!await ask('Assigned task. Changes may be sent to participants. Save?'))return 'Cancelled.'
             return update(p=>p.updatePropertyWithValue('description',note))
           }))
           if (task) item.append(button(done ? 'Reopen' : 'Complete', () => update(p => {
@@ -1003,13 +1066,42 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
                 a.addPropertyWithValue('trigger',snooze?stamp(new Date(Date.now()+minutes*60000)):I.Duration.fromSeconds(-minutes*60))
                 p.addSubcomponent(a)
               })
-              item.append(button('Snooze 15 min',()=>alarm(15,true)),button('Add reminder',()=>{
-                const minutes=prompt('Minutes before the event','30')
+              item.append(button('Snooze 15 min',()=>alarm(15,true)),button('Add reminder',async()=>{
+                const minutes=await ask('Minutes before the event','30')
                 if(minutes===null)return 'Cancelled.'
                 requireValue(/^\d{1,5}$/.test(minutes),'Enter minutes as a whole number.')
                 return alarm(Number(minutes),false)
               }))
             }
+            const recurring=c.hasProperty('rrule')||container.getAllSubcomponents('vevent').length>1
+            if(r.etag && r.path.endsWith('.ics') && (!c.hasProperty('organizer')||prop(c,'organizer').toLowerCase()==='mailto:'+myEmail.toLowerCase())){
+              item.append(button(recurring?'Delete series':'Delete event',async()=>{
+                if(!await ask('Delete '+(recurring?'the entire series ':'')+label+'? Nextcloud may notify attendees. Talk rooms and Chat messages will remain.'))return 'Cancelled.'
+                await cloud(r.path,'DELETE',null,{'If-Match':r.etag})
+                item.remove()
+                return 'Deleted. Use Nextcloud Calendar Trash to restore where available.'
+              }))
+              if(!recurring && when && when.hour!==undefined && !when.isDate){
+                item.append(button('Edit event',async()=>{
+                  const name=await ask('Event title',prop(c,'summary'))
+                  if(!name?.trim())return 'Cancelled.'
+                  const start=await ask('Start (local time)',dateInput(when.toJSDate()))
+                  if(start===null)return 'Cancelled.'
+                  const end=await ask('End (local time)',dateInput(c.getFirstPropertyValue('dtend')?.toJSDate()||new Date(when.toJSDate().getTime()+3600000)))
+                  if(end===null)return 'Cancelled.'
+                  requireValue(new Date(end)>new Date(start),'Check event times')
+                  if(!await ask('Save changes? Nextcloud may email attendees. Chat messages will not be updated.'))return 'Cancelled.'
+                  return update(p=>{
+                    p.updatePropertyWithValue('summary',name.trim())
+                    p.removeAllProperties('duration')
+                    p.updatePropertyWithValue('dtstart',stamp(new Date(start)))
+                    p.updatePropertyWithValue('dtend',stamp(new Date(end)))
+                    p.updatePropertyWithValue('sequence',Number(prop(p,'sequence')||0)+1)
+                  })
+                }))
+              }
+            }
+            if(prop(c,'url').startsWith('https://'))item.append(button('Meeting link',()=>ask('Copy the meeting link',prop(c,'url')).then(()=>'')))
             const mine = p => p.getAllProperties('attendee').find(a => String(a.getFirstValue()).toLowerCase() === 'mailto:' + myEmail.toLowerCase())
             if (myEmail && mine(c))
               for (let [label, answer] of [
@@ -1056,11 +1148,82 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       doc.removeAllProperties('method')
       event.removeAllSubcomponents('valarm')
       event.removeAllProperties('attach')
-      await put(folderURL(parent) + crypto.randomUUID() + '.ics', doc, 'text/calendar')
+      await put(folderURL(parent) + uuid() + '.ics', doc, 'text/calendar')
       return calendar(false)
     })
-    async function createEntry(task, link = '') {
-      const id = crypto.randomUUID(),
+    // Contacts stay scoped to the organiser's Nextcloud account. An email
+    // address alone never identifies the recipient of a Talk direct message.
+    const invited = new Map()
+    const channels = [['email','Email'],['chat','Chat'],['both','Email and Chat']]
+    options('delivery',channels)
+    function drawGuests(){
+      clear('guests')
+      for(const [key,g] of invited){
+        const item=row('guests',g.label,button('Remove',()=>{invited.delete(key);drawGuests()}))
+        if(val('delivery')!=='email'){
+          const who=document.createElement('input')
+          who.placeholder='Nextcloud user ID';who.value=g.uid
+          who.setAttribute('aria-label','Talk ID for '+g.label)
+          who.oninput=()=>g.uid=who.value.trim()
+          item.append(who)
+        }
+      }
+    }
+    $('delivery').onchange=drawGuests
+    on('pickGuests',async()=>{
+      await contacts()
+      clear('guestBook')
+      for(const c of cards){
+        const user=prop(c.card,'x-nc-userid')
+        for(const email of c.addresses.length?c.addresses:['']){
+          const label=[c.name,email].filter(Boolean).join(' · ')
+          const key=email||user||c.path
+          row('guestBook',label,button('Add',()=>{
+            if(!invited.has(key))invited.set(key,{label,email,uid:user})
+            drawGuests()
+          }))
+        }
+      }
+      $('findGuest').oninput()
+      return 'Choose invitees below.'
+    })
+    $('findGuest').oninput=()=>{
+      for(const row of $('guestBook').children)row.hidden=!row.textContent.toLowerCase().includes(val('findGuest').toLowerCase())
+    }
+    const talkToken=t=>requireValue(typeof t==='string'&&/^[a-zA-Z0-9_-]+$/.test(t)&&t,'Unexpected Talk conversation ID')
+    const direct=async peer=>talkToken((await json(talk,'POST',{roomType:1,invite:peer})).token)
+    const sendTalk=(token,message,replyTo)=>json('ocs/v2.php/apps/spreed/api/v1/chat/'+enc(talkToken(token)),'POST',{message,...(replyTo?{replyTo}:{})})
+    async function meetingPlan(task,video){
+      const mode=task?'email':val('delivery')
+      const contacts=task?[]:[...invited.values()]
+      const typed=emails(val(task?'assign':'attendees'))
+      requireValue(mode!=='chat'||!typed.length,'Use selected contacts with Talk IDs for Chat, or choose Email and Chat.')
+      const people=mode==='chat'?[]:[...new Set([...typed,...contacts.map(g=>g.email)])]
+      requireValue(people.every(validEmail),'Each email invitee needs a valid address.')
+      const peers=mode==='email'?[]:[...new Set(contacts.map(g=>g.uid))]
+      requireValue(mode==='email'||(peers.length&&peers.every(id=>id && id!==uid && !/[\s,]/.test(id))),'Select contacts and verify their Nextcloud user IDs.')
+      if(people.length){
+        await profile()
+        requireValue(validEmail(myEmail),'Set your primary Nextcloud email first')
+      }
+      const guest=video && $('guestLink').checked
+      if(video&&!guest&&people.length)requireValue(mode==='both'&&!typed.length,'Private video requires a Talk ID for every invitee. Select Email and Chat or enable a guest link.')
+      const notice=[
+        people.length?'Calendar email via Nextcloud to '+people.join(', '):'',
+        peers.length?'Direct Talk invitation to '+peers.join(', '):'',
+        video?(guest?'Anyone with the link can join.':'Create a private Talk room.'):''
+      ].filter(Boolean)
+      if(notice.length&&!await ask(notice.join('\\n')+'\\nContinue?'))return null
+      return {people,peers,guest}
+    }
+    let savingEvent=false
+    async function saveEvent(video){
+      if(savingEvent)return
+      savingEvent=true
+      try{return await createEntry(false,video)}finally{savingEvent=false}
+    }
+    async function createEntry(task, video = false) {
+      const id = uuid(),
         parent = must(task ? 'list' : 'cal', 'Calendar or list'),
         title = must(task ? 'task' : 'event', 'Title')
       const doc = new I.Component('vcalendar'),
@@ -1074,7 +1237,20 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       add('summary', title)
       const due = val(task ? 'due' : 'start'),
         rem = Number(val(task ? 'remind' : 'alarm'))
-      let desc = (task ? val('notes') : val('body')) + ref()
+      let desc = (task ? val('notes') : val('agenda') || val('body')) + ref()
+      if(!task)requireValue(due && val('end')>due,'End must be later than start')
+      const plan=await meetingPlan(task,video)
+      if(!plan)return 'Cancelled.'
+      const {people,peers,guest}=plan
+      let link=task?'':val('meeting')
+      if(video){
+        const room=await json(talk,'POST',{roomName:title,roomType:guest?3:2})
+        const token=talkToken(room.token)
+        link=callLink(token);set('meeting',link)
+        try{
+          for(const peer of peers)await json(talk+'/'+enc(token)+'/participants','POST',{newParticipant:peer,source:'users'})
+        }catch(e){throw Error('Talk room created, but adding participants failed. Event not saved. Check the room before retrying. '+e.message)}
+      }
       if (task) {
         add('status', 'NEEDS-ACTION');
         if (due) add('due', stamp(new Date(due)))
@@ -1082,18 +1258,15 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         requireValue(due && val('end') > due, 'End must be later than start')
         add('dtstart', stamp(new Date(due)));
         add('dtend', stamp(new Date(val('end'))))
-        const meeting = link || val('meeting')
+        if(val('place'))add('location',val('place'))
+        const meeting = link
         if (meeting) {
           add('url', safeURL(meeting));
           desc += '\n' + meeting
         }
       }
       add('description', desc)
-      const people = emails(val(task ? 'assign' : 'attendees'))
       if (people.length) {
-        await profile();
-        requireValue(validEmail(myEmail), 'Set your primary Nextcloud email first')
-        if (!confirm('The server may send the description and invitation to ' + people.join(', ') + '. Continue?')) return 'Cancelled.'
         add('organizer', 'mailto:' + myEmail)
         for (const email of people) {
           const a = add('attendee', 'mailto:' + email);
@@ -1109,23 +1282,165 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         if (task) trigger.setParameter('related', 'END')
         part.addSubcomponent(alarm)
       }
-      await put(folderURL(parent) + id + '.ics', doc, 'text/calendar')
-      return calendar(task)
+      try{await put(folderURL(parent) + id + '.ics', doc, 'text/calendar')}
+      catch(e){if(video)throw Error('Room created. Check Calendar before retrying. '+e.message);throw e}
+      const failed=[]
+      const invitation=task?'':[title,new Date(due).toISOString()+' – '+new Date(val('end')||due).toISOString(),val('place'),link,val('agenda')].filter(Boolean).join('\n')
+      for(const peer of peers){
+        try{await sendTalk(await direct(peer),invitation)}catch{failed.push(peer)}
+      }
+      if(!task){
+        if(link)showLink('savedLink',link);else clear('savedLink')
+        invited.clear();drawGuests()
+        for(const id of ['event','meeting','attendees','place','agenda'])set(id,'')
+        $('guestLink').checked=false
+        set('delivery','email')
+      }
+      try{await calendar(task)}catch{return 'Saved. Refresh the list.'+(failed.length?' Chat failed for '+failed.join(', '):'')}
+      if(failed.length)throw Error('Event saved. Chat invitation failed for '+failed.join(', ')+'. Do not create the event again.')
+      return (task?'Task':'Event')+' saved.'+(people.length?' Email delivery is handled by Nextcloud.':'')+(peers.length?' Chat invitations sent.':'')+(video?' '+link:'')
     }
-    on('newEvent', () => createEntry(false));
+    on('newEvent', () => saveEvent(false));
     on('newTask', () => createEntry(true))
     const talk = 'ocs/v2.php/apps/spreed/api/v4/room'
 
     function callLink(token) {
       return new URL('index.php/call/' + enc(token), base).href
     }
-    async function rooms() {
-      const data = await json(talk);
-      options('room', data.map(r => [r.token, r.displayName || r.token]))
-      if (val('room')) showLink('call', callLink(val('room')))
+    let currentRoom='',chatEpoch=0,replyId=null,chatBusy=false,roomsCache=[]
+    const history=new Map(), drafts=new Map()
+    const messageText=m=>String(m.message||'').replace(/\{([^{}]+)\}/g,(placeholder,key)=>m.messageParameters?.[key]?.name||placeholder)
+    const historyList=() => [...history.values()].sort((a,b)=>a.id-b.id)
+    function drawHistory(older=false){
+      const panel=$('history'), previous=panel.scrollHeight, y=panel.scrollTop
+      const bottom=previous-panel.clientHeight-y<60
+      clear('history')
+      const term=val('chatFilter').toLowerCase()
+      for(const m of historyList()){
+        const who=m.actorDisplayName||m.actorId||'Talk'
+        const body=messageText(m)
+        if(![who,body].join(' ').toLowerCase().includes(term))continue
+        const item=document.createElement('section')
+        if(m.actorId===uid)item.className='lo-mine'
+        const author=document.createElement('small'),msg=document.createElement('div')
+        author.textContent=who+' · '+new Date(m.timestamp*1000).toLocaleString()
+        msg.textContent=body
+        item.append(author)
+        if(m.parent){
+          const quote=document.createElement('blockquote')
+          quote.textContent=messageText(m.parent).slice(0,160);item.append(quote)
+        }
+        item.append(msg)
+        if(m.reactions){
+          const emoji=document.createElement('small')
+          emoji.textContent=Object.entries(m.reactions).map(([k,n])=>k+' '+n).join('  ')
+          item.append(emoji)
+        }
+        if(m.isReplyable!==false)item.append(button('Reply',()=>{
+          replyId=m.id
+          $('reply').textContent='Reply to '+who+' · '+body.slice(0,90)
+          $('cancelReply').hidden=false;$('chatText').focus()
+        }))
+        panel.append(item)
+      }
+      if(!panel.children.length)panel.textContent=term?'No matching messages.':'No messages yet.'
+      panel.scrollTop=older?y+panel.scrollHeight-previous:bottom?panel.scrollHeight:y
     }
-    on('rooms', rooms);
-    $('room').onchange = () => showLink('call', callLink(val('room')))
+    function cancelReply(){
+      replyId=null;clear('reply');$('cancelReply').hidden=true
+    }
+    $('cancelReply').onclick=cancelReply
+    $('chatFilter').oninput=()=>drawHistory()
+    async function historyPage(older=false){
+      if(!currentRoom||chatBusy)return
+      const epoch=chatEpoch,token=currentRoom
+      const ids=historyList()
+      const offset=older?ids[0]?.id:ids.at(-1)?.id
+      const after=!older&&!!offset
+      const query=new URLSearchParams({format:'json',limit:'50',lookIntoFuture:after?'1':'0',timeout:'1',setReadMarker:'0'})
+      if(offset)query.set('lastKnownMessageId',offset)
+      chatBusy=true
+      try{
+        const result=await cloud('ocs/v2.php/apps/spreed/api/v1/chat/'+enc(talkToken(token))+'?'+query,'GET')
+        if(result.status===304||result.status===204)return
+        const rows=(await result.json()).ocs?.data
+        if(epoch!==chatEpoch)return
+        requireValue(Array.isArray(rows),'Could not read Talk history.')
+        for(const m of rows)if(Number.isSafeInteger(m.id))history.set(m.id,m)
+        if(!after)$('older').hidden=rows.length<50
+        if(rows.length||!offset)drawHistory(older)
+        $('live').textContent='Connected · '+history.size+' loaded'
+      }finally{if(epoch===chatEpoch)chatBusy=false}
+    }
+    async function switchRoom(){
+      const token=val('room')
+      if(currentRoom!==token){
+        if(currentRoom)drafts.set(currentRoom,$('chatText').value)
+        set('chatText',drafts.get(token)??(currentRoom?'':$('chatText').value))
+        currentRoom=token;chatEpoch++;chatBusy=false;history.clear()
+        clear('history');clear('transcript');cancelReply();clear('call')
+        $('live').textContent=token?'Loading messages…':'Choose a conversation'
+        if(token)showLink('call',callLink(token))
+      }
+      drawRooms()
+      if(token&&ctx.pin)await historyPage()
+    }
+    function drawRooms(){
+      clear('roomList')
+      for(const r of roomsCache){
+        const name=r.displayName||r.token
+        if(!name.toLowerCase().includes(val('filterRooms').toLowerCase()))continue
+        const b=button(name+(r.unreadMessages?' ('+r.unreadMessages+')':''),async()=>{
+          set('room',r.token);await switchRoom()
+        })
+        b.setAttribute('aria-pressed',String(r.token===currentRoom))
+        const preview=document.createElement('small')
+        preview.textContent=messageText(r.lastMessage||{}).slice(0,75)
+        b.append(preview);$('roomList').append(b)
+      }
+    }
+    $('filterRooms').oninput=drawRooms
+    async function rooms(preferred){
+      const data = await json(talk)
+      roomsCache=data
+      options('room',data.map(r=>[r.token,r.displayName||r.token]))
+      if(preferred && data.some(r=>r.token===preferred))set('room',preferred)
+      await switchRoom()
+    }
+    on('rooms',()=>rooms())
+    $('room').onchange=()=>run($('room'),switchRoom)
+    on('older',()=>historyPage(true))
+    on('digestChat',async()=>{
+      const epoch=chatEpoch
+      const text=historyList().slice(-50).map(m=>[m.actorDisplayName,messageText(m)].join(' · ')).join('\n').slice(-5800)
+      requireValue(text,'No messages loaded.')
+      if(!await ask('Summarise up to 50 recent messages with your local model?'))return
+      const answer=await api('summarise',{text})
+      if(epoch===chatEpoch)$('transcript').textContent=answer.text
+    })
+    async function checkChat(){
+      if(!ctx.pin||ctx.tab!=='talk'||document.hidden||window.nimbra?.active===false||chatBusy)return
+      try{await historyPage();$('live').textContent='Connected · '+history.size+' loaded'}
+      catch{$('live').textContent='Connection interrupted · retrying'}
+    }
+    if(ctx.pin&&ctx.tab==='talk'){
+      setInterval(checkChat,5000)
+      setInterval(async()=>{
+        if(document.hidden||window.nimbra?.active===false||chatBusy)return
+        try{
+          const fresh=await json(talk)
+          if(!Array.isArray(fresh))return
+          roomsCache=fresh
+          options('room',fresh.map(r=>[r.token,r.displayName||r.token]))
+          if(val('room')!==currentRoom)await switchRoom()
+          else drawRooms()
+        }catch{$('live').textContent='Conversation list unavailable · retrying'}
+      },30000)
+      window.addEventListener('lookout-resume',checkChat)
+      $('chatText').onkeydown=e=>{
+        if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('send').click()}
+      }
+    }
     async function createRoom(direct) {
       const details = direct ? {
         roomType: 1,
@@ -1134,13 +1449,12 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         roomType: 3,
         roomName: must('roomName', 'Meeting name')
       }
-      if (!direct) requireValue(confirm('Create a meeting accessible to anyone with the link?'), 'Cancelled')
+      if (!direct) requireValue(await ask('Create a meeting accessible to anyone with the link?'), 'Cancelled')
       const r = await json(talk, 'POST', details),
         link = callLink(r.token)
       showLink('call', link);
       set('meeting', link);
-      await rooms();
-      set('room', r.token);
+      await rooms(r.token);
       showLink('call', link);
       return link
     }
@@ -1152,25 +1466,23 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
       await createRoom(true);
       return 'Conversation ready.'
     })
-    on('schedule', async () => {
-      must('cal', 'Calendar');
-      set('roomName', must('event', 'Event title'));
-      requireValue(val('start') && val('end') > val('start'), 'Check event times');
-      const link = await createRoom(false);
-      return createEntry(false, link)
-    })
+    on('schedule', () => saveEvent(true))
     on('send', async () => {
       const message = must('chatText', 'Message'),
         room = must('room', 'Conversation')
-      if (!confirm('Send the displayed text to ' + $('room').selectedOptions[0].text + '?')) return 'Cancelled.'
-      await json('ocs/v2.php/apps/spreed/api/v1/chat/' + enc(room), 'POST', {
-        message
-      });
+      if (!ctx.pin && !await ask('Send the displayed text to ' + $('room').selectedOptions[0].text + '?')) return 'Cancelled.'
+      const sent=await sendTalk(room,message,replyId)
+      if(ctx.pin && room===currentRoom){
+        if(val('chatText')===message)set('chatText','')
+        cancelReply()
+        if(Number.isSafeInteger(sent?.id)){history.set(sent.id,sent);drawHistory();$('history').scrollTop=$('history').scrollHeight}
+        else await checkChat()
+      }
       return 'Sent to Talk.'
     })
     async function roomFile(uploadFirst) {
       const shareWith = must('room', 'Conversation')
-      if (!confirm('Share ' + (uploadFirst ? $('source').selectedOptions[0]?.text : selected()) + ' with ' + $('room').selectedOptions[0].text + '?')) return 'Cancelled.'
+      if (!await ask('Share ' + (uploadFirst ? $('source').selectedOptions[0]?.text : selected()) + ' with ' + $('room').selectedOptions[0].text + '?')) return 'Cancelled.'
       const path = uploadFirst ? await upload() : selected();
       requireValue(path !== '/', 'Select a file first')
       await json(shares, 'POST', {
@@ -1345,12 +1657,25 @@ ${line(select('provider','Provider'),field('model','Model ID'))+line(select('job
         tab('tasks')
       }))
     })
+    $('cancelReply').hidden=true
+    $('digestChat').hidden=!ctx.pin
+    $('older').hidden=true
     if(ctx.pin){
+      if(embedded){
+        root.classList.add('pinned')
+        root.querySelector('nav').hidden=true
+        $('importInvite').hidden=true
+        for(const id of ['attach','sendLink','sendSource','addGroup','sendFile'])$(id).hidden=true
+      }
       $('context').hidden=true
       $('profiles').hidden=true
       if(!uid){status('Account disconnected. Reconnect it in Settings → Accounts.',true);return}
       const control={calendar:'syncCal',tasks:'syncTasks',files:'browse',contacts:'syncContacts',talk:'rooms'}[ctx.tab]
-      if(control)$(control).click()
+      if(ctx.tab==='talk'&&embedded){
+        const open=()=>run($('rooms'),()=>rooms(window.nimbra.room))
+        window.addEventListener('lookout-room',open)
+        open()
+      }else if(control)$(control).click()
       return
     }
     status(ctx.oversize ? 'Large attachment selected. Upload a file and create a link, or keep the originals. Nothing has been uploaded.' : ctx.draft ? 'Choose a file, link or recipient to return to your draft.' : 'Review message details before sharing. Nothing is sent automatically.')

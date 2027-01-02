@@ -26,6 +26,7 @@ enum Command {
     Snooze,
     Print,
     Undo,
+    Summary,
     Workspace,
     Sidebar,
     List,
@@ -54,11 +55,26 @@ impl Nimbra {
             Snooze => self.open_snooze(None, w, cx),
             Print => self.print_selected(crate::print::Scope::Conversation, cx),
             Undo => self.undo(cx),
+            Summary => self.manage_lookout("global:summary", cx),
             Workspace => self.cloud_workspace(self.menu_state().open.then_some(0), vec![], cx),
             Sidebar => self.toggle_sidebar(cx),
             List => self.toggle_list(cx),
             Reload => self.reload(cx),
         }
+    }
+
+    fn select_workspace(&mut self, app: bool, key: &str, w: &mut Window, cx: &mut Context<Self>) {
+        if self.window_covered() {
+            return;
+        }
+        if app {
+            self.work.current = Some(key.to_owned())
+        } else {
+            self.work.current = None;
+            self.switch_space(key, cx);
+            w.focus(&self.focus, cx);
+        }
+        cx.notify()
     }
 
     fn workspace_tabs(&self, t: &Theme, width: f32, cx: &mut Context<Self>) -> AnyElement {
@@ -72,93 +88,204 @@ impl Nimbra {
             .bg(t.sidebar)
             .border_b_1()
             .border_color(t.border);
-        let spaces = &self.settings.spaces;
-        let active = self.settings.active_space_id();
-        let selected = spaces.iter().position(|s| s.id == active).unwrap_or(0);
-        let overflow = spaces.len() > (((width - 52.) / 124.).floor().max(1.) as usize);
-        let available = width - if overflow { 112. } else { 52. };
-        let count = ((available / 124.).floor().max(1.) as usize).min(spaces.len().max(1));
-        let first = selected
-            .saturating_sub(count / 2)
-            .min(spaces.len().saturating_sub(count));
-        let cell = (available / count as f32).min(186.);
-        if overflow {
+        let apps = [
+            ("calendar", "Calendar", "global:calendar"),
+            ("circle-check", "Tasks and notes", "global:tasks"),
+            ("users", "Contacts", "global:contacts"),
+            ("send", "Chat", "global:talk"),
+            ("folder", "Files", "global:files"),
+            ("search", "Unified search", "global:search"),
+        ];
+        for (glyph, title, route) in apps {
+            let on = self.work.current.as_deref() == Some(route);
             strip = strip.child(
                 div()
-                    .id("space-tabs-prev")
+                    .id(route)
+                    .debug_selector(move || route.into())
                     .role(gpui::Role::Button)
-                    .aria_label("Previous Space")
+                    .aria_label(title)
+                    .labelled_tip(t.dark, title, "")
+                    .flex_none()
                     .cursor_pointer()
-                    .p(dp(6.))
+                    .p(dp(if width < 520. { 3. } else { 6. }))
                     .rounded(dp(4.))
                     .hover(|d| d.bg(t.hover))
-                    .child(icon("back", 16., t.text2))
-                    .on_click(cx.listener(|n, _, _, cx| n.step_space(-1, cx))),
-            );
-        }
-        if spaces.is_empty() {
-            strip = strip.child(
-                div()
-                    .flex()
-                    .items_center()
-                    .px(dp(10.))
-                    .gap(dp(6.))
-                    .h_full()
-                    .bg(t.surface)
-                    .border_b_2()
-                    .border_color(t.accent_text)
-                    .child(icon("house", 15., t.accent_text))
-                    .child("Default"),
-            );
-        }
-        for (i, space) in spaces.iter().enumerate().skip(first).take(count) {
-            let id = space.id.clone();
-            let on = id == active;
-            let color = space
-                .color
-                .as_deref()
-                .and_then(crate::theme::hex_color)
-                .unwrap_or(t.accent_text);
-            strip = strip.child(
-                div()
-                    .id(("space-tab", i))
-                    .debug_selector(move || format!("space-tab-{i}").into())
-                    .role(gpui::Role::Button)
-                    .aria_label(format!(
-                        "{}{}",
-                        space.name,
-                        if on { " (active Space)" } else { "" }
-                    ))
-                    .cursor_pointer()
-                    .flex()
-                    .items_center()
-                    .h_full()
-                    .w(dp(cell))
-                    .px(dp(10.))
-                    .gap(dp(7.))
-                    .hover(|d| d.bg(t.hover))
-                    .when(on, |d| d.bg(t.surface).border_b_2().border_color(color))
-                    .child(div().flex_none().size(dp(8.)).rounded_full().bg(color))
-                    .child(div().min_w(dp(0.)).truncate().child(space.name.clone()))
+                    .when(on, |d| d.bg(t.surface))
+                    .child(icon(glyph, 16., if on { t.accent_text } else { t.text2 }))
                     .on_click(cx.listener(move |n, _, _, cx| {
                         if !n.window_covered() {
-                            n.switch_space(&id, cx)
+                            n.manage_lookout(route, cx)
                         }
                     })),
             );
         }
+
+        let mut tabs = div()
+            .id("workspace-strip")
+            .flex_1()
+            .min_w(dp(0.))
+            .flex()
+            .items_center()
+            .h_full()
+            .overflow_x_scroll()
+            .gap(dp(2.));
+        let home = self
+            .settings
+            .spaces
+            .first()
+            .map(|s| s.id.clone())
+            .unwrap_or_default();
+        let active = self.settings.active_space_id();
+        let mut items = vec![];
+        for (i, space) in self.settings.spaces.iter().enumerate() {
+            if i > 0 && self.work.hidden.contains(&space.id) && space.id != active {
+                continue;
+            }
+            items.push((
+                false,
+                i,
+                space.id.clone(),
+                space.name.clone(),
+                space
+                    .color
+                    .as_deref()
+                    .and_then(crate::theme::hex_color)
+                    .unwrap_or(t.accent_text),
+            ));
+        }
+        if items.is_empty() {
+            items.push((false, 0, String::new(), "Home".to_string(), t.accent_text))
+        }
+        for (i, tab) in self.work.tabs.iter().enumerate() {
+            items.push((true, i, tab.route.clone(), tab.title.clone(), t.accent_text));
+        }
+        let selected = self.work.current.as_deref();
+        let mut visible = items
+            .iter()
+            .position(|(app, _, key, _, _)| {
+                if *app {
+                    selected == Some(key.as_str())
+                } else {
+                    selected.is_none() && key == active
+                }
+            })
+            .unwrap_or_default();
+        let count = ((width - 240.) / 133.).floor().max(1.) as usize;
+        let overflow = items.len() > count;
+        let ids = items
+            .iter()
+            .map(|(app, _, key, _, _)| (*app, key.clone()))
+            .collect::<Vec<_>>();
         if overflow {
+            for (name, glyph, pos) in [
+                (
+                    "Previous tab",
+                    "back",
+                    (visible + items.len() - 1) % items.len(),
+                ),
+                ("Next tab", "next", (visible + 1) % items.len()),
+            ] {
+                let (app, key) = ids[pos].clone();
+                strip = strip.child(
+                    div()
+                        .id(name)
+                        .aria_label(name)
+                        .cursor_pointer()
+                        .p(dp(3.))
+                        .hover(|d| d.bg(t.hover))
+                        .child(icon(glyph, 14., t.text2))
+                        .on_click(
+                            cx.listener(move |n, _, w, cx| n.select_workspace(app, &key, w, cx)),
+                        ),
+                );
+            }
+        }
+        visible = visible
+            .saturating_sub(count / 2)
+            .min(items.len().saturating_sub(count));
+        for (app, i, key, title, color) in items.into_iter().skip(visible).take(count) {
+            let on = if app {
+                selected == Some(key.as_str())
+            } else {
+                selected.is_none() && key == active
+            };
+            let kind = if app { "app-tab" } else { "space-tab" };
+            let open = key.clone();
+            let mut cell = div()
+                .id((kind, i))
+                .debug_selector(move || format!("{kind}-{i}").into())
+                .role(gpui::Role::Button)
+                .aria_label(title.clone())
+                .flex()
+                .min_w(dp(0.))
+                .items_center()
+                .h_full()
+                .px(dp(7.))
+                .gap(dp(6.))
+                .cursor_pointer()
+                .hover(|d| d.bg(t.hover))
+                .when(on, |d| d.bg(t.surface).border_b_2().border_color(color))
+                .child(div().size(dp(7.)).flex_none().rounded_full().bg(color))
+                .child(
+                    div()
+                        .min_w(dp(0.))
+                        .max_w(dp(132.))
+                        .truncate()
+                        .child(title.clone()),
+                )
+                .on_click(cx.listener(move |n, _, w, cx| n.select_workspace(app, &open, w, cx)));
+            if app || i > 0 {
+                let home = home.clone();
+                cell = cell.child(
+                    div()
+                        .id((if app { "close-app" } else { "close-space" }, i))
+                        .debug_selector(move || format!("close-{kind}-{i}").into())
+                        .role(gpui::Role::Button)
+                        .aria_label(format!("Close {title}"))
+                        .px(dp(5.))
+                        .rounded(dp(4.))
+                        .hover(|d| d.bg(t.hover))
+                        .child("×")
+                        .on_click(cx.listener(move |n, _, w, cx| {
+                            cx.stop_propagation();
+                            if n.window_covered() {
+                                return;
+                            }
+                            if app {
+                                n.work.tabs.retain(|tab| tab.route != key);
+                                if n.work.current.as_ref() == Some(&key) {
+                                    n.work.current = None;
+                                    w.focus(&n.focus, cx)
+                                }
+                            } else {
+                                n.work.hidden.insert(key.clone());
+                                if n.settings.active_space_id() == key {
+                                    let old = n.work.current.clone();
+                                    n.switch_space(&home, cx);
+                                    n.work.current = old;
+                                }
+                            }
+                            cx.notify()
+                        })),
+                );
+            }
+            tabs = tabs.child(cell);
+        }
+        strip = strip.child(tabs);
+        if !self.work.hidden.is_empty() {
             strip = strip.child(
                 div()
-                    .id("space-tabs-next")
-                    .role(gpui::Role::Button)
-                    .aria_label("Next Space")
+                    .id("restore-spaces")
+                    .debug_selector(|| "restore-spaces".into())
+                    .aria_label("Reopen closed Spaces")
+                    .labelled_tip(t.dark, "Reopen closed Spaces", "")
                     .cursor_pointer()
-                    .p(dp(6.))
-                    .rounded(dp(4.))
-                    .hover(|d| d.bg(t.hover))
-                    .child(icon("next", 16., t.text2))
-                    .on_click(cx.listener(|n, _, _, cx| n.step_space(1, cx))),
+                    .p(dp(5.))
+                    .child(icon("layers", 16., t.text2))
+                    .on_click(cx.listener(|n, _, _, cx| {
+                        n.work.hidden.clear();
+                        cx.notify()
+                    })),
             );
         }
         strip
@@ -228,30 +355,6 @@ impl Nimbra {
                     .hover(|d| d.bg(t.hover))
                     .child(icon("sidebar", 16., t.text2))
                     .on_click(cx.listener(|this, _, _, cx| this.toggle_sidebar(cx))),
-            );
-        }
-        let apps = [
-            ("calendar", "Calendar", "global:calendar"),
-            ("circle-check", "Tasks and notes", "global:tasks"),
-            ("users", "Contacts", "global:contacts"),
-            ("send", "Chat", "global:talk"),
-            ("folder", "Files", "global:files"),
-            ("star", "Favourites", "global:favourites"),
-            ("search", "Unified search", "global:search"),
-        ];
-        let slots = ((room - 296.) / 28.).floor().clamp(0., apps.len() as f32) as usize;
-        for (glyph, title, route) in apps.into_iter().take(slots) {
-            tabs = tabs.child(
-                div()
-                    .id(route)
-                    .role(gpui::Role::Button)
-                    .labelled_tip(t.dark, title, "")
-                    .cursor_pointer()
-                    .p(dp(6.))
-                    .rounded(dp(4.))
-                    .hover(|d| d.bg(t.hover))
-                    .child(icon(glyph, 16., t.text2))
-                    .on_click(cx.listener(move |this, _, _, cx| this.manage_lookout(route, cx))),
             );
         }
         for i in [1, 0, 2, 3] {
@@ -407,6 +510,7 @@ impl Nimbra {
                     Archive,
                     m.done,
                 ),
+                ("AI", "Summarise", "sparkles", Summary, m.targets),
                 ("Report", "Junk", "ban", Junk, m.spam),
                 (
                     "Respond",
@@ -469,6 +573,9 @@ impl Nimbra {
         for group in slice.chunk_by(|a, b| a.0 == b.0) {
             let mut row = div().flex().justify_center();
             for &(_, name, glyph, cmd, enabled) in group {
+                let enabled = enabled
+                    && (self.work.current.is_none()
+                        || matches!(cmd, Settings(_) | Compose(_) | Shortcut(_)));
                 let ink = match glyph {
                     "trash" | "ban" => t.rose,
                     "archive" => t.mint,
@@ -560,6 +667,39 @@ impl Nimbra {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn workspace_tabs_close_without_deleting_spaces() {
+        let mut app = gpui::TestAppContext::single();
+        let (_guard, _, n, cx, _, _) = super::super::spaces_tests::launched_in_spaces(&mut app);
+        cx.simulate_resize(gpui::size(px(1100.), px(750.)));
+        for id in [
+            "global:calendar",
+            "global:calendar",
+            "global:talk",
+            "close-app-tab-1",
+            "close-app-tab-0",
+            "close-space-tab-1",
+            "restore-spaces",
+        ] {
+            super::super::app_tests::frames(cx, 3);
+            assert!(cx.debug_bounds("close-space-tab-0").is_none());
+            let bounds = cx.debug_bounds(id).expect(id);
+            cx.simulate_click(bounds.center(), gpui::Modifiers::none());
+            n.read_with(cx, |n, _| {
+                assert_eq!(n.settings.spaces.len(), 2);
+                assert_eq!(
+                    n.work.tabs.len(),
+                    match id {
+                        "global:calendar" | "close-app-tab-1" => 1,
+                        "global:talk" => 2,
+                        _ => 0,
+                    }
+                );
+                assert_eq!(n.work.hidden.len(), usize::from(id == "close-space-tab-1"));
+            });
+        }
+    }
+
     #[test]
     fn workspace_tab_switches_active_space() {
         let mut app = gpui::TestAppContext::single();

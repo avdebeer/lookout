@@ -1374,6 +1374,7 @@ pub struct Nimbra {
     /// The sample mail shows Spaces (`NIMBRA_SPACES`, for screenshots of them).
     sample_spaces: bool,
     lookout_filter: Option<String>,
+    work: cloud_bridge::WorkTabs,
     ribbon: ribbon::Ribbon,
     /// Where each sample Space not shown was left, by Space id (`spaces::SampleSpace`).
     sample_spaces_left: HashMap<String, spaces::SampleSpace>,
@@ -3243,6 +3244,7 @@ impl Nimbra {
             space_lists: HashMap::new(),
             sample_spaces,
             lookout_filter: None,
+            work: Default::default(),
             ribbon: ribbon::Ribbon::default(),
             sample_spaces_left: HashMap::new(),
             sample_arrivals: None,
@@ -7077,6 +7079,7 @@ impl Nimbra {
         let t = self.theme();
         let viewport = crate::csd::content_size(window);
         let viewport = (from_screen(viewport.width), from_screen(viewport.height));
+        let workspace=self.workspace_content(window,cx);
         // The floating composer needs a concrete position before it can be dragged: where
         // the last one was left (`composer_place.rs`), or centred near the top. Docked, the
         // card is not drawn and keeps its own height.
@@ -7950,7 +7953,7 @@ impl Nimbra {
             .text_color(t.text)
             .flex_col()
             .child(self.ribbon_view(&t, viewport, cx))
-            .child(
+            .map(|root|if let Some(content)=workspace{root.child(content)}else{root.child(
                 div()
                     .relative()
                     .flex()
@@ -8198,7 +8201,7 @@ impl Nimbra {
                             cx,
                         ))
                     }),
-            )
+            )})
             // A press on a row, with Swipe with the mouse on, followed anywhere in the
             // window (`swiping.rs`). Whether or not the sidebar is on screen.
             .when(self.swipes.mouse, |d| d.child(self.mouse_swipe_events(cx)))

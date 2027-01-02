@@ -24,6 +24,7 @@ include!("lookout_categories.rs");
 include!("lookout_profiles.rs");
 include!("cloud_accounts.rs");
 include!("global.rs");
+include!("workspace_tabs.rs");
 static CONTACTS: RwLock<Option<(String, String, Book)>> = RwLock::new(None);
 pub(super) fn matches(q: &str, space: &str) -> Book {
     let q = q.to_lowercase();
@@ -46,6 +47,7 @@ pub(super) fn matches(q: &str, space: &str) -> Book {
         .collect()
 }
 struct WindowData {
+    selection: Vec<(String, Mail)>,
     meta: V,
     client: Option<Arc<mail::Client>>,
     attachments: Vec<mail::Attachment>,
@@ -71,7 +73,7 @@ fn ok(value: V) -> Result<Reply> {
 fn field<'a>(v: &'a V, k: &str) -> Result<&'a str> {
     v[k].as_str().context("Missing parameter")
 }
-fn header<'a>(r: &'a Request, k: &'static str) -> &'a str {
+fn http_header<'a>(r: &'a Request, k: &'static str) -> &'a str {
     r.headers()
         .iter()
         .find(|h| h.field.equiv(k))
@@ -90,7 +92,7 @@ fn remote(method: &str, url: &str, headers: &[(&str, &str)], bytes: &[u8]) -> Re
     let mut b = ureq::http::Request::builder()
         .uri(url)
         .method(method)
-        .header("User-Agent", "Lookout Mail/1.1");
+        .header("User-Agent", "Lookout Mail/2.0");
     for (k, v) in headers {
         b = b.header(*k, *v);
     }
@@ -190,11 +192,25 @@ impl WindowData {
         );
         r.as_reader().take(MAX as u64 + 1).read_to_end(&mut buf)?;
         ensure!(buf.len() <= MAX, "Request too large");
+        let headers = r
+            .headers()
+            .iter()
+            .map(|h| (h.field.as_str().to_string(), h.value.to_string()))
+            .collect();
+        self.dispatch(
+            &WorkspaceRequest {
+                route: r.url().into(),
+                headers,
+            },
+            buf,
+        )
+    }
+    fn dispatch(&mut self, r: &WorkspaceRequest, buf: Vec<u8>) -> Result<Reply> {
         if self.meta["global"].is_string() {
             ensure!(buf.len() <= 65536, "Global query too large");
             return self.global_read(r, &buf);
         }
-        let route = r.url();
+        let route = r.route.as_str();
         let input = || serde_json::from_slice::<V>(&buf);
         match route {
             "/context" => {
@@ -296,7 +312,15 @@ impl WindowData {
             "/cloud" => {
                 let method = header(r, "X-Method");
                 let path = header(r, "X-Path");
-                ensure!(dav_path(path, method), "Unsupported Nextcloud operation");
+                if method == "DELETE" && path.starts_with("remote.php/dav/calendars/") {
+                    let rev = header(r, "X-Match");
+                    ensure!(
+                        event_delete(path, &s.uid, rev),
+                        "Only a single versioned calendar item can be deleted"
+                    );
+                } else {
+                    ensure!(dav_path(path, method), "Unsupported Nextcloud operation");
+                }
                 let url = s.base.join(path)?;
                 ensure!(
                     url.origin() == s.base.origin() && url.path().starts_with(s.base.path()),
@@ -442,7 +466,7 @@ fn serve(listener: tiny_http::Server, mut state: WindowData, secret: String, hos
             continue;
         };
         let mut mime = "application/octet-stream";
-        let result = if header(&r, "Host") != host {
+        let result = if http_header(&r, "Host") != host {
             Ok((403, vec![]))
         } else if r.method().as_str() == "GET" {
             let (kind, content) = match r.url() {
@@ -470,8 +494,8 @@ fn serve(listener: tiny_http::Server, mut state: WindowData, secret: String, hos
             mime = kind;
             Ok((200, content.as_bytes().to_vec()))
         } else if r.method().as_str() == "POST"
-            && header(&r, "Origin") == origin
-            && header(&r, "X-Lookout") == secret
+            && http_header(&r, "Origin") == origin
+            && http_header(&r, "X-Lookout") == secret
         {
             last = Instant::now();
             state.api(&mut r)
@@ -520,6 +544,16 @@ impl Nimbra {
         manage: Option<&str>,
         cx: &mut Context<Self>,
     ) -> Result<()> {
+        if manage == Some("global:summary") {
+            self.work.tabs.retain(|t| t.route != "global:summary");
+        }
+        if let Some(route) = manage
+            && self.work.tabs.iter().any(|tab| tab.route == route)
+        {
+            self.work.current = Some(route.to_string());
+            cx.notify();
+            return Ok(());
+        }
         let mut client = None;
         let mut attachments = vec![];
         let draft = if at.is_none() && manage.is_none() {
@@ -595,16 +629,32 @@ impl Nimbra {
                 .context("Account removed")?;
             meta = json!({"pin":id,"tab":tab,"space":p.space,"spaces":meta["spaces"],"sources":[]});
         }
-        let listener = tiny_http::Server::http("127.0.0.1:0")
-            .map_err(|_| anyhow::anyhow!("Cannot open the local workspace"))?;
-        let host = listener.server_addr().to_ip().unwrap().to_string();
-        let mut random = [0; 32];
-        getrandom::fill(&mut random).map_err(std::io::Error::other)?;
-        let secret = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(random);
-        let address = format!("http://{host}/#{secret}");
         let (tx, mut rx) = mpsc::unbounded::<Action>();
         let ordinary = local.clone();
+        let mut selection = vec![];
+        if manage == Some("global:summary") {
+            let targets = self.targets();
+            ensure!(
+                !targets.is_empty() && targets.len() <= 50,
+                "Choose 1 to 50 mail rows"
+            );
+            for i in targets {
+                let row = &self.mails[i];
+                let account = self.account_of(row).to_string();
+                if let Some(client) = self.client_for(Some(&account)) {
+                    invitation_clients.insert(account.clone(), Arc::downgrade(&client));
+                }
+                selection.push((account, row.clone()));
+            }
+            meta["subjects"] = json!(
+                selection
+                    .iter()
+                    .map(|(_, m)| m.subject.to_string())
+                    .collect::<Vec<_>>()
+            );
+        }
         let state = WindowData {
+            selection,
             meta,
             client,
             attachments,
@@ -614,15 +664,27 @@ impl Nimbra {
             indexes,
             invitation_clients,
         };
-        std::thread::Builder::new()
-            .name("lookout-workspace".into())
-            .spawn(move || serve(listener, state, secret, host))?;
+
         cx.spawn(async move |this, cx| {
             while let Some((action, bytes, ack)) = rx.next().await {
                 let result = this
                     .update(cx, |this, cx| {
+                        if let Some(link) = action.strip_prefix("message:")
+                            && crate::links::parse(link).is_some()
+                        {
+                            this.open_message_link(link, cx);
+                            return true;
+                        }
                         if action.starts_with("pinned:") {
-                            return this.cloud_open(None, vec![], Some(&action), cx).is_ok();
+                            let opened = this.cloud_open(None, vec![], Some(&action), cx).is_ok();
+                            if opened
+                                && !bytes.is_empty()
+                                && let Some(tab) =
+                                    this.work.tabs.iter_mut().find(|t| t.route == action)
+                            {
+                                tab.room = String::from_utf8(bytes).ok();
+                            }
+                            return opened;
                         }
                         if action == "refresh" {
                             this.lookout_filter = None;
@@ -700,6 +762,20 @@ impl Nimbra {
             }
         })
         .detach();
+        if let Some(route) = manage.filter(|s| s.starts_with("global:") || s.starts_with("pinned:"))
+        {
+            return self.mount_workspace(route, state, cx);
+        }
+        let listener = tiny_http::Server::http("127.0.0.1:0")
+            .map_err(|_| anyhow::anyhow!("Cannot open the local workspace"))?;
+        let host = listener.server_addr().to_ip().unwrap().to_string();
+        let mut random = [0; 32];
+        getrandom::fill(&mut random).map_err(std::io::Error::other)?;
+        let secret = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(random);
+        let address = format!("http://{host}/#{secret}");
+        std::thread::Builder::new()
+            .name("lookout-workspace".into())
+            .spawn(move || serve(listener, state, secret, host))?;
         cx.open_url(&address);
         Ok(())
     }

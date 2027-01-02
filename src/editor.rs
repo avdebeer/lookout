@@ -353,7 +353,7 @@ fn rgba(css: &str) -> Option<(u8, u8, u8, u8)> {
 
 /// A fresh random nonce for the page's script (`page`).
 #[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
-fn nonce() -> Option<String> {
+pub(crate) fn nonce() -> Option<String> {
     let mut nonce = [0u8; 18];
     getrandom::fill(&mut nonce).ok()?;
     Some(nonce.iter().map(|b| format!("{b:02x}")).collect())
@@ -539,6 +539,28 @@ mod platform {
         /// Creates the (hidden) editor as a child of the app window. Events from the page
         /// arrive on `events`.
         pub fn new(window: &gpui::Window, events: UnboundedSender<EditorEvent>) -> Option<Self> {
+            Self::build(window, events, None)
+        }
+        pub(crate) fn workspace(
+            window: &gpui::Window,
+            html: String,
+            requests: UnboundedSender<String>,
+        ) -> Option<Self> {
+            Self::build(
+                window,
+                futures::channel::mpsc::unbounded().0,
+                Some((html, requests)),
+            )
+        }
+        fn build(
+            window: &gpui::Window,
+            events: UnboundedSender<EditorEvent>,
+            custom: Option<(String, UnboundedSender<String>)>,
+        ) -> Option<Self> {
+            let (html, requests) = custom
+                .map(|(html, tx)| (Some(html), Some(tx)))
+                .unwrap_or_default();
+
             let nonce = nonce()?;
             let drops = events.clone();
             #[cfg(target_os = "windows")]
@@ -556,7 +578,7 @@ mod platform {
                 link == "about:blank"
             };
             let builder = WebViewBuilder::new()
-                .with_html(page(&nonce))
+                .with_html(html.unwrap_or_else(|| page(&nonce)))
                 .with_incognito(true)
                 .with_devtools(false)
                 .with_visible(false)
@@ -568,7 +590,9 @@ mod platform {
                 // which is the page's colour, instead of a light flash.
                 .with_transparent(true)
                 .with_ipc_handler(move |request| {
-                    if let Some(event) = parse(request.body()) {
+                    if let Some(tx) = &requests {
+                        let _ = tx.unbounded_send(request.body().to_string());
+                    } else if let Some(event) = parse(request.body()) {
                         let _ = events.unbounded_send(event);
                     }
                 })
@@ -661,7 +685,7 @@ mod platform {
             }
         }
 
-        fn call(&self, function: &str, args: &[serde_json::Value]) {
+        pub(crate) fn call(&self, function: &str, args: &[serde_json::Value]) {
             let _ = self.view.evaluate_script(&script(function, args));
         }
 
@@ -1088,13 +1112,40 @@ mod drawn {
         /// used (`webview::wpe::chosen`): the composer keeps its plain editor. Events from
         /// the page arrive on `events`.
         pub fn new(window: &gpui::Window, events: UnboundedSender<EditorEvent>) -> Option<Self> {
+            Self::build(window, events, None)
+        }
+        pub(crate) fn workspace(
+            window: &gpui::Window,
+            html: String,
+            requests: UnboundedSender<String>,
+        ) -> Option<Self> {
+            Self::build(
+                window,
+                futures::channel::mpsc::unbounded().0,
+                Some((html, requests)),
+            )
+        }
+        fn build(
+            window: &gpui::Window,
+            events: UnboundedSender<EditorEvent>,
+            custom: Option<(String, UnboundedSender<String>)>,
+        ) -> Option<Self> {
+            let (html, requests) = custom
+                .map(|(html, tx)| (Some(html), Some(tx)))
+                .unwrap_or_default();
+
             if !crate::webview::wpe::chosen() {
                 return None;
             }
-            let page = page(&nonce()?);
+            let page = match html {
+                Some(html) => html,
+                None => page(&nonce()?),
+            };
             // Every message is checked before it is used (`parse`).
             let view = WpeEditor::new(window, &page, move |body| {
-                if let Some(event) = parse(body) {
+                if let Some(tx) = &requests {
+                    let _ = tx.unbounded_send(body.to_string());
+                } else if let Some(event) = parse(body) {
                     let _ = events.unbounded_send(event);
                 }
             })?;
@@ -1111,7 +1162,7 @@ mod drawn {
             self.view.a11y_host()
         }
 
-        fn call(&self, function: &str, args: &[serde_json::Value]) {
+        pub(crate) fn call(&self, function: &str, args: &[serde_json::Value]) {
             self.view.evaluate(&script(function, args));
         }
 
