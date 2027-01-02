@@ -1,43 +1,58 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/avdebeer/lookout/29636dbaae224f92efc6cd41986caf945247f769/assets/LookoutMail.png" width="128" height="128" alt="Lookout Mail lighthouse and envelope">
-  <h1>Lookout Mail</h1>
+  <h1>Lookout Mail v2.0</h1>
   <p><strong>Desktop email for Windows, Linux and macOS</strong><br>
-  Multiple mailboxes, optional Nextcloud integration and AI-assisted drafts.</p>
-  <p><a href="https://github.com/avdebeer/lookout/actions/runs/53129516529">Preview downloads</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md">Setup guide</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/avdebeer/lookout/tree/lookout-mail">Source code</a></p>
+  Organise mailboxes into Spaces and open Calendar, Tasks and Contacts across accounts.</p>
+  <p><a href="https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail">Preview downloads</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md">Setup guide</a> · <a href="https://github.com/avdebeer/lookout/blob/lookout-mail/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/avdebeer/lookout/tree/lookout-mail">Source code</a></p>
 </div>
 
-## Try Lookout Mail 1.1.0
+<!-- lookout-build -->
+[Latest build number and source](https://github.com/avdebeer/lookout/blob/lookout-mail/README.md) · [Live build status and downloads](https://github.com/avdebeer/lookout/actions/workflows/lookout.yml?query=branch%3Alookout-mail)
+<!-- /lookout-build -->
+
+## Try the Lookout Mail 2.0.0 preview
 
 Lookout Mail is an independent fork of [Nimbra](https://github.com/nimbra-mail/desktop). You can use it as a standalone mail client or connect Nextcloud accounts to turn an email into a calendar event, save attachments to Files or share a discussion in Talk.
 
 > **Development preview.** The Lookout Mail application is on the [`lookout-mail` branch](https://github.com/avdebeer/lookout/tree/lookout-mail), pending [pull request #1](https://github.com/avdebeer/lookout/pull/1). The application code on `main` still reflects the upstream version. Use a test mailbox and back up important data before trying the preview.
 
+### What changed in 2.0.0
+
+One native **Tags** dropdown now holds local tags and available server tags. Its **+** opens the local tag editor. **Inbox Categories** uses the same dropdown style and has its own **+** for filters. Both work with the mouse or keyboard.
+
+The ribbon opens [global views](https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md#global-views) in a local browser workspace. Choose accounts across Spaces for Calendar, Tasks and notes, Contacts, Chat, Files, Favourites and search. **Settings → Calendar → Auto Populate** is optional. This preview needs live testing before production use.
+
+Open **Settings → Sidebar** to choose whether Inbox Categories, Mailbox and Tags appear. Use the arrows to collapse sections. **About** links to [Bear Metal Software](https://www.BearMetalSoftware.com), GitHub releases and the Nimbra contributors.
+
+Windows setup offers an optional local AI download. Read the [installation and privacy notes](https://github.com/avdebeer/lookout/blob/lookout-mail/docs/LOOKOUT.md#ai-and-privacy) before enabling it. Each desktop artifact includes a SHA256SUMS file for checking downloaded packages. Release signing and production approval are pending.
+
 ### Download a test build
 
-Sign in to GitHub, open the [1.1.0 build](https://github.com/avdebeer/lookout/actions/runs/53129516529) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
+Sign in to GitHub, select a run with a successful job for your platform in [preview builds](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and scroll to **Artifacts**. Download the ZIP for your platform and extract it first.
 
 | Package | What to do |
 | --- | --- |
-| [Windows](https://github.com/avdebeer/lookout/actions/runs/53129516529/artifacts/18400571317) | Run `LookoutMail-Setup-1.1.0.exe` from the extracted folder. |
-| [Linux](https://github.com/avdebeer/lookout/actions/runs/53129516529/artifacts/18398104356) | Choose the package for your distribution. |
-| macOS | Check the build for `LookoutMail-macOS` after the macOS job succeeds. |
-| [Nextcloud companion](https://github.com/avdebeer/lookout/actions/runs/53129516529/artifacts/18397592525) | Optional web app for Nextcloud administrators. The desktop connector works independently. |
+| Windows | Run `LookoutMail-Setup-2.0.0.exe` from the extracted folder. |
+| Linux | Choose the package for your distribution. |
+| macOS (Intel x86_64) | Download `LookoutMail-macOS` and extract `LookoutMail-macOS.zip`. This preview uses ad hoc signing and is not notarized. |
+| Nextcloud companion | Optional web app for Nextcloud administrators. The desktop connector works independently. |
 
 Build artifacts expire. For newer packages, check [GitHub Actions](https://github.com/avdebeer/lookout/actions?query=branch%3Alookout-mail) and select a run with a successful job for your platform.
 
 ## Set up your workspace
 
 1. Choose **Settings → Accounts → Add account** for each mailbox. For your own domain, choose **Another address → Manual setup** and select IMAP, JMAP or POP3.
-2. Open **Settings → Spaces** to group mailboxes by company, project or personal use. Drag each account into its Space.
-3. To connect Nextcloud, open **Settings → Accounts → Nextcloud accounts & Spaces**. Choose a Space, enter your HTTPS server address and approve the sign-in in your browser. Repeat for additional accounts.
-4. Open a message and choose **Nextcloud & AI**, or use the layers button in a draft.
+2. Select **+** below the ribbon or open **Settings → Spaces**. Create a Space for each group and drag mailboxes into it. You can also choose **Settings → Accounts → a mailbox → Space**.
+3. Select **Settings → Accounts → Nextcloud Account**. Enter your HTTPS server address, choose a Space, select **Sign in** and approve access in your browser. Repeat for each account. To move a connection, click the destination Space under its name in Accounts. Switch Spaces with the tabs below the ribbon.
+4. Under **Settings → Accounts**, choose a mailbox and edit **Account Name**, or choose **Edit Account Name** on a Nextcloud connection. Select an individual mailbox in the sidebar to see its expandable Inbox folder tree above the shortcuts.
+5. Open a message and choose **Nextcloud & AI**, or use the layers button in a draft.
 
 ## What you can do
 
 | Area | Features |
 | --- | --- |
 | Mail | Compose, reply, forward, archive, snooze and print from the collapsible File, Home, View and Help ribbon. |
-| Organisation | Filter the loaded inbox by Team, Calendar, Newsletters or Other. Create, rename, apply and delete local labels. |
+| Organisation | Filter the loaded inbox by Team, Calendar, Newsletters or Other. Use **+** beside Inbox Categories to edit filters or beside Tags to manage local tags. |
 | Files | Save attachments, archive messages as EML, attach cloud files or insert a sharing link. |
 | Contacts and calendars | Look up CardDAV contacts, create CalDAV events and tasks, and add Talk meeting links. |
 | Collaboration | Share selected correspondence in Talk or create a Deck card from a message. |
