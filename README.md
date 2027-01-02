@@ -7,7 +7,7 @@
 </div>
 
 <!-- lookout-build -->
-[Current preview status and downloads](https://github.com/avdebeer/lookout/actions/workflows/lookout.yml?query=branch%3Alookout-mail)
+**Latest preview build** · 2.0.1 · [Build #22, attempt 1](https://github.com/avdebeer/lookout/actions/runs/53295864348) · [Source `c0231aa`](https://github.com/avdebeer/lookout/commit/c0231aa3d83b6eb0d6b7418680b938a4e30997c4)
 <!-- /lookout-build -->
 
 ## Try the Lookout Mail 2.0.1 preview
